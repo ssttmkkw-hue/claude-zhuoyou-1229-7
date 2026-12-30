@@ -1,9 +1,11 @@
-/* 第 1 步验收：三种分辨率截图、逐帧时序检查、整段录像、连续重置 20 次。
-   用法：node tools/accept-step1.js   产物在 shots/step1/。全部通过 file:// 打开 index.html。 */
+/* 表现测试场景（第 1 步样片）验收：三种分辨率截图、逐帧时序检查、整段录像、连续重置 20 次。
+   用法：node tools/accept-step1.js [输出目录名] [--lite]   产物在 shots/<目录名>/，默认 step1。
+   第 2 步起样片改用真实规则，入口是 index.html?scene=sample；--lite 只做时序与连续重置。 */
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), cp = require('child_process');
-const root = path.resolve(__dirname, '..'), out = path.join(root, 'shots', 'step1');
-const url = 'file://' + path.join(root, 'index.html');
+const args = process.argv.slice(2), lite = args.includes('--lite');
+const root = path.resolve(__dirname, '..'), out = path.join(root, 'shots', args.find((a) => !a.startsWith('--')) || 'step1');
+const url = 'file://' + path.join(root, 'index.html') + '?scene=sample';
 const report = { date: new Date().toISOString(), browser: '', resolutions: {}, timing: {}, soak: {}, console: [], video: '' };
 const FRAME = 1000 / 60;
 
@@ -143,8 +145,8 @@ async function video(b) {
   fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   report.browser = 'Chromium ' + b.version() + '（Playwright 无头，Linux）';
-  for (const [w, h] of [[1920, 1080], [1280, 720], [2560, 1440]]) await stills(b, w, h);
-  await frames(b); await soak(b); await video(b);
+  if (!lite) for (const [w, h] of [[1920, 1080], [1280, 720], [2560, 1440]]) await stills(b, w, h);
+  await frames(b); await soak(b); if (!lite) await video(b);
   await b.close();
   fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify({ resolutions: report.resolutions, timing: { pass: report.timing.pass, attacks: report.timing.attacks }, soak: report.soak, video: report.video, videoPerf: report.videoPerf, console: report.console }, null, 1));

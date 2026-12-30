@@ -20,7 +20,7 @@
   const Assets = {
     makeCanvas,
     load(done) {
-      const ids = Object.keys(STD.CREW);
+      const ids = Object.keys(STD.CREW).concat(Object.keys(STD.TOKENS || {}));
       let left = ids.length;
       if (!left) { done(); return; }
       ids.forEach((id) => {
@@ -28,7 +28,7 @@
         const fin = (ok) => { imgs[id] = ok ? im : null; if (--left === 0) done(); };
         im.onload = () => fin(true);
         im.onerror = () => fin(false);
-        im.src = STD.CREW[id].art;
+        im.src = STD.defOf(id).art;
       });
     },
     missing() { return Object.keys(imgs).filter((k) => !imgs[k]); },
@@ -40,7 +40,7 @@
       if (sprites[key]) return sprites[key];
       const c = makeCanvas(px, px);
       const im = imgs[id];
-      if (im) c.getContext('2d').drawImage(im, 0, 0, px, px); else placeholder(c, px, STD.CREW[id]);
+      if (im) c.getContext('2d').drawImage(im, 0, 0, px, px); else placeholder(c, px, STD.defOf(id));
       return (sprites[key] = c);
     },
     /* 纯色剪影：用于拖动留影、受击闪白。 */

@@ -11,8 +11,11 @@
     handlers: {},
     init(handlers) {
       Hud.handlers = handlers || {};
-      $('btn-battle').addEventListener('click', () => Hud.handlers.battle && Hud.handlers.battle());
-      $('btn-reset').addEventListener('click', () => Hud.handlers.reset && Hud.handlers.reset());
+      const on = (id, k) => $(id).addEventListener('click', () => Hud.handlers[k] && Hud.handlers[k]());
+      on('btn-battle', 'battle'); on('btn-reset', 'reset'); on('btn-refresh', 'refresh'); on('btn-freeze', 'freeze'); on('btn-upgrade', 'upgrade');
+      /* 升级费用说明：悬停或聚焦时显示 */
+      const up = $('btn-upgrade'), note = () => Hud.showNote(Hud.upNote || '', 372, 2000), hide = () => Hud.hideTip();
+      up.addEventListener('pointerenter', note); up.addEventListener('focus', note); up.addEventListener('pointerleave', hide); up.addEventListener('blur', hide);
       $('btn-settings').addEventListener('click', () => Hud.toggleSettings());
       $('btn-settings-close').addEventListener('click', () => Hud.toggleSettings(false));
       /* 按下即反馈：不等 click */
@@ -44,21 +47,43 @@
       if (n == null) { el.hidden = true; return; }
       el.hidden = false; el.textContent = '→ ' + n; el.classList.toggle('bad', !!bad);
     },
-    setPhase(text) { $('phase-text').textContent = text; },
-    setBattle(on) {
-      document.body.classList.toggle('battle', !!on);
-      $('btn-battle').disabled = !!on;
+    setHull(n, pulse) {
+      const el = $('hull-num'); el.textContent = Math.max(0, n); $('hull').setAttribute('aria-label', '船体耐久 ' + Math.max(0, n));
+      $('hull').classList.toggle('low', n <= 8);
+      if (pulse) { el.classList.add('pulse'); setTimeout(() => el.classList.remove('pulse'), 260); }
     },
-    setBattleLabel(text) { $('btn-battle').querySelector('.btn-text').textContent = text; },
+    setPhase(text) { $('phase-text').textContent = text; },
+    setBattle(on) { document.body.classList.toggle('battle', !!on); },
+    setPrimary(text, enabled) { $('btn-battle').querySelector('.btn-text').textContent = text; $('btn-battle').disabled = !enabled; },
+    setSecondary(text) { const b = $('btn-reset'); b.hidden = !text; if (text) b.textContent = text; },
+    /* 升降机下方的三个按钮：刷新、冻结、升级 */
+    setShopCtl(o) {
+      const rf = $('btn-refresh'), fz = $('btn-freeze'), up = $('btn-upgrade');
+      rf.disabled = !o.on || o.gold < o.refreshCost; rf.querySelector('b').textContent = o.refreshCost;
+      fz.disabled = !o.on; fz.setAttribute('aria-pressed', o.frozen ? 'true' : 'false'); fz.classList.toggle('on', !!o.frozen);
+      fz.querySelector('.btn-text').textContent = o.frozen ? '已冻结' : '冻结';
+      const max = o.tier >= o.maxTier;
+      up.disabled = !o.on || max || o.gold < o.upCost;
+      up.querySelector('.btn-text').innerHTML = max ? '船坞已满级' : '升到 ' + (o.tier + 1) + ' 级 · <b>' + o.upCost + '</b> 金';
+      $('lbl-shop').textContent = '升降机 · ' + TIER[o.tier] + '船坞';
+      Hud.upNote = max ? '<p class="kw">船坞已是最高的五级。</p>'
+        : '<h3>升级船坞<small>' + TIER[o.tier] + ' → ' + TIER[o.tier + 1] + '</small></h3><p class="kw">现价 <b>' + o.upCost + '</b> 金（基础 ' + o.upBase + ' 金）。每过一轮没升级就便宜 1 金，最低 1 金；升级后重新按下一档基础价计算。</p><p class="kw">升级后，<b>下一次补货</b>（刷新或新一轮）起出现更高级的船员，升降位数为 ' + o.nextSlots + '。</p>'
+          + (o.gold < o.upCost ? '<p class="act bad">还差 ' + (o.upCost - o.gold) + ' 金</p>' : '');
+    },
+    showNote(html, x, y) {
+      if (!html) return;
+      const el = $('tip'); el.innerHTML = html; el.hidden = false;
+      el.style.left = x + 'px'; el.style.top = STD.clamp(y - el.offsetHeight / 2, 100, L.H - el.offsetHeight - 20) + 'px';
+    },
     setEnemyLabel(name) { const el = $('lbl-enemy'); el.hidden = !name; if (name) el.textContent = '对方甲板 · ' + name; },
     renderRoute(html) { $('route-body').innerHTML = html; },
     tipHtml(t, hint) {
-      const def = STD.CREW[t.crew], d = t.d, kws = [];
-      if (d.guard) kws.push('guard'); if (d.shield) kws.push('shield');
-      let h = '<h3>' + esc(def.name) + '<small>' + TIER[def.tier] + '船员</small></h3>';
+      const def = STD.defOf(t.crew), d = t.d, kws = [];
+      if (d.guard) kws.push('guard'); if (d.shield) kws.push('shield'); if (def.swift) kws.push('swift'); if (def.twin) kws.push('twin');
+      let h = '<h3>' + esc(def.name) + '<small>' + (d.elite ? '精英 · ' : '') + (def.token ? '召唤物' : TIER[def.tier] + '船员' + (STD.KITS[def.kit] && def.kit !== 'common' ? ' · ' + STD.KITS[def.kit] : '')) + '</small></h3>';
       h += '<div class="stats"><span><span class="shape-atk"></span>' + d.atk + '<i>攻击</i></span><span><span class="shape-hp"></span>' + Math.max(0, d.hp) + '<i>船体</i></span></div>';
       kws.forEach((k) => { h += '<p class="kw"><b>' + STD.KEYWORDS[k].name + '</b>' + STD.KEYWORDS[k].text + '</p>'; });
-      if (def.text) h += '<p class="kw">' + esc(def.text) + '</p>';
+      if (def.text) h += '<p class="kw">' + esc(def.text) + (d.elite ? '<i>（精英：数值翻倍）</i>' : '') + '</p>';
       h += '<p class="line">' + esc(def.line || '') + '</p>';
       if (hint) h += '<p class="act">' + esc(hint) + '</p>';
       return h;
@@ -115,8 +140,8 @@
         const b = box.children[i], p = w[3], u = w[2];
         b.dataset.zone = w[0]; b.dataset.idx = w[1];
         b.style.left = (p.x - 68) + 'px'; b.style.top = (p.y - 150 * p.s - 6) + 'px'; b.style.width = '136px'; b.style.height = (150 * p.s + 52) + 'px';
-        const def = u && STD.CREW[u.crew];
-        b.setAttribute('aria-label', w[4] + '：' + (u ? def.name + '，攻击 ' + u.atk + '，船体 ' + u.hp + (u.guard ? '，护卫' : '') + (u.shield ? '，陶甲' : '') : '空'));
+        const def = u && STD.defOf(u.crew);
+        b.setAttribute('aria-label', w[4] + '：' + (u ? (u.elite ? '精英' : '') + def.name + '，' + def.tier + ' 级，攻击 ' + u.atk + '，船体 ' + u.hp + (u.guard ? '，护卫' : '') + (u.shield ? '，陶甲' : '') + (def.text ? '。' + def.text : '') : '空'));
         b.disabled = state.phase !== 'recruit';
       });
     }

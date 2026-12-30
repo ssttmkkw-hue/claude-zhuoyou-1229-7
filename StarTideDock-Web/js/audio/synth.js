@@ -55,7 +55,16 @@
     exit() { noise('bandpass', 950, 190, 1, 0.38, 0.17, 0, 0.04); tone('sine', 330, 105, 0.32, 0.1); },
     win() { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone('triangle', f, f, 0.3, 0.12, i * 0.11)); },
     lose() { [392, 329.63, 261.63].forEach((f, i) => tone('triangle', f, f, 0.34, 0.12, i * 0.14)); },
-    reset() { tone('sine', 660, 330, 0.13, 0.09); }
+    reset() { tone('sine', 660, 330, 0.13, 0.09); },
+    /* 升降机换货：链条滑动 + 落位 */
+    refresh() { noise('bandpass', 1400, 500, 2.5, 0.2, 0.14); tone('sine', 220, 150, 0.12, 0.14, 0.16); },
+    freeze() { tone('sine', 1760, 1320, 0.18, 0.08); tone('triangle', 2640, 2640, 0.1, 0.05, 0.05); noise('highpass', 5200, 5200, 1, 0.07, 0.05); },
+    upgrade() { [392, 523.25, 783.99].forEach((f, i) => tone('triangle', f, f, 0.22, 0.11, i * 0.08)); tone('sine', 98, 98, 0.4, 0.2); },
+    merge() { [659.25, 880, 1318.5].forEach((f, i) => tone('triangle', f, f, 0.26, 0.11, i * 0.07)); noise('highpass', 4200, 6000, 1, 0.2, 0.05, 0.1); },
+    trigger() { tone('triangle', 880, 990, 0.08, 0.07); },
+    buff() { tone('sine', 587.33, 880, 0.14, 0.09); },
+    glaze() { tone('sine', 1396.9, 2093, 0.16, 0.08); noise('highpass', 4800, 4800, 1, 0.06, 0.04); },
+    summon() { tone('sine', 196, 392, 0.12, 0.16); noise('bandpass', 900, 1800, 1.5, 0.1, 0.08); }
   };
 
   function applyVol() {

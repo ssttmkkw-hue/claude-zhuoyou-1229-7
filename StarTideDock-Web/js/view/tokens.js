@@ -31,6 +31,11 @@
     c.fillStyle = 'rgba(20,12,10,.5)'; ell(c, x, y, 50 * s, 14 * s); c.fill();
     c.strokeStyle = 'rgba(255,240,205,.65)'; c.lineWidth = 1.6;
     c.beginPath(); c.ellipse(x, y, 60 * s, 17.5 * s, 0, Math.PI * 1.05, Math.PI * 1.6); c.stroke();
+    if (t.d.elite) {
+      /* 精英：底座外加一圈金边 */
+      c.strokeStyle = '#ffd766'; c.lineWidth = 3.5 * s + 1; ell(c, x, y, 64 * s, 20.5 * s); c.stroke();
+      c.strokeStyle = 'rgba(255,240,190,.9)'; c.lineWidth = 1.4; ell(c, x, y, 68 * s, 22.5 * s); c.stroke();
+    }
     if (t.d.guard) {
       /* 护卫：铆钉铁环 + 锚形记号（形状提示，不只靠颜色） */
       c.strokeStyle = '#27303f'; c.lineWidth = 7 * s; ell(c, x, y + 1, 66 * s, 21 * s); c.stroke();
@@ -68,7 +73,7 @@
     c.save(); if (t.flip) c.scale(-1, 1);
     c.drawImage(STD.Assets.sprite(t.crew, spx), -px / 2, -px, px, px);
     if (t.flash > 0.01) { c.globalAlpha = p.a * Math.min(1, t.flash); c.drawImage(STD.Assets.silhouette(t.crew, spx, '#ffffff'), -px / 2, -px, px, px); c.globalAlpha = p.a; }
-    const gl = STD.CREW[t.crew].glow;
+    const gl = STD.defOf(t.crew).glow;
     if (gl) {
       const fl = STD.Scene.lampFlicker({ ph: t.seed }), r = gl.r * px * fl, gx = (gl.x - 0.5) * px, gy = -(1 - gl.y) * px;
       c.globalCompositeOperation = 'lighter';
@@ -114,6 +119,38 @@
     c.globalAlpha = 1;
   }
 
+  function star(c, x, y, r) {
+    c.beginPath();
+    for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.46 : r; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    c.closePath();
+  }
+  /* 立牌上角的记号：升降机上标船员等级；精英标金星；冻结标冰锁。都有形状，不只靠颜色 */
+  function drawCorner(c, t) {
+    const p = place(t);
+    if (p.a <= 0.01) return;
+    const top = p.y - t.lift - 7 * t.hv - 146 * p.s;
+    c.globalAlpha = p.a;
+    if (t.zone === 'shop' && !t.free) {
+      const x = p.x - 66 * p.s - 6, y = top + 18;
+      c.fillStyle = '#141a33'; c.strokeStyle = '#f3bd7c'; c.lineWidth = 2.5; c.beginPath();
+      for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + (i * Math.PI) / 3; c.lineTo(x + Math.cos(a) * 21, y + Math.sin(a) * 21); }
+      c.closePath(); c.fill(); c.stroke();
+      c.font = '800 27px ' + STD.FONT_NUM; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ffe0a3'; c.fillText(String(t.d.tier), x, y + 1);
+      if (Tokens.frozen) {
+        const lx = p.x + 66 * p.s + 4, ly = top + 20;
+        c.strokeStyle = '#bff4ff'; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath(); c.arc(lx, ly - 7, 8, Math.PI, 0); c.stroke();
+        c.fillStyle = '#58d6f0'; c.strokeStyle = '#06303c'; c.lineWidth = 2; c.beginPath(); c.rect(lx - 12, ly - 7, 24, 19); c.fill(); c.stroke();
+        c.fillStyle = '#06303c'; c.beginPath(); c.arc(lx, ly + 1, 3.2, 0, TAU); c.fill(); c.fillRect(lx - 1.3, ly + 1, 2.6, 7);
+      }
+    }
+    if (t.d.elite) {
+      const x = p.x + 60 * p.s, y = top + 16;
+      c.fillStyle = '#ffd766'; c.strokeStyle = '#5b3310'; c.lineWidth = 2.5; c.lineJoin = 'round'; star(c, x, y, 19); c.fill(); c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.7)'; star(c, x - 2, y - 2, 7); c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+
   function drawMark(c, m, time) {
     const p = L.slot(m.zone, m.idx, STD.Scene.S.shopN), rx = (m.zone === 'bench' ? 54 : 74), ry = rx * 0.31, y = p.y + 4;
     const ok = m.kind !== 'bad', col = ok ? '88,214,240' : '255,90,60';
@@ -134,22 +171,23 @@
 
   const Tokens = {
     list, map,
-    ghost: null, marks: [], selected: null, dragged: null,
+    ghost: null, marks: [], selected: null, dragged: null, frozen: false,
     get(uid) { return map[uid]; },
     ensure(unit, zone, pos) {
       let t = map[unit.uid];
-      const def = STD.CREW[unit.crew];
+      const def = STD.defOf(unit.crew), m = unit.elite ? 2 : 1;
       if (!t) {
-        t = map[unit.uid] = { uid: unit.uid, crew: unit.crew, zone, x: pos.x, y: pos.y, s: pos.s, ox: 0, oy: 0, sc: 1, rot: 0, lift: 0, sx: 1, sy: 1, alpha: 1, flash: 0, shieldA: 0, punchA: 1, punchH: 1, flip: zone === 'enemy', z: 0, free: false, hv: 0, pr: 0, seed: Math.random() * 6, d: {} };
+        t = map[unit.uid] = { uid: unit.uid, crew: unit.crew, zone, x: pos.x, y: pos.y, s: pos.s, ox: 0, oy: 0, sc: 1, rot: 0, lift: 0, sx: 1, sy: 1, alpha: 1, flash: 0, shieldA: 0, punchA: 1, punchH: 1, flip: zone === 'enemy', z: 0, free: false, hv: 0, pr: 0, seed: Math.random() * 6, leaving: false, battle: false, d: {} };
         list.push(t);
       }
       t.zone = zone;
-      t.d = { atk: unit.atk, hp: unit.hp, maxHp: unit.maxHp || unit.hp, baseAtk: def.atk, baseHp: def.hp, shield: !!unit.shield, guard: !!unit.guard, tier: unit.tier };
+      t.flip = zone === 'enemy';
+      t.d = { atk: unit.atk, hp: unit.hp, maxHp: unit.maxHp || unit.hp, baseAtk: def.atk * m, baseHp: def.hp * m, shield: !!unit.shield, guard: !!unit.guard, tier: def.tier, elite: !!unit.elite, token: !!def.token };
       t.shieldA = unit.shield ? 1 : 0;
       return t;
     },
     remove(uid) { const t = map[uid]; if (!t) return; delete map[uid]; list.splice(list.indexOf(t), 1); STD.Anim.killOf(t); },
-    clear() { list.slice().forEach((t) => Tokens.remove(t.uid)); Tokens.ghost = null; Tokens.marks = []; Tokens.selected = null; Tokens.dragged = null; },
+    clear() { list.slice().forEach((t) => Tokens.remove(t.uid)); Tokens.ghost = null; Tokens.marks = []; Tokens.selected = null; Tokens.dragged = null; Tokens.frozen = false; },
     screenPos(uid) { const t = map[uid]; return t ? place(t) : null; },
     hitTest(x, y, zones) {
       let best = null;
@@ -157,7 +195,7 @@
         const t = list[i];
         if (zones && zones.indexOf(t.zone) < 0) continue;
         const p = place(t);
-        if (p.a < 0.5) continue;
+        if (p.a < 0.5 || t.leaving) continue;
         if (Math.abs(x - p.x) < 64 * p.s + 4 && y > p.y - 152 * p.s && y < p.y + 46) best = t;
       }
       return best;
@@ -179,8 +217,8 @@
       const top = Tokens.dragged && map[Tokens.dragged];
       for (let i = 0; i < order.length; i++) if (order[i] !== top) drawBody(c, order[i]);
       STD.Fx.drawParticles(c);
-      for (let i = 0; i < order.length; i++) if (order[i] !== top) drawBadges(c, order[i]);
-      if (top) { drawBody(c, top); drawBadges(c, top); }
+      for (let i = 0; i < order.length; i++) if (order[i] !== top) { drawBadges(c, order[i]); drawCorner(c, order[i]); }
+      if (top) { drawBody(c, top); drawBadges(c, top); drawCorner(c, top); }
       STD.Fx.drawTexts(c);
     }
   };

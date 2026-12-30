@@ -20,6 +20,7 @@
         <span id="gold-next" class="next" hidden></span>
       </div>
       <div id="phase" class="plate"><b>星潮船坞</b><span id="phase-text"></span></div>
+      <div id="hull" class="plate" role="status"><span class="shape-hp" aria-hidden="true"></span><span id="hull-num" class="num">0</span><span class="lbl">船体</span></div>
 
       <div id="lbl-shop" class="zone-label on-brass">升降机 · 候选船员</div>
       <div id="lbl-deck" class="zone-label">甲板 · 自左向右登舰</div>
@@ -31,9 +32,11 @@
         <div id="route-body"></div>
       </aside>
 
-      <div id="actions"></div>
-      <button id="btn-battle" class="btn primary" type="button"><span class="ico ico-sail" aria-hidden="true"></span><span class="btn-text">出航试战</span></button>
-      <button id="btn-reset" class="btn" type="button">重置样片</button>
+      <button id="btn-refresh" class="btn small ctl" type="button"><span class="ico ico-cycle" aria-hidden="true"></span><span class="btn-text">刷新 · <b>1</b> 金</span></button>
+      <button id="btn-freeze" class="btn small ctl" type="button" aria-pressed="false"><span class="ico ico-lock" aria-hidden="true"></span><span class="btn-text">冻结</span></button>
+      <button id="btn-upgrade" class="btn small ctl" type="button"><span class="ico ico-up" aria-hidden="true"></span><span class="btn-text">升级船坞</span></button>
+      <button id="btn-battle" class="btn primary" type="button"><span class="ico ico-sail" aria-hidden="true"></span><span class="btn-text">出航</span></button>
+      <button id="btn-reset" class="btn" type="button">重新开局</button>
       <button id="btn-settings" class="btn small" type="button" aria-haspopup="dialog" aria-controls="settings">设置</button>
 
       <div id="settings" role="dialog" aria-label="设置" hidden>
@@ -63,7 +66,10 @@
 <script defer src="js/core/rng.js"></script>
 <script defer src="js/core/board.js"></script>
 <script defer src="js/data/crew.js"></script>
-<script defer src="js/sample/sample-rules.js"></script>
+<script defer src="js/rules/combat.js"></script>
+<script defer src="js/rules/game.js"></script>
+<script defer src="js/rules/replay.js"></script>
+<script defer src="js/ai/bots.js"></script>
 <script defer src="js/view/layout.js"></script>
 <script defer src="js/view/assets.js"></script>
 <script defer src="js/view/scene.js"></script>
@@ -74,6 +80,7 @@
 <script defer src="js/ui/hud.js"></script>
 <script defer src="js/app/session.js"></script>
 <script defer src="js/app/director.js"></script>
+<script defer src="js/app/game.js"></script>
 <script defer src="js/ui/input.js"></script>
 <script defer src="js/app/main.js"></script>
 </body>

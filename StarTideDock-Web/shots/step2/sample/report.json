@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-30T18:43:01.625Z",
+  "browser": "Chromium 159.0.8154.112（Playwright 无头，Linux）",
+  "resolutions": {},
+  "timing": {
+    "target": {
+      "hover": 100,
+      "snap": 150,
+      "windup": 120,
+      "lunge": 95,
+      "hitstop": 45,
+      "recover": 180,
+      "bounce": 240,
+      "exit": 340,
+      "gap": 300
+    },
+    "frameMs": 16.67,
+    "attacks": [
+      {
+        "预备": 116.7,
+        "突进": 100,
+        "停顿": 50,
+        "回位": 183.3,
+        "破甲": true,
+        "伤害": 0
+      },
+      {
+        "预备": 116.7,
+        "突进": 100,
+        "停顿": 33.3,
+        "回位": 183.3,
+        "破甲": false,
+        "伤害": 1
+      },
+      {
+        "预备": 116.7,
+        "突进": 100,
+        "停顿": 50,
+        "回位": 183.3,
+        "破甲": false,
+        "伤害": 2
+      },
+      {
+        "预备": 116.7,
+        "突进": 100,
+        "停顿": 33.3,
+        "回位": 183.3,
+        "破甲": false,
+        "伤害": 2
+      }
+    ],
+    "framesSaved": 32,
+    "log": [
+      {
+        "t": 2783.4,
+        "tag": "engage",
+        "first": "me"
+      },
+      {
+        "t": 3066.7,
+        "tag": "windup",
+        "attacker": "u8"
+      },
+      {
+        "t": 3183.4,
+        "tag": "lunge"
+      },
+      {
+        "t": 3283.4,
+        "tag": "hit",
+        "absorbed": true,
+        "dmg": 0
+      },
+      {
+        "t": 3333.4,
+        "tag": "recover"
+      },
+      {
+        "t": 3333.4,
+        "tag": "exit",
+        "uids": [
+          "u8"
+        ]
+      },
+      {
+        "t": 3516.7,
+        "tag": "home"
+      },
+      {
+        "t": 4133.4,
+        "tag": "windup",
+        "attacker": "u7"
+      },
+      {
+        "t": 4250.1,
+        "tag": "lunge"
+      },
+      {
+        "t": 4350.1,
+        "tag": "hit",
+        "absorbed": false,
+        "dmg": 1
+      },
+      {
+        "t": 4383.4,
+        "tag": "recover"
+      },
+      {
+        "t": 4566.7,
+        "tag": "home"
+      },
+      {
+        "t": 4866.7,
+        "tag": "windup",
+        "attacker": "u10"
+      },
+      {
+        "t": 4983.4,
+        "tag": "lunge"
+      },
+      {
+        "t": 5083.4,
+        "tag": "hit",
+        "absorbed": false,
+        "dmg": 2
+      },
+      {
+        "t": 5133.4,
+        "tag": "recover"
+      },
+      {
+        "t": 5133.4,
+        "tag": "exit",
+        "uids": [
+          "u7"
+        ]
+      },
+      {
+        "t": 5316.7,
+        "tag": "home"
+      },
+      {
+        "t": 5933.4,
+        "tag": "windup",
+        "attacker": "u9"
+      },
+      {
+        "t": 6050.1,
+        "tag": "lunge"
+      },
+      {
+        "t": 6150.1,
+        "tag": "hit",
+        "absorbed": false,
+        "dmg": 2
+      },
+      {
+        "t": 6183.4,
+        "tag": "recover"
+      },
+      {
+        "t": 6183.4,
+        "tag": "exit",
+        "uids": [
+          "u10"
+        ]
+      },
+      {
+        "t": 6366.7,
+        "tag": "home"
+      },
+      {
+        "t": 7066.7,
+        "tag": "end",
+        "winner": 0,
+        "damage": 3
+      }
+    ],
+    "pass": true
+  },
+  "soak": {
+    "rounds": 20,
+    "pass": true,
+    "bad": [],
+    "audioRunning": true,
+    "maxMidVoices": 3,
+    "maxMidFx": 2
+  },
+  "console": [],
+  "video": ""
+}

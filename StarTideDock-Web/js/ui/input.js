@@ -8,7 +8,7 @@
   let hitEl, down = null, drag = null, hover = null, hoverTimer = 0, sel = null, lastKey = '', lastPt = { x: 0, y: 0 };
 
   const own = ['shop', 'deck', 'bench'];
-  function canAct() { return Session.state.phase === 'recruit' && !Director.busy; }
+  function canAct() { return STD.Game.canAct(); }
   function locate(t) {
     const s = Session.state;
     if (t.zone === 'shop') { for (let i = 0; i < s.shop.length; i++) if (s.shop[i] && s.shop[i].uid === t.uid) return { zone: 'shop', idx: i }; return null; }
@@ -16,6 +16,7 @@
   }
   function homeOf(loc) { return L.slot(loc.zone, loc.idx, Session.state.shop.length); }
   function cmdFor(from, to) { return { type: 'move', from, to }; }
+  const COST = () => STD.Rules.CFG.BUY, SELL = () => STD.Rules.CFG.SELL + ((STD.HEROES && Session.state.me.hero && STD.HEROES[Session.state.me.hero].sellBonus) || 0);
 
   function setHover(t) {
     if (hover === t) return;
@@ -29,7 +30,7 @@
       if (hover !== t || drag) return;
       const p = Tokens.screenPos(t.uid); if (!p) return;
       let hint = null;
-      if (canAct()) hint = t.zone === 'shop' ? '拖到候场舱招募 · ' + Session.rules.COST + ' 金' : t.zone === 'bench' ? '拖上甲板登舰，或点击选中' : t.zone === 'deck' ? '拖动调整登舰顺序' : null;
+      if (canAct()) hint = t.zone === 'shop' ? '拖到候场舱招募 · ' + COST() + ' 金' : t.zone === 'bench' ? '拖上甲板登舰；拖回升降机出售 +' + SELL() + ' 金' : t.zone === 'deck' ? '拖动调整登舰顺序；拖回升降机出售 +' + SELL() + ' 金' : null;
       Hud.showTip(t, p, hint, Director.busy || Session.state.phase !== 'recruit');
       Audio.play('hover');
     }, Director.T.hover);
@@ -39,7 +40,7 @@
   function preview(from, uid, pt, crewName) {
     const target = L.zoneAt(pt.x, pt.y, Session.state.shop.length);
     const key = target ? target.zone + target.idx : '-';
-    const isBuy = from.zone === 'shop', cost = Session.rules.COST;
+    const isBuy = from.zone === 'shop', cost = COST(), isSell = !isBuy && !!target && target.zone === 'shop';
     if (key !== lastKey) {
       lastKey = key;
       /* 立牌随落点区域预先变到该区尺寸 */
@@ -53,13 +54,14 @@
         preview.res = r;
         Tokens.marks = [{ zone: target.zone, idx: target.idx, kind: r.ok ? 'ok' : 'bad' }];
         Director.layout(r.ok ? r.state : Session.state, { preview: true, except: uid });
-        if (isBuy) Hud.previewGold(r.ok ? r.state.gold : Session.state.gold, !r.ok); else Hud.previewGold(null);
+        if (isBuy || isSell) Hud.previewGold(r.ok ? r.state.gold : Session.state.gold, !r.ok); else Hud.previewGold(null);
       }
     }
     if (drag) {
       const r = preview.res;
       if (r && !r.ok) Hud.dragTag(r.reason, pt.x, pt.y, true);
       else if (isBuy) Hud.dragTag(r ? '招募 −' + cost + ' 金' : '拖入候场舱招募 · ' + cost + ' 金', pt.x, pt.y, false);
+      else if (r && isSell) Hud.dragTag('出售 +' + SELL() + ' 金', pt.x, pt.y, false);
       else if (r) Hud.dragTag(target.zone === 'deck' ? '登舰 · 甲板 ' + (target.idx + 1) + ' 号位' : '回候场舱 ' + (target.idx + 1) + ' 号位', pt.x, pt.y, false);
       else Hud.hideDragTag();
     }
@@ -118,7 +120,7 @@
     if (from.zone !== 'shop') s.deck.forEach((u, i) => { if (!u) marks.push({ zone: 'deck', idx: i, kind: 'hint' }); });
     Tokens.marks = marks;
     Audio.play('select');
-    Hud.announce('已选中' + STD.CREW[t.crew].name + '，再点一个落点' + (from.zone === 'shop' ? '（候场舱）招募' : ''));
+    Hud.announce('已选中' + STD.defOf(t.crew).name + '，再点一个落点' + (from.zone === 'shop' ? '（候场舱）招募' : '；点升降机则出售'));
   }
   function deselect() {
     if (!sel) return;
@@ -136,8 +138,8 @@
     if (!canAct()) return;
     if (sel) {
       if (t && t.uid === sel.t.uid) { deselect(); return; }
-      if (t && t.zone === 'shop') { deselect(); select(t); return; }
-      const target = t ? locate(t) : L.zoneAt(pt.x, pt.y, Session.state.shop.length);
+      if (t && t.zone === 'shop' && sel.from.zone === 'shop') { deselect(); select(t); return; }
+      const target = L.zoneAt(pt.x, pt.y, Session.state.shop.length);   /* 以指针所在槽位为准，不受预览挤位影响 */
       if (!target) { deselect(); return; }
       placeSelected(target, pt); return;
     }
@@ -165,7 +167,7 @@
         if (down && down.t && Math.hypot(pt.x - down.x, pt.y - down.y) > DRAG_PX) { startDrag(down.t, pt); if (drag) moveDrag(pt); return; }
         if (down) return;
         setHover(Tokens.hitTest(pt.x, pt.y));
-        if (sel && canAct()) preview(sel.from, null, pt);
+        if (sel && canAct()) preview(sel.from, sel.t.uid, pt);   /* 选中的立牌留在原位，只标出落点 */
       });
       hitEl.addEventListener('pointerup', (e) => {
         if (!down || down.id !== e.pointerId) return;
@@ -192,7 +194,7 @@
       const p = L.slot(zone, idx, Session.state.shop.length), u = Session.state[zone][idx];
       if (!sel) { if (u) select(Tokens.get(u.uid)); return; }
       if (u && u.uid === sel.t.uid) { deselect(); return; }
-      if (zone === 'shop') { deselect(); if (u) select(Tokens.get(u.uid)); return; }
+      if (zone === 'shop' && sel.from.zone === 'shop') { deselect(); if (u) select(Tokens.get(u.uid)); return; }
       placeSelected({ zone, idx }, { x: p.x, y: p.y - 60 });
     },
     state() { return { dragging: !!drag, selected: sel ? sel.t.uid : null, hover: hover ? hover.uid : null }; }

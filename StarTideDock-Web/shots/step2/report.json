@@ -1,0 +1,159 @@
+{
+  "date": "2026-12-30T18:48:40.724Z",
+  "browser": "Chromium 159.0.8154.112（Playwright 无头，Linux）",
+  "tests": {
+    "summary": "通过 46 / 46　失败 0　种子 std-20261230　耗时 1480 ms",
+    "passed": 46,
+    "total": 46,
+    "failed": 0,
+    "seed": "std-20261230"
+  },
+  "play": [
+    {
+      "seed": "step2-a",
+      "rounds": 10,
+      "last": {
+        "round": 10,
+        "hp": 0,
+        "tier": 2,
+        "stage": "over",
+        "bad": 0
+      },
+      "anyBad": false,
+      "replay": {
+        "cmds": 97,
+        "fail": 0,
+        "same": true,
+        "place": 2,
+        "over": true
+      }
+    },
+    {
+      "seed": "step2-b",
+      "rounds": 8,
+      "last": {
+        "round": 8,
+        "hp": -8,
+        "tier": 1,
+        "stage": "over",
+        "bad": 0
+      },
+      "anyBad": false,
+      "replay": {
+        "cmds": 74,
+        "fail": 0,
+        "same": true,
+        "place": 2,
+        "over": true
+      }
+    },
+    {
+      "seed": "step2-c",
+      "rounds": 9,
+      "last": {
+        "round": 9,
+        "hp": -2,
+        "tier": 2,
+        "stage": "over",
+        "bad": 0
+      },
+      "anyBad": false,
+      "replay": {
+        "cmds": 83,
+        "fail": 0,
+        "same": true,
+        "place": 2,
+        "over": true
+      }
+    }
+  ],
+  "stills": {
+    "freezeKept": true,
+    "upgrade": {
+      "tier": [
+        1,
+        2
+      ],
+      "gold": [
+        6,
+        3,
+        2
+      ],
+      "slots": [
+        3,
+        4
+      ]
+    },
+    "rounds": [
+      {
+        "round": 1,
+        "stage": "result"
+      },
+      {
+        "round": 3,
+        "stage": "result"
+      },
+      {
+        "round": 4,
+        "stage": "result"
+      },
+      {
+        "round": 5,
+        "stage": "result"
+      },
+      {
+        "round": 6,
+        "stage": "result"
+      },
+      {
+        "round": 7,
+        "stage": "result"
+      },
+      {
+        "round": 8,
+        "stage": "result"
+      },
+      {
+        "round": 9,
+        "stage": "result"
+      },
+      {
+        "round": 10,
+        "stage": "over"
+      }
+    ],
+    "captured": {
+      "summon": true,
+      "fxhit": false
+    },
+    "check": [],
+    "1280x720": {
+      "立牌读数": 19.3,
+      "等级角标": 18,
+      "金币数字": 30.7,
+      "船体数字": 28,
+      "刷新冻结升级按钮": 14.7,
+      "升级按钮数字": 18.7,
+      "航线正文": 14.7,
+      "阶段说明": 16
+    },
+    "2560x1440": {
+      "立牌读数": 38.7,
+      "等级角标": 36,
+      "金币数字": 61.3,
+      "船体数字": 56,
+      "刷新冻结升级按钮": 29.3,
+      "升级按钮数字": 37.3,
+      "航线正文": 29.3,
+      "阶段说明": 32
+    }
+  },
+  "sample": {
+    "timingPass": true,
+    "attacks": 4,
+    "soakPass": true,
+    "console": []
+  },
+  "console": [],
+  "video": "shots/step2/真实规则-三轮.mp4"
+}

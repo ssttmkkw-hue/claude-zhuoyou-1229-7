@@ -36,6 +36,8 @@
       for (let i = 0; i < n; i++) add({ type: 'smoke', x: x + rnd(-spread, spread), y: y + rnd(-spread * 0.5, spread * 0.3), vx: rnd(-0.03, 0.03), vy: rnd(-0.07, -0.02), r: rnd(18, 34), life: 0, max: rnd(460, 760) });
     },
     ring(x, y, rgb, r0, r1) { add({ type: 'ring', x, y, rgb: rgb || '255,255,255', r0: r0 || 20, r1: r1 || 96, life: 0, max: 260 }); },
+    /* 远程效果的一道光迹 */
+    bolt(x1, y1, x2, y2, rgb) { add({ type: 'bolt', x: x1, y: y1, x2, y2, rgb: rgb || '255,190,110', life: 0, max: 200 }); },
     flash(x, y, r, rgb) { add({ type: 'flash', x, y, r, rgb: rgb || '255,240,210', life: 0, max: 120 }); },
     /* 浮动文字。kind: 'dmg' 带朱红爆裂底形；'label' 为说明字 */
     text(str, x, y, o) {
@@ -81,6 +83,10 @@
           const r = p.r0 + (p.r1 - p.r0) * STD.Ease.outCubic(k);
           c.strokeStyle = 'rgba(' + p.rgb + ',' + ((1 - k) * 0.85).toFixed(3) + ')'; c.lineWidth = 6 * (1 - k) + 1;
           c.beginPath(); c.ellipse(p.x, p.y, r, r * 0.8, 0, 0, TAU); c.stroke();
+        } else if (p.type === 'bolt') {
+          const h = Math.min(1, k * 2.2), tl = Math.max(0, h - 0.45);
+          c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(' + p.rgb + ',' + (1 - k * 0.6).toFixed(3) + ')'; c.lineWidth = 7 * (1 - k) + 2; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(p.x + (p.x2 - p.x) * tl, p.y + (p.y2 - p.y) * tl); c.lineTo(p.x + (p.x2 - p.x) * h, p.y + (p.y2 - p.y) * h); c.stroke(); c.globalCompositeOperation = 'source-over';
         } else if (p.type === 'flash') {
           const a = (1 - k) * (Fx.reduced ? 0.3 : 0.85), r = p.r * (0.6 + 0.4 * k);
           c.globalCompositeOperation = 'lighter';

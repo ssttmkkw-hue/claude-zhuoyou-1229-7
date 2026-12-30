@@ -8,6 +8,10 @@
 
 测试入口是 `tests.html`，同样双击运行，页面显示通过数、失败原因和种子。
 
+- `index.html`：真实规则对局。
+- `index.html?scene=sample`：固定数据的表现测试场景（第 1 步样片，现用真实规则结算）。
+- `index.html?seed=任意文字`：指定种子，同种子同操作结果一致。
+
 ## 目录
 
 | 路径 | 内容 |
@@ -18,7 +22,8 @@
 | `js/data/`、`js/rules/` | 船员数据与规则核心（只处理数据） |
 | `js/view/` | Canvas 场景、立牌、粒子、主循环 |
 | `js/ui/` | DOM 界面与输入 |
-| `js/app/` | 会话、演出导演、启动 |
+| `js/ai/` | 电脑船长（只发命令，不改数据） |
+| `js/app/` | 会话、演出导演、对局流程、启动 |
 | `js/audio/` | WebAudio 合成音效 |
 | `js/test/` | 测试用例与框架 |
 | `assets/` | 素材与 `credits.csv` 许可清单 |
@@ -33,7 +38,19 @@ node tools/run-tests.js
 ```
 
 ```bash
+node tools/accept-step2.js
+```
+
+```bash
+node tools/check-input.js
+```
+
+```bash
 node tools/accept-step1.js
+```
+
+```bash
+node tools/gen-art.js
 ```
 
 各步的验收结果见 `docs/handoff/`。
