@@ -32,6 +32,8 @@
         <div id="route-body"></div>
       </aside>
 
+      <div id="tide" aria-label="潮汐航线" hidden></div>
+
       <button id="btn-refresh" class="btn small ctl" type="button"><span class="ico ico-cycle" aria-hidden="true"></span><span class="btn-text">刷新 · <b>1</b> 金</span></button>
       <button id="btn-freeze" class="btn small ctl" type="button" aria-pressed="false"><span class="ico ico-lock" aria-hidden="true"></span><span class="btn-text">冻结</span></button>
       <button id="btn-upgrade" class="btn small ctl" type="button"><span class="ico ico-up" aria-hidden="true"></span><span class="btn-text">升级船坞</span></button>
@@ -79,8 +81,10 @@
 <script defer src="js/core/anim.js"></script>
 <script defer src="js/core/rng.js"></script>
 <script defer src="js/core/board.js"></script>
+<script defer src="js/data/balance.js"></script>
 <script defer src="js/data/crew.js"></script>
 <script defer src="js/data/heroes.js"></script>
+<script defer src="js/rules/routes.js"></script>
 <script defer src="js/rules/combat.js"></script>
 <script defer src="js/rules/game.js"></script>
 <script defer src="js/rules/replay.js"></script>
@@ -99,6 +103,7 @@
 <script defer src="saves/demo.js"></script>
 <script defer src="js/app/director.js"></script>
 <script defer src="js/ui/screens.js"></script>
+<script defer src="js/ui/tide.js"></script>
 <script defer src="js/app/game.js"></script>
 <script defer src="js/ui/input.js"></script>
 <script defer src="js/app/main.js"></script>

@@ -39,8 +39,20 @@ const ACC = {
   plates: (pts) => pts.map((p) => `<path d="${p}" fill="url(#gz)" stroke="#2f5fa8" stroke-width="4" stroke-linejoin="round"/>`).join(''),
   crown: (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k || 1})">${F('M-28 0 L-34 -34 L-14 -16 L0 -42 L14 -16 L34 -34 L28 0 Z', '#ffc45a', ' stroke="#a85d16" stroke-width="3"')}</g>`,
   prop: (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k || 1})">${S('M0 0 L0 -40', '#5b3320', 9)}<ellipse cx="-44" cy="-44" rx="46" ry="11" fill="url(#cu)"/><ellipse cx="44" cy="-44" rx="46" ry="11" fill="#f5bd80"/><circle cx="0" cy="-44" r="10" fill="#5b3320"/></g>`,
+  drum: (x, y) => `<ellipse cx="${x}" cy="${y + 44}" rx="50" ry="16" fill="#5b3320"/><rect x="${x - 50}" y="${y}" width="100" height="44" fill="url(#cu)"/><ellipse cx="${x}" cy="${y}" rx="50" ry="16" fill="#fff3d6"/>${S(`M${x - 50} ${y + 6} L${x - 26} ${y + 44} L${x} ${y + 12} L${x + 26} ${y + 44} L${x + 50} ${y + 6}`, '#3a1d0a', 4)}${S(`M${x + 20} ${y - 6} L${x + 70} ${y - 60}`, '#e7cf9a', 8)}<circle cx="${x + 72}" cy="${y - 62}" r="10" fill="#e7cf9a"/>`,
+  horn: (x, y, a) => `<g transform="rotate(${a} ${x} ${y})">${F(`M${x - 12} ${y} L${x + 12} ${y} L${x} ${y - 150} Z`, '#fff3d6', ' stroke="#c9a164" stroke-width="3"')}${S(`M${x - 9} ${y - 30} L${x + 7} ${y - 44} M${x - 7} ${y - 62} L${x + 5} ${y - 76} M${x - 5} ${y - 94} L${x + 3} ${y - 106}`, '#c9a164', 4)}</g>`,
+  lure: (x, y) => `${S(`M${x} ${y} C${x + 10} ${y - 70} ${x + 60} ${y - 96} ${x + 96} ${y - 60}`, '#5a5f7a', 8)}<circle cx="${x + 100}" cy="${y - 50}" r="40" fill="#ffe36e" fill-opacity=".3"/><circle cx="${x + 100}" cy="${y - 50}" r="18" fill="#fff6cf"/>`,
+  whistle: (x, y) => `<rect x="${x}" y="${y}" width="56" height="22" rx="8" fill="url(#cu)"/><circle cx="${x + 12}" cy="${y + 24}" r="20" fill="url(#cu)"/><circle cx="${x + 12}" cy="${y + 24}" r="8" fill="#3a1d0a"/>`,
+  coin: (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r || 24}" fill="#ffc45a" stroke="#a85d16" stroke-width="6"/><circle cx="${x}" cy="${y}" r="${(r || 24) * 0.45}" fill="none" stroke="#a85d16" stroke-width="4"/>`,
+  bomb: (x, y) => `<circle cx="${x}" cy="${y}" r="40" fill="#2a2f48"/><circle cx="${x - 12}" cy="${y - 14}" r="10" fill="#5a5f7a"/><rect x="${x - 10}" y="${y - 54}" width="20" height="18" fill="#5a5f7a"/>${S(`M${x} ${y - 54} C${x + 6} ${y - 80} ${x + 30} ${y - 76} ${x + 36} ${y - 96}`, '#e7cf9a', 5)}${ACC_flame(x + 38, y - 92, 0.42)}`,
+  cross: (x, y) => `<rect x="${x - 40}" y="${y - 30}" width="80" height="62" rx="10" fill="#fffaf0" stroke="#9a9ab4" stroke-width="4"/><rect x="${x - 8}" y="${y - 22}" width="16" height="46" fill="#d6402c"/><rect x="${x - 23}" y="${y - 7}" width="46" height="16" fill="#d6402c"/>`,
+  harpoon: (x, y, a) => `<g transform="rotate(${a} ${x} ${y})">${S(`M${x} ${y} L${x + 150} ${y}`, '#aab6d6', 9)}${F(`M${x + 150} ${y - 16} L${x + 196} ${y} L${x + 150} ${y + 16} L${x + 160} ${y} Z`, '#dfe6f7')}</g>`,
+  bolt: (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k || 1})">${F('M0 0 L40 40 L16 46 L52 100 L-14 54 L12 46 Z', '#ffe36e')}</g>`,
+  crate: (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="url(#cu)" stroke="#3a1d0a" stroke-width="4"/>${S(`M${x} ${y + h / 2} L${x + w} ${y + h / 2} M${x + w / 3} ${y} L${x + w / 3} ${y + h} M${x + 2 * w / 3} ${y} L${x + 2 * w / 3} ${y + h}`, '#5b3320', 4)}`,
   flame: (x, y, k) => `<g transform="translate(${x} ${y}) scale(${k || 1})">${F('M0 0 C-26 -18 -18 -52 0 -84 C18 -52 26 -18 0 0 Z', '#ffb347')}${F('M0 -6 C-12 -18 -8 -36 0 -54 C8 -36 12 -18 0 -6 Z', '#fff6cf')}</g>`
 };
+
+function ACC_flame(x, y, k) { return `<g transform="translate(${x} ${y}) scale(${k || 1})">${F('M0 0 C-26 -18 -18 -52 0 -84 C18 -52 26 -18 0 0 Z', '#ffb347')}${F('M0 -6 C-12 -18 -8 -36 0 -54 C8 -36 12 -18 0 -6 Z', '#fff6cf')}</g>`; }
 
 /* ---------- 体型模板（均朝右） ---------- */
 const BODY = {
@@ -132,6 +144,34 @@ const BODY = {
       S('M384 200 C372 160 384 132 408 116 M418 198 C426 160 446 142 470 138', PAL.ink[1], 6) + `<circle cx="408" cy="114" r="8" fill="${PAL.ink[1]}"/><circle cx="472" cy="138" r="8" fill="${PAL.ink[1]}"/>` +
       hi('M96 286 C130 250 180 240 226 248') + rim('M300 380 C260 420 196 430 140 414');
   },
+  frog(o) {    /* 蹲坐的蛙 */
+    return E(160, 440, 70, 24, PAL[o.main][2]) + E(360, 444, 76, 24, PAL[o.main][2]) +
+      S('M150 360 C110 380 100 420 130 440', 'url(#m)', 34) + S('M356 372 C404 384 420 420 396 442', 'url(#m)', 34) +
+      E(256, 340, 150, 112, 'url(#m)') + E(280, 378, 104, 70, 'url(#s)') +
+      `<circle cx="222" cy="214" r="52" fill="url(#m)"/><circle cx="330" cy="208" r="56" fill="url(#m)"/>` + eye(232, 210, 26) + eye(342, 204, 28) +
+      S('M250 300 Q320 332 396 290', '#3a2226', 6) + dot(300, 262, 5) + dot(330, 260, 5) + hi('M130 300 C150 250 200 226 250 230') + rim('M404 340 C400 400 340 440 262 448');
+  },
+  fish(o) {    /* 飞鱼：round 为圆滚滚的河豚体型 */
+    const ry = o.round ? 124 : 84, rx = o.round ? 136 : 164, t = 300 - ry, b = 300 + ry;
+    return F('M120 300 L30 220 L58 300 L30 384 Z', 'url(#m)') + F(`M220 ${t + 14} C250 ${t - 70} 320 ${t - 60} 340 ${t + 16} Z`, PAL[o.main][2]) +
+      E(270, 300, rx, ry, 'url(#m)') + F(`M150 ${300 + ry * 0.45} C230 ${b} 340 ${b} 420 ${300 + ry * 0.3} C360 ${300 + ry * 0.75} 220 ${300 + ry * 0.8} 150 ${300 + ry * 0.45} Z`, 'url(#s)') +
+      F('M250 330 C230 380 196 404 160 408 C190 372 204 344 214 318 Z', PAL[o.main][2]) +
+      eye(372, 276, 20) + S('M420 318 Q398 334 372 326', '#3a2226', 5) + S('M316 250 C306 290 306 320 318 352', PAL[o.main][2], 5) +
+      hi(`M150 ${300 - ry * 0.5} C200 ${300 - ry * 0.95} 280 ${t} 350 ${300 - ry * 0.75}`) + rim(`M${270 + rx} 300 C${270 + rx - 10} ${300 + ry * 0.7} 340 ${b} 260 ${b}`);
+  },
+  jelly(o) {   /* 浮空水母 */
+    const tent = [170, 214, 256, 298, 342].map((x, i) => S(`M${x} 300 C${x - 20} 350 ${x + 20} 390 ${x - 6 + i * 3} 450`, i % 2 ? 'url(#s)' : 'url(#m)', 14)).join('');
+    return tent + F('M112 300 C112 180 180 120 256 120 C332 120 400 180 400 300 C370 324 330 300 300 318 C270 300 240 324 212 318 C180 300 142 324 112 300 Z', 'url(#m)') +
+      F('M150 280 C160 210 200 170 250 160 C210 190 190 230 186 284 Z', '#ffffff', ' fill-opacity=".28"') + eye(226, 248, 18) + eye(296, 246, 19) + S('M240 280 Q262 294 284 280', '#3a2226', 5) +
+      hi('M140 250 C156 190 200 150 256 140') + rim('M400 300 C400 230 372 176 330 146');
+  },
+  snail(o) {   /* 背壳的蜗牛 */
+    return F('M60 440 C60 410 110 400 170 404 L420 404 C470 404 486 420 480 444 C380 462 160 462 60 440 Z', 'url(#s)') +
+      S('M400 410 C420 360 420 320 410 280', 'url(#s)', 40) + `<circle cx="408" cy="262" r="44" fill="url(#s)"/>` +
+      S('M392 226 L372 160 M424 224 L442 162', 'url(#s)', 10) + `<circle cx="370" cy="154" r="15" fill="url(#s)"/><circle cx="444" cy="156" r="15" fill="url(#s)"/>` + dot(372, 152, 8) + dot(446, 154, 8) + S('M430 280 Q416 292 398 286', '#3a2226', 4) +
+      `<circle cx="230" cy="290" r="138" fill="url(#m)"/>` + S('M230 194 a96 96 0 1 1 -96 96 a66 66 0 1 1 66 66 a38 38 0 1 1 38 -38', PAL[o.main][2], 12) +
+      hi('M116 240 C136 190 180 162 230 160') + rim('M368 290 C368 366 306 428 230 428');
+  },
   drone(o) {   /* 无人机 */
     return S('M190 350 L160 430 L130 440 M160 430 L172 460 M322 350 L352 430 L382 440 M352 430 L340 460', 'url(#cu)', 12) +
       `<rect x="130" y="232" width="252" height="140" rx="70" fill="url(#m)"/>` + `<rect x="130" y="292" width="252" height="18" fill="url(#k)"/>` +
@@ -161,7 +201,37 @@ const CREW = {
       S('M250 162 L250 60 L380 92', 'url(#cu)', 12) + S('M250 110 L300 162 M250 60 L214 162', '#5b3320', 6) + S('M380 92 L380 138', '#e7cf9a', 4) + `<circle cx="380" cy="146" r="9" fill="none" stroke="url(#cu)" stroke-width="5"/>` +
       `<circle cx="250" cy="56" r="10" fill="#ffc45a"/>` + S('M320 200 q10 -14 22 -2 M380 208 q10 -14 22 -2 M150 240 q8 -12 20 -2', '#2f5fa8', 4) },
   hive_carrier: { body: 'bee', main: 'amber', sub: 'sand', add: () => ACC.crown(398, 200, 0.9) },
-  drone: { body: 'drone', main: 'slate', acc: 'teal', scale: 0.78, add: () => ACC.prop(256, 236, 1) }
+  drone: { body: 'drone', main: 'slate', acc: 'teal', scale: 0.78, add: () => ACC.prop(256, 236, 1) },
+  /* ---- 第 4 步新增 ---- */
+  tide_drone: { body: 'drone', main: 'teal', acc: 'amber', scale: 0.78, add: () => ACC.prop(256, 236, 1) + S('M150 330 q20 -16 40 0 t40 0 t40 0', '#fffaf0', 6) },
+  putty_snail: { body: 'snail', main: 'sand', sub: 'cream', add: () => ACC.plates(['M150 210 C190 180 260 176 310 206 L296 250 C250 232 200 234 164 252 Z']) + ACC.brush(470, 330, 30) },
+  buoy_jelly: { body: 'jelly', main: 'coral', sub: 'amber', add: () => `<rect x="232" y="76" width="48" height="50" rx="10" fill="url(#cu)"/><circle cx="256" cy="66" r="16" fill="#ffe36e"/><circle cx="256" cy="66" r="34" fill="#ffe36e" fill-opacity=".25"/>` + F('M112 300 C200 316 312 316 400 300 L400 280 C312 296 200 296 112 280 Z', '#fffaf0') },
+  deck_runner: { body: 'perch', main: 'slate', sub: 'cream', acc: 'coral', add: () => ACC.scarf(316, 268, '#58d6f0') + ACC.scroll(250, 400, -8) },
+  scrap_magpie: { body: 'perch', main: 'ink', sub: 'cream', acc: 'amber', add: () => E(206, 306, 60, 34, '#fffaf0', 18) + ACC.coin(452, 262, 22) + ACC.coin(150, 446, 18) },
+  glaze_apprentice: { body: 'frog', main: 'teal', sub: 'cream', add: () => ACC.brush(430, 360, 26) + ACC.plates(['M214 330 C250 316 310 316 344 332 L334 372 C300 384 250 384 224 372 Z']) },
+  shard_gull: { body: 'flyer', main: 'cream', sub: 'cream', acc: 'amber', add: () => ACC.plates(['M300 286 L340 276 L330 318 Z', 'M232 300 L270 292 L258 332 Z', 'M420 280 L452 300 L424 316 Z']) },
+  hatch_frog: { body: 'frog', main: 'moss', sub: 'sand', add: () => `<ellipse cx="276" cy="150" rx="120" ry="26" fill="url(#cu)" transform="rotate(-10 276 150)"/><ellipse cx="276" cy="144" rx="96" ry="16" fill="#5b3320" transform="rotate(-10 276 144)"/>` + ACC.key(120, 330, -20) },
+  tin_shepherd: { body: 'goose', main: 'slate', sub: 'slate', acc: 'amber', add: () => ACC.cap(378, 92, 42) + [150, 200, 250, 300].map((x) => `<circle cx="${x}" cy="300" r="7" fill="#20284a"/>`).join('') + S('M430 180 L470 60 C440 40 420 60 430 86', '#e7cf9a', 9) },
+  whistle_marten: { body: 'mammal', main: 'amber', sub: 'cream', ears: 'round', tail: 'long', add: () => ACC.scarf(300, 262, '#27345f') + ACC.whistle(336, 226) },
+  drum_pecker: { body: 'perch', main: 'rose', sub: 'cream', acc: 'copper', add: () => F('M300 132 L330 70 L350 130 L384 84 L380 146 Z', '#d6402c') + ACC.drum(396, 372) },
+  bollard_toad: { body: 'frog', main: 'olive', sub: 'sand', add: () => S('M110 330 C180 372 330 376 410 330', '#e7cf9a', 12).replace('/>', ' stroke-dasharray="18 8"/>') + ACC.anchor(256, 396, 0.6) },
+  enamel_ray: { body: 'fish', main: 'indigo', sub: 'glaze', add: () => F('M210 250 C150 170 90 150 40 160 C90 200 130 250 170 300 Z', 'url(#m)') + ACC.plates(['M220 236 C270 214 330 218 370 244 L356 276 C316 262 268 262 232 276 Z']) },
+  bellows_puffer: { body: 'fish', round: true, main: 'amber', sub: 'cream', add: () => [[200, 180, -30], [270, 168, 0], [340, 184, 30], [396, 230, 58]].map((q) => `<g transform="rotate(${q[2]} ${q[0]} ${q[1]})">${F(`M${q[0] - 10} ${q[1]} L${q[0] + 10} ${q[1]} L${q[0]} ${q[1] - 34} Z`, '#a85d16')}</g>`).join('') + ACC.plates(['M190 330 C240 350 300 350 350 330 L340 366 C300 380 240 380 200 366 Z']) },
+  nest_barge: { body: 'whale', main: 'moss', sub: 'sand', add: () => ACC.crate(210, 96, 150, 70) + `<circle cx="250" cy="92" r="20" fill="#ffe0a3"/><circle cx="310" cy="88" r="22" fill="#ffe0a3"/>` + dot(256, 90, 5) + dot(318, 86, 5) + F('M270 90 L288 96 L270 102 Z', '#e08a2e') + F('M332 86 L350 92 L332 98 Z', '#e08a2e') },
+  mirror_slug: { body: 'snail', main: 'plum', sub: 'rose', add: () => `<ellipse cx="230" cy="290" rx="74" ry="92" fill="#dff5ff" stroke="url(#cu)" stroke-width="10"/>` + S('M196 250 L236 220 M206 300 L262 256', '#ffffff', 8) },
+  harpoon_marlin: { body: 'fish', main: 'teal', sub: 'cream', add: () => ACC.harpoon(420, 300, -4) + F('M230 220 C250 120 330 110 360 222 Z', PAL.teal[2]) },
+  rear_gunner: { body: 'goose', main: 'olive', sub: 'sand', acc: 'amber', add: () => ACC.goggles(372, 112) + `<rect x="30" y="246" width="110" height="34" rx="10" fill="#55628f" transform="rotate(-14 86 262)"/><circle cx="36" cy="276" r="20" fill="#20284a"/>` },
+  glaze_master: { body: 'wader', main: 'plum', sub: 'cream', acc: 'amber', add: () => ACC.bicorne(372, 86, 50) + ACC.brush(240, 300, -34) + ACC.plates(['M214 262 C240 244 290 244 318 262 L308 316 C282 330 244 330 222 316 Z']) },
+  swarm_conductor: { body: 'owl', main: 'teal', sub: 'cream', acc: 'amber', add: () => S('M366 300 L470 190', '#fffaf0', 8) + `<circle cx="472" cy="188" r="9" fill="#ffe36e"/>` + F('M196 330 L316 330 L300 420 L212 420 Z', '#1c2450', ' fill-opacity=".85"') },
+  launch_ramp: { body: 'mammal', main: 'coral', sub: 'cream', ears: 'point', tail: 'stub', stripe: '#6b2530', add: () => ACC.goggles(238, 150) + ACC.prop(120, 300, 0.6) },
+  relay_captain: { body: 'wader', main: 'indigo', sub: 'cream', acc: 'amber', add: () => ACC.cap(372, 84, 40) + ACC.flag(220, 262, -30, '#58d6f0', '#fffaf0') },
+  ram_narwhal: { body: 'whale', main: 'slate', sub: 'cream', scale: 0.84, add: () => ACC.horn(486, 250, 70) },
+  sapper_mole: { body: 'mammal', main: 'brown', sub: 'sand', ears: 'round', tail: 'stub', add: () => ACC.goggles(240, 154) + ACC.bomb(410, 400) },
+  tide_surgeon: { body: 'wader', main: 'cream', sub: 'cream', acc: 'coral', add: () => ACC.cross(250, 300) + ACC.cap(372, 84, 38) },
+  kiln_phoenix: { body: 'flyer', main: 'coral', sub: 'amber', acc: 'amber', add: () => ACC.flame(120, 120, 1.1) + ACC.flame(60, 250, 0.9) + ACC.flame(150, 470, 0.8) + ACC.plates(['M236 262 C270 244 316 246 346 268 L330 300 C300 288 268 288 244 298 Z']) + ACC.crown(372, 172, 0.7) },
+  ark_tortoise: { body: 'tortoise', main: 'moss', sub: 'sand', acc: 'copper', add: () => ACC.crate(170, 70, 190, 90) + F('M158 74 L266 20 L372 74 Z', '#27345f') + ACC.prop(266, 40, 0.6) },
+  tempest_roc: { body: 'flyer', main: 'indigo', sub: 'slate', acc: 'amber', add: () => ACC.bolt(190, 120, 1.1) + ACC.bolt(280, 330, 0.8) + ACC.crown(370, 172, 0.8) },
+  abyss_angler: { body: 'fish', round: true, main: 'ink', sub: 'plum', add: () => ACC.lure(330, 190) + [366, 388, 410].map((x) => F(`M${x} 322 L${x + 10} 348 L${x + 20} 322 Z`, '#fffaf0')).join('') }
 };
 
 /* ---------- 船长徽章：黄铜圆框 + 夜色底 + 半身像。与船员立牌区分开 ---------- */

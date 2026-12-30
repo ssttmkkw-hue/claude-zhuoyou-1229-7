@@ -39,15 +39,23 @@
     const P = () => s.players[pid];
     const B = STD.Rules.CFG;
     /* 每轮动作次数有上限，超过后不再发命令 */
+    /* 潮汐航线：按排好的甲板估一个分，加一点打法偏好，同分由种子裁决 */
+    function pickRoute() {
+      const offer = s.routeOffer && s.routeOffer[pid]; if (!offer || !offer.length || !STD.Routes) return;
+      const d = P().deck, has = (i) => (d[i] ? 1 : 0), power = (i) => (d[i] ? d[i].atk : 0);
+      const score = { tailwind: (has(0) + has(1)) * 3 + (power(0) + power(1) >= 6 ? 1 : 0), fog: (has(4) + has(5)) * 3, backflow: 4 + (d.filter(Boolean).length <= 4 ? 1 : 0) };
+      const bias = { rush: 'tailwind', steady: 'fog', focus: 'backflow' }[profile || s.players[pid].ai] || null;
+      let best = null, bs = -1;
+      offer.forEach((id) => { const v = (score[id] || 0) + (id === bias ? 1 : 0) + rng.next() * 0.9; if (v > bs) { bs = v; best = id; } });
+      if (best && (best !== P().route || P().routeLeft < STD.Routes.LAST)) run({ type: 'route', route: best });
+    }
     const run = (cmd) => { if (acts >= MAX_ACTIONS) return false; acts++; return exec(Object.assign({ p: pid }, cmd)).ok; };
     let guard = 0, refreshed = 0, acts = 0;
     if (!P().alive || s.phase !== 'recruit') return 0;
     const hero = (STD.HEROES && STD.HEROES[P().hero]) || {};
 
     /* 航线：有候选就选第一条顺手的 */
-    if (s.routeOffer && s.routeOffer[pid] && s.routeOffer[pid].length && !P().route) {
-      const offer = s.routeOffer[pid]; run({ type: 'route', route: offer[rng.int(offer.length)] });
-    }
+/* 航线在排好阵之后再选，见 pickRoute */
 
     /* 升级：到了计划轮次，或费用已经很便宜；前期保证升完还能买一人 */
     const wantUp = () => { const p = P(); return p.tier < B.MAX_TIER && p.gold >= p.upCost && (s.round >= pf.upBy[p.tier] || p.upCost <= 2) && (p.gold - p.upCost >= B.BUY || s.round >= 6 || p.deck.filter(Boolean).length >= 4); };
@@ -82,13 +90,15 @@
       if (best) {
         const full = deckN() >= B.DECK;
         const benchFree = STD.Board.countEmpty(p.bench);
-        if (!full && benchFree > 0) { if (!run({ type: 'buy', shop: best.i, to: { zone: 'bench', idx: STD.Board.firstEmpty(p.bench) } })) break; settle(); continue; }
+        /* 落点：新船员只能先进候场舱；舱满时先把舱里的人补上甲板腾出位置 */
+        const dest = () => { let b = STD.Board.firstEmpty(P().bench); if (b < 0) { settle(); b = STD.Board.firstEmpty(P().bench); } return b >= 0 ? { zone: 'bench', idx: b } : null; };
+        if (!full && dest()) { if (!run({ type: 'buy', shop: best.i, to: dest() })) break; settle(); continue; }
         /* 甲板已满：成对的先留在舱里；明显更强就换掉最弱的 */
         const w = weakest(kit);
         if (best.have >= 1 && benchFree > 1) { if (!run({ type: 'buy', shop: best.i, to: { zone: 'bench', idx: STD.Board.firstEmpty(p.bench) } })) break; settle(); continue; }
         if (w && best.v > w.v + 2.5 && space >= 0) {
           if (benchFree === 0 && !run({ type: 'sell', from: { zone: w.zone, idx: w.idx } })) break;
-          if (!run({ type: 'buy', shop: best.i, to: { zone: 'bench', idx: Math.max(0, STD.Board.firstEmpty(P().bench)) } })) break;
+          if (!dest() || !run({ type: 'buy', shop: best.i, to: dest() })) break;
           settle(); continue;
         }
       }
@@ -102,6 +112,7 @@
     /* 钱不够了但升降机上有凑对的船员：冻结到下一轮 */
     const p2 = P();
     if (!p2.frozen && p2.gold < B.BUY && p2.shop.some((u) => u && countOf(p2, u.crew) >= 1)) run({ type: 'freeze' });
+    pickRoute();
     return acts;
 
     /* 把候场舱里最强的补上甲板，必要时替换甲板上更弱的 */

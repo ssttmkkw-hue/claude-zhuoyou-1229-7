@@ -4,7 +4,7 @@
 (function (g) {
   'use strict';
   const STD = g.STD, B = STD.Board;
-  const VERSION = 'rules-0.3';
+  const VERSION = 'rules-0.4';
   const CFG = {
     HP: 28, DECK: 6, BENCH: 8,
     BUY: 3, SELL: 1, REFRESH: 1,
@@ -27,6 +27,9 @@
   const goldFor = (round) => Math.min(CFG.GOLD_MAX, CFG.GOLD_BASE + round);
   const slotsFor = (tier) => CFG.SLOTS[tier - 1];
   const hero = (p) => (STD.HEROES && p.hero ? STD.HEROES[p.hero] : null) || {};
+
+  /* 换一个种子继续（平衡研究用）：之后的商店、配对、战斗与电脑决策都按新种子走 */
+  function reseed(s, seed) { s.seed = String(seed); STREAMS.forEach((k) => { s.rng[k] = STD.Rng.create(s.seed + '|' + k).save(); }); return s; }
 
   function create(opt) {
     const seed = String(opt.seed);
@@ -152,6 +155,7 @@
     if (s.routes && STD.Routes) STD.Routes.offer(s);
     s.pairs = pairUp(s);
     ev.push({ type: 'round_start', round: s.round, pairs: STD.clone(s.pairs) });
+    if (s.routeOffer) ev.push({ type: 'route_offer', round: s.round, routes: STD.Routes.IDS.slice() });
   }
 
   function sideOf(s, p) {
@@ -292,7 +296,7 @@
       case 'route': {
         if (!s.routes || !STD.Routes) return fail('本局未开启潮汐航线');
         const r = STD.Routes.choose(s, p, cmd.route); if (!r.ok) return fail(r.reason);
-        ev.push({ type: 'route', p: p.id, route: cmd.route });
+        ev.push({ type: 'route', p: p.id, route: cmd.route, left: p.routeLeft });
         return done();
       }
       default: return fail('未知命令');
@@ -325,5 +329,5 @@
   }
   const digest = (s) => STD.Combat.fnv(JSON.stringify(s));
 
-  STD.Rules = { VERSION, CFG, create, exec, apply, check, digest, goldFor, slotsFor, refreshUnit, mkUnit, sideOf, owned, locate };
+  STD.Rules = { VERSION, CFG, create, reseed, exec, apply, check, digest, goldFor, slotsFor, refreshUnit, mkUnit, sideOf, owned, locate };
 })(typeof window !== 'undefined' ? window : globalThis);

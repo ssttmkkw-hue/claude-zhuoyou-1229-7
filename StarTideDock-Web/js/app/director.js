@@ -208,6 +208,7 @@
         Object.assign(t, { x: pos.x, y: pos.y, s: pos.s, ox: 0, oy: 0, sc: 1, alpha: 1, rot: 0, lift: 0, sx: 1, sy: 1, flash: 0, z: 0, side, battle: u.summoned });
       }));
       Hud.setEnemyLabel(b.names[es]);
+      if (STD.Tide) { STD.Tide.battle(b.events[0], ms); Tokens.proj = []; }
       const won = end.winner === ms, lost = end.winner === es, hull = info.hull;
       Audio.stopAll(); Audio.play(lost ? 'lose' : 'win');
       Hud.setPhase('交锋结束（已跳过演出）｜共 ' + end.attacks + ' 次冲撞' + (end.capped ? '（达到上限判平）' : ''));
@@ -237,6 +238,7 @@
       Audio.play('whoosh');
       await A.tween(S, { enemy: 1 }, d(980), E.outCubic, sc);
       Hud.setEnemyLabel(b.names[es]);
+      if (STD.Tide) STD.Tide.battle(start, ms);
       Hud.setPhase('交锋｜' + (start.first === ms ? '我方人多，先攻' : '对方先攻') + ' · 自动进行，战果已由规则算定');
       Director.mark('engage', { first: start.first === ms ? 'me' : 'foe' });
       await A.wait(d(280), sc);
@@ -284,14 +286,34 @@
           Object.assign(t, { x: pos.x, y: pos.y, s: pos.s, ox: 0, oy: 0, sc: 0.3, alpha: 0, rot: 0, lift: 0, sx: 1, sy: 1 });
           A.tween(t, { sc: 1, alpha: 1 }, d(220), E.outBack, sc);
           const p = Tokens.screenPos(u.id);
-          Fx.ring(p.x, p.y, '255,214,140', 18, 90); Fx.smoke(p.x, p.y - 40 * p.s, 5, 30);
+          Fx.ring(p.x, p.y, u.crew === 'tide_drone' ? '120,230,200' : '255,214,140', 18, u.crew === 'tide_drone' ? 130 : 90); Fx.smoke(p.x, p.y - 40 * p.s, 5, 30);
           Audio.play('summon'); Director.mark('summon', { crew: u.crew });
           Hud.announce((ev.side === ms ? '我方' : '对方') + '召唤了' + nameOf(u.crew));
           await A.wait(d(170), sc);
         } else if (ev.t === 'fizzle') {
-          const p = Tokens.screenPos(ev.by) || gone[ev.by];
-          if (p) Fx.text('甲板已满', p.x, p.y - 150 * p.s - 20, { color: '#ffd9d0', stroke: '#3a0e08', size: 24, max: 800, rise: 14 });
+          const p = Tokens.screenPos(ev.by) || gone[ev.by] || (ev.token === 'tide_drone' ? posOf(ev.side, 2.5) : null);
+          if (p) Fx.text(ev.token === 'tide_drone' ? '甲板已满，回流落空' : '甲板已满', p.x, p.y - 150 * p.s - 20, { color: '#ffd9d0', stroke: '#3a0e08', size: 24, max: 800, rise: 14 });
           await A.wait(d(90), sc);
+        } else if (ev.t === 'grant') {
+          const p = Tokens.screenPos(ev.u);
+          if (p) { Fx.ring(p.x, p.y, '255,214,140', 22, 96); Fx.text('获得' + ((STD.KEYWORDS[ev.key] || {}).name || ''), p.x, p.y - 150 * p.s - 34, { color: '#ffe9a8', stroke: '#3a1d0a', size: 26, max: 900, rise: 18 }); Audio.play('buff'); await A.wait(d(160), sc); }
+        } else if (ev.t === 'route') {
+          /* 航线触发提示：顺风在出手前亮起；雾港的减免数字跟着那次伤害一起出（见 hit）；回流先报幕再召唤 */
+          const who = ev.side === ms ? '我方' : '对方';
+          if (ev.kind === 'tailwind') {
+            const p = Tokens.screenPos(ev.u);
+            if (p) { Fx.ring(p.x, p.y, '255,196,90', 26, 120); Fx.text('顺风 +' + ev.n, p.x, p.y - 150 * p.s - 84, { color: '#ffd98a', stroke: '#3a1d0a', size: 30, max: 1000, rise: 22 }); }
+            if (STD.Tide) STD.Tide.spend(ev.u);
+            Audio.play('route'); Director.mark('route', { kind: 'tailwind' }); Hud.announce(who + '顺风线触发，这次攻击 +' + ev.n);
+            await A.wait(d(170), sc);
+          } else if (ev.kind === 'fog') {
+            Hud.announce(who + '雾港线触发，这次伤害 −' + ev.n);       /* 画面提示在命中那一刻出，见 hit */
+          } else if (ev.kind === 'backflow') {
+            const p = posOf(ev.side, 2.5);
+            Fx.text('回流线 · 补位', p.x, p.y - 190 * p.s, { color: '#a8f3dc', stroke: '#0c2b2a', size: 30, max: 1000, rise: 20 });
+            Audio.play('route'); Director.mark('route', { kind: 'backflow' }); Hud.announce(who + '回流线触发，补一架回流无人机');
+            await A.wait(d(200), sc);
+          }
         } else if (ev.t === 'end') {
           if (ret) await ret;
           await A.wait(d(380), sc);
@@ -334,6 +356,13 @@
     hit(h, v, ux, uy, counter) {
       const p = Tokens.screenPos(v.uid), cx = p.x, cy = p.y - 72 * p.s, ang = Math.atan2(uy, ux);
       const ix = cx - ux * 44, iy = cy - uy * 44;
+      if (h.reduced) {
+        /* 雾港线：减免数字与这次伤害同时出现 */
+        Fx.ring(cx, cy, '170,210,255', 30, 130);
+        Fx.text('雾港 −' + h.reduced, cx, cy - 150, { color: '#cfe4ff', stroke: '#10244a', size: 28, max: 1000, rise: 20 });
+        Audio.play('route'); Director.mark('route', { kind: 'fog' });
+        if (STD.Tide) STD.Tide.spend(v.uid);
+      }
       if (h.absorbed) {
         /* 破甲：釉面穹壳瞬间换成碎片 */
         v.d.shield = false; A.tween(v, { shieldA: 0 }, 1);

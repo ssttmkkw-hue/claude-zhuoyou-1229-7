@@ -1,12 +1,20 @@
 /* 在 Node 里加载规则层（脚本清单取自 tests.html，去掉测试文件），返回 STD 命名空间。 */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const root = path.resolve(__dirname, '..', '..');
-function load() {
+/* opt.base：忽略 js/data/balance.js 里的覆盖，按初值加载（平衡前的数据）；opt.balance：用给定的平衡表代替文件里的 */
+function load(opt) {
+  opt = opt || {};
   const html = fs.readFileSync(path.join(root, 'tests.html'), 'utf8');
   const files = [...html.matchAll(/<script defer src="([^"]+)"/g)].map((m) => m[1]).filter((f) => !/js\/test\//.test(f));
   const box = { console, Date, Math, JSON, Set, Map, Promise, setTimeout };
   vm.createContext(box);
-  files.forEach((f) => vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), box, { filename: f }));
+  files.forEach((f) => {
+    vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), box, { filename: f });
+    if (/data\/balance\.js$/.test(f)) {
+      if (opt.base) box.STD.BALANCE = { crew: {}, tokens: {}, heroes: {}, routes: {} };
+      else if (opt.balance) box.STD.BALANCE = JSON.parse(JSON.stringify(opt.balance));
+    }
+  });
   return box.STD;
 }
 const STYLES = ['steady', 'rush', 'focus'];

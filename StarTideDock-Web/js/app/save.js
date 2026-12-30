@@ -31,6 +31,7 @@
       if (!Number.isInteger(p.hp) || p.hp > 60) return bad('耐久数值无效');
       if (!Number.isInteger(p.tier) || p.tier < 1 || p.tier > R.CFG.MAX_TIER) return bad('船坞等级无效');
       if (p.hero && !(STD.HEROES && STD.HEROES[p.hero])) return bad('未知船长');
+      if (p.route && !(STD.Routes && STD.Routes.DEFS[p.route])) return bad('未知航线');
       const all = p.deck.concat(p.bench, p.shop);
       for (let k = 0; k < all.length; k++) { const u = all[k]; if (u && (!STD.CREW[u.crew] || !Number.isInteger(u.atk) || !Number.isInteger(u.hp) || u.atk < 0 || u.hp < 1 || u.atk > 999 || u.hp > 999)) return bad('船员数据无效'); }
     }

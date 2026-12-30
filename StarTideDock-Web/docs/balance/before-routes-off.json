@@ -1,0 +1,823 @@
+{
+ "label": "before-off",
+ "rules": "rules-0.4",
+ "seed": "bal",
+ "games": 1000,
+ "asked": 1000,
+ "routes": false,
+ "base": true,
+ "ms": 21700,
+ "summary": {
+  "avgRounds": 15.174,
+  "minRounds": 12,
+  "maxRounds": 21,
+  "reachedCap": 0,
+  "battles": 48836,
+  "drawRate": 0.172,
+  "avgAttacks": 9.371,
+  "avgDamage": 6.863,
+  "capped": 0,
+  "anomalies": 0,
+  "rejectedCommands": 0,
+  "invariantBreaks": 0,
+  "routeFired": 0
+ },
+ "crew": {
+  "lamp_hermit": {
+   "name": "灯塔寄居蟹",
+   "tier": 1,
+   "kit": "common",
+   "atk": 1,
+   "hp": 4,
+   "bought": 7423,
+   "fights": 25934,
+   "win": 0.455,
+   "finalN": 19,
+   "finalPlace": 1
+  },
+  "glider_navigator": {
+   "name": "鼯鼠领航员",
+   "tier": 1,
+   "kit": "tempo",
+   "atk": 3,
+   "hp": 2,
+   "bought": 8075,
+   "fights": 30837,
+   "win": 0.482,
+   "finalN": 39,
+   "finalPlace": 1
+  },
+  "rivet_sparrow": {
+   "name": "铆钉麻雀",
+   "tier": 1,
+   "kit": "summon",
+   "atk": 2,
+   "hp": 1,
+   "bought": 1692,
+   "fights": 4538,
+   "win": 0.524,
+   "finalN": 0,
+   "finalPlace": null
+  },
+  "glaze_otter": {
+   "name": "釉彩水獭",
+   "tier": 1,
+   "kit": "shield",
+   "atk": 1,
+   "hp": 2,
+   "bought": 2043,
+   "fights": 5593,
+   "win": 0.558,
+   "finalN": 1,
+   "finalPlace": 1
+  },
+  "putty_snail": {
+   "name": "补釉蜗牛",
+   "tier": 1,
+   "kit": "shield",
+   "atk": 1,
+   "hp": 3,
+   "bought": 11842,
+   "fights": 52573,
+   "win": 0.628,
+   "finalN": 129,
+   "finalPlace": 1
+  },
+  "buoy_jelly": {
+   "name": "浮标水母",
+   "tier": 1,
+   "kit": "summon",
+   "atk": 1,
+   "hp": 3,
+   "bought": 5198,
+   "fights": 16641,
+   "win": 0.418,
+   "finalN": 1,
+   "finalPlace": 1
+  },
+  "deck_runner": {
+   "name": "甲板信鸽",
+   "tier": 1,
+   "kit": "tempo",
+   "atk": 2,
+   "hp": 2,
+   "bought": 6729,
+   "fights": 22817,
+   "win": 0.448,
+   "finalN": 8,
+   "finalPlace": 1
+  },
+  "scrap_magpie": {
+   "name": "拾荒喜鹊",
+   "tier": 1,
+   "kit": "common",
+   "atk": 2,
+   "hp": 2,
+   "bought": 5910,
+   "fights": 19263,
+   "win": 0.45,
+   "finalN": 10,
+   "finalPlace": 1
+  },
+  "ceramic_tug": {
+   "name": "陶甲鲸拖船",
+   "tier": 2,
+   "kit": "shield",
+   "atk": 2,
+   "hp": 3,
+   "bought": 5827,
+   "fights": 16245,
+   "win": 0.579,
+   "finalN": 76,
+   "finalPlace": 1
+  },
+  "bilge_cat": {
+   "name": "舱底猫",
+   "tier": 2,
+   "kit": "common",
+   "atk": 2,
+   "hp": 2,
+   "bought": 2426,
+   "fights": 5200,
+   "win": 0.561,
+   "finalN": 0,
+   "finalPlace": null
+  },
+  "net_spider": {
+   "name": "缆网蛛",
+   "tier": 2,
+   "kit": "summon",
+   "atk": 1,
+   "hp": 3,
+   "bought": 2399,
+   "fights": 5836,
+   "win": 0.581,
+   "finalN": 3,
+   "finalPlace": 1
+  },
+  "glaze_apprentice": {
+   "name": "上釉学徒",
+   "tier": 2,
+   "kit": "shield",
+   "atk": 2,
+   "hp": 2,
+   "bought": 3686,
+   "fights": 9044,
+   "win": 0.573,
+   "finalN": 17,
+   "finalPlace": 1
+  },
+  "shard_gull": {
+   "name": "拾瓷鸥",
+   "tier": 2,
+   "kit": "shield",
+   "atk": 3,
+   "hp": 2,
+   "bought": 6596,
+   "fights": 18967,
+   "win": 0.483,
+   "finalN": 52,
+   "finalPlace": 1
+  },
+  "hatch_frog": {
+   "name": "舱盖蛙",
+   "tier": 2,
+   "kit": "summon",
+   "atk": 2,
+   "hp": 1,
+   "bought": 1395,
+   "fights": 2824,
+   "win": 0.405,
+   "finalN": 3,
+   "finalPlace": 1
+  },
+  "tin_shepherd": {
+   "name": "铁皮牧鹅",
+   "tier": 2,
+   "kit": "summon",
+   "atk": 1,
+   "hp": 3,
+   "bought": 2338,
+   "fights": 5595,
+   "win": 0.426,
+   "finalN": 2,
+   "finalPlace": 1
+  },
+  "whistle_marten": {
+   "name": "哨音貂",
+   "tier": 2,
+   "kit": "tempo",
+   "atk": 2,
+   "hp": 2,
+   "bought": 6055,
+   "fights": 15349,
+   "win": 0.387,
+   "finalN": 13,
+   "finalPlace": 1
+  },
+  "drum_pecker": {
+   "name": "鼓点啄木鸟",
+   "tier": 2,
+   "kit": "tempo",
+   "atk": 1,
+   "hp": 4,
+   "bought": 5421,
+   "fights": 13801,
+   "win": 0.406,
+   "finalN": 24,
+   "finalPlace": 1
+  },
+  "bollard_toad": {
+   "name": "系缆桩蟾",
+   "tier": 2,
+   "kit": "common",
+   "atk": 1,
+   "hp": 5,
+   "bought": 4474,
+   "fights": 11116,
+   "win": 0.447,
+   "finalN": 26,
+   "finalPlace": 1
+  },
+  "anchor_tortoise": {
+   "name": "锚链陆龟",
+   "tier": 3,
+   "kit": "shield",
+   "atk": 2,
+   "hp": 6,
+   "bought": 6670,
+   "fights": 17265,
+   "win": 0.571,
+   "finalN": 241,
+   "finalPlace": 1
+  },
+  "signal_heron": {
+   "name": "信号鹭",
+   "tier": 3,
+   "kit": "common",
+   "atk": 3,
+   "hp": 3,
+   "bought": 3665,
+   "fights": 5972,
+   "win": 0.563,
+   "finalN": 88,
+   "finalPlace": 1
+  },
+  "boiler_badger": {
+   "name": "锅炉獾",
+   "tier": 3,
+   "kit": "common",
+   "atk": 4,
+   "hp": 3,
+   "bought": 4515,
+   "fights": 9132,
+   "win": 0.555,
+   "finalN": 96,
+   "finalPlace": 1
+  },
+  "relay_swift": {
+   "name": "传令雨燕",
+   "tier": 3,
+   "kit": "tempo",
+   "atk": 3,
+   "hp": 2,
+   "bought": 2791,
+   "fights": 4021,
+   "win": 0.376,
+   "finalN": 12,
+   "finalPlace": 1
+  },
+  "enamel_ray": {
+   "name": "珐琅鳐",
+   "tier": 3,
+   "kit": "shield",
+   "atk": 3,
+   "hp": 4,
+   "bought": 6846,
+   "fights": 20264,
+   "win": 0.602,
+   "finalN": 388,
+   "finalPlace": 1
+  },
+  "bellows_puffer": {
+   "name": "风箱河豚",
+   "tier": 3,
+   "kit": "shield",
+   "atk": 2,
+   "hp": 4,
+   "bought": 4008,
+   "fights": 7326,
+   "win": 0.533,
+   "finalN": 63,
+   "finalPlace": 1
+  },
+  "nest_barge": {
+   "name": "巢箱驳船",
+   "tier": 3,
+   "kit": "summon",
+   "atk": 2,
+   "hp": 4,
+   "bought": 4589,
+   "fights": 9001,
+   "win": 0.514,
+   "finalN": 94,
+   "finalPlace": 1
+  },
+  "mirror_slug": {
+   "name": "镜面海兔",
+   "tier": 3,
+   "kit": "summon",
+   "atk": 2,
+   "hp": 3,
+   "bought": 2508,
+   "fights": 3839,
+   "win": 0.467,
+   "finalN": 17,
+   "finalPlace": 1
+  },
+  "harpoon_marlin": {
+   "name": "鱼叉旗鱼",
+   "tier": 3,
+   "kit": "tempo",
+   "atk": 4,
+   "hp": 2,
+   "bought": 4807,
+   "fights": 9415,
+   "win": 0.42,
+   "finalN": 60,
+   "finalPlace": 1
+  },
+  "rear_gunner": {
+   "name": "尾炮鹅",
+   "tier": 3,
+   "kit": "tempo",
+   "atk": 3,
+   "hp": 4,
+   "bought": 4781,
+   "fights": 9573,
+   "win": 0.496,
+   "finalN": 104,
+   "finalPlace": 1
+  },
+  "kiln_keeper": {
+   "name": "守窑火蜥",
+   "tier": 4,
+   "kit": "shield",
+   "atk": 3,
+   "hp": 5,
+   "bought": 3323,
+   "fights": 7102,
+   "win": 0.759,
+   "finalN": 422,
+   "finalPlace": 1
+  },
+  "hangar_goose": {
+   "name": "机库鹅",
+   "tier": 4,
+   "kit": "summon",
+   "atk": 3,
+   "hp": 4,
+   "bought": 2274,
+   "fights": 2992,
+   "win": 0.631,
+   "finalN": 86,
+   "finalPlace": 1
+  },
+  "storm_petrel": {
+   "name": "风暴海燕",
+   "tier": 4,
+   "kit": "tempo",
+   "atk": 5,
+   "hp": 3,
+   "bought": 3039,
+   "fights": 4997,
+   "win": 0.43,
+   "finalN": 67,
+   "finalPlace": 1
+  },
+  "glaze_master": {
+   "name": "釉彩大匠",
+   "tier": 4,
+   "kit": "shield",
+   "atk": 3,
+   "hp": 5,
+   "bought": 3266,
+   "fights": 6676,
+   "win": 0.633,
+   "finalN": 215,
+   "finalPlace": 1
+  },
+  "swarm_conductor": {
+   "name": "群鸣指挥",
+   "tier": 4,
+   "kit": "summon",
+   "atk": 3,
+   "hp": 4,
+   "bought": 2266,
+   "fights": 2899,
+   "win": 0.571,
+   "finalN": 69,
+   "finalPlace": 1
+  },
+  "launch_ramp": {
+   "name": "弹射鼬",
+   "tier": 4,
+   "kit": "summon",
+   "atk": 2,
+   "hp": 3,
+   "bought": 1191,
+   "fights": 854,
+   "win": 0.43,
+   "finalN": 12,
+   "finalPlace": 1
+  },
+  "relay_captain": {
+   "name": "接力队长",
+   "tier": 4,
+   "kit": "tempo",
+   "atk": 3,
+   "hp": 5,
+   "bought": 3075,
+   "fights": 5400,
+   "win": 0.497,
+   "finalN": 110,
+   "finalPlace": 1
+  },
+  "ram_narwhal": {
+   "name": "冲角独角鲸",
+   "tier": 4,
+   "kit": "tempo",
+   "atk": 5,
+   "hp": 4,
+   "bought": 2446,
+   "fights": 3214,
+   "win": 0.482,
+   "finalN": 57,
+   "finalPlace": 1
+  },
+  "sapper_mole": {
+   "name": "爆破鼹",
+   "tier": 4,
+   "kit": "common",
+   "atk": 4,
+   "hp": 3,
+   "bought": 2204,
+   "fights": 2499,
+   "win": 0.61,
+   "finalN": 63,
+   "finalPlace": 1
+  },
+  "tide_surgeon": {
+   "name": "潮汐医师",
+   "tier": 4,
+   "kit": "common",
+   "atk": 2,
+   "hp": 6,
+   "bought": 2845,
+   "fights": 4383,
+   "win": 0.651,
+   "finalN": 172,
+   "finalPlace": 1
+  },
+  "dock_leviathan": {
+   "name": "浮坞巨鲸",
+   "tier": 5,
+   "kit": "shield",
+   "atk": 6,
+   "hp": 9,
+   "bought": 1994,
+   "fights": 5749,
+   "win": 0.674,
+   "finalN": 771,
+   "finalPlace": 1
+  },
+  "clockwork_admiral": {
+   "name": "发条提督",
+   "tier": 5,
+   "kit": "tempo",
+   "atk": 4,
+   "hp": 6,
+   "bought": 1709,
+   "fights": 3461,
+   "win": 0.716,
+   "finalN": 322,
+   "finalPlace": 1
+  },
+  "hive_carrier": {
+   "name": "蜂巢母舰",
+   "tier": 5,
+   "kit": "summon",
+   "atk": 4,
+   "hp": 5,
+   "bought": 1713,
+   "fights": 2657,
+   "win": 0.529,
+   "finalN": 105,
+   "finalPlace": 1
+  },
+  "kiln_phoenix": {
+   "name": "窑变凤",
+   "tier": 5,
+   "kit": "shield",
+   "atk": 5,
+   "hp": 5,
+   "bought": 1919,
+   "fights": 5364,
+   "win": 0.649,
+   "finalN": 685,
+   "finalPlace": 1
+  },
+  "ark_tortoise": {
+   "name": "方舟陆龟",
+   "tier": 5,
+   "kit": "summon",
+   "atk": 4,
+   "hp": 8,
+   "bought": 1911,
+   "fights": 4709,
+   "win": 0.645,
+   "finalN": 476,
+   "finalPlace": 1
+  },
+  "tempest_roc": {
+   "name": "飓风大鹏",
+   "tier": 5,
+   "kit": "tempo",
+   "atk": 5,
+   "hp": 7,
+   "bought": 1881,
+   "fights": 4382,
+   "win": 0.558,
+   "finalN": 334,
+   "finalPlace": 1
+  },
+  "abyss_angler": {
+   "name": "深渊鮟鱇",
+   "tier": 5,
+   "kit": "common",
+   "atk": 6,
+   "hp": 6,
+   "bought": 1820,
+   "fights": 4599,
+   "win": 0.653,
+   "finalN": 448,
+   "finalPlace": 1
+  }
+ },
+ "heroes": {
+  "abacus": {
+   "n": 1028,
+   "place": 5.049,
+   "top4": 0.402,
+   "first": 0.089
+  },
+  "ember": {
+   "n": 1003,
+   "place": 4.329,
+   "top4": 0.521,
+   "first": 0.129
+  },
+  "flo": {
+   "n": 983,
+   "place": 4.405,
+   "top4": 0.517,
+   "first": 0.138
+  },
+  "gordon": {
+   "n": 999,
+   "place": 4.381,
+   "top4": 0.523,
+   "first": 0.113
+  },
+  "marrow": {
+   "n": 1026,
+   "place": 4.69,
+   "top4": 0.467,
+   "first": 0.128
+  },
+  "qinglan": {
+   "n": 992,
+   "place": 4.08,
+   "top4": 0.579,
+   "first": 0.162
+  },
+  "quill": {
+   "n": 997,
+   "place": 4.558,
+   "top4": 0.495,
+   "first": 0.139
+  },
+  "vane": {
+   "n": 972,
+   "place": 4.484,
+   "top4": 0.501,
+   "first": 0.102
+  }
+ },
+ "styles": {
+  "focus": {
+   "n": 2666,
+   "place": 4.559,
+   "top4": 0.476,
+   "first": 0.141
+  },
+  "rush": {
+   "n": 2667,
+   "place": 4.977,
+   "top4": 0.425,
+   "first": 0.025
+  },
+  "steady": {
+   "n": 2667,
+   "place": 3.965,
+   "top4": 0.599,
+   "first": 0.209
+  }
+ },
+ "kitsInBattle": {
+  "mixed": {
+   "fights": 45719,
+   "win": 0.496
+  },
+  "shield": {
+   "fights": 29250,
+   "win": 0.623
+  },
+  "summon": {
+   "fights": 4328,
+   "win": 0.471
+  },
+  "tempo": {
+   "fights": 14980,
+   "win": 0.376
+  }
+ },
+ "kitsFinal": {
+  "empty": {
+   "n": 7000,
+   "place": 5,
+   "top4": 0.429,
+   "first": 0
+  },
+  "mixed": {
+   "n": 242,
+   "place": 1,
+   "top4": 1,
+   "first": 1
+  },
+  "shield": {
+   "n": 656,
+   "place": 1,
+   "top4": 1,
+   "first": 1
+  },
+  "summon": {
+   "n": 31,
+   "place": 1,
+   "top4": 1,
+   "first": 1
+  },
+  "tempo": {
+   "n": 71,
+   "place": 1,
+   "top4": 1,
+   "first": 1
+  }
+ },
+ "routeStats": {},
+ "matchup": {},
+ "byRound": {
+  "1": {
+   "battles": 4000,
+   "dmg": 1.09,
+   "attacks": 1.634
+  },
+  "2": {
+   "battles": 4000,
+   "dmg": 1.592,
+   "attacks": 3.757
+  },
+  "3": {
+   "battles": 4000,
+   "dmg": 2.341,
+   "attacks": 5.393
+  },
+  "4": {
+   "battles": 4000,
+   "dmg": 3.251,
+   "attacks": 8.423
+  },
+  "5": {
+   "battles": 4000,
+   "dmg": 3.857,
+   "attacks": 10.359
+  },
+  "6": {
+   "battles": 4000,
+   "dmg": 4.844,
+   "attacks": 11.628
+  },
+  "7": {
+   "battles": 4000,
+   "dmg": 6.072,
+   "attacks": 11.573
+  },
+  "8": {
+   "battles": 3968,
+   "dmg": 7.224,
+   "attacks": 11.352
+  },
+  "9": {
+   "battles": 3751,
+   "dmg": 7.84,
+   "attacks": 11.585
+  },
+  "10": {
+   "battles": 3331,
+   "dmg": 8.742,
+   "attacks": 11.857
+  },
+  "11": {
+   "battles": 2794,
+   "dmg": 9.735,
+   "attacks": 12.023
+  },
+  "12": {
+   "battles": 2280,
+   "dmg": 10.125,
+   "attacks": 11.811
+  },
+  "13": {
+   "battles": 1823,
+   "dmg": 10.426,
+   "attacks": 11.694
+  },
+  "14": {
+   "battles": 1299,
+   "dmg": 10.171,
+   "attacks": 12.132
+  },
+  "15": {
+   "battles": 817,
+   "dmg": 10.053,
+   "attacks": 12.731
+  },
+  "16": {
+   "battles": 450,
+   "dmg": 9.938,
+   "attacks": 13.422
+  },
+  "17": {
+   "battles": 196,
+   "dmg": 9.454,
+   "attacks": 13.862
+  },
+  "18": {
+   "battles": 86,
+   "dmg": 9.407,
+   "attacks": 14.395
+  },
+  "19": {
+   "battles": 26,
+   "dmg": 9.885,
+   "attacks": 13.615
+  },
+  "20": {
+   "battles": 12,
+   "dmg": 11,
+   "attacks": 14.167
+  },
+  "21": {
+   "battles": 3,
+   "dmg": 11.333,
+   "attacks": 15
+  }
+ },
+ "tierSpread": {
+  "1": {
+   "min": 0.418,
+   "max": 0.628,
+   "gap": 0.21
+  },
+  "2": {
+   "min": 0.387,
+   "max": 0.581,
+   "gap": 0.194
+  },
+  "3": {
+   "min": 0.376,
+   "max": 0.602,
+   "gap": 0.226
+  },
+  "4": {
+   "min": 0.43,
+   "max": 0.759,
+   "gap": 0.329
+  },
+  "5": {
+   "min": 0.529,
+   "max": 0.716,
+   "gap": 0.187
+  }
+ }
+}

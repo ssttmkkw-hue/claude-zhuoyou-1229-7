@@ -19,7 +19,7 @@
     });
     STD.Input.init();
     STD.Assets.load(() => {
-      STD.Screens.init();
+      STD.Screens.init(); STD.Tide.init();
       Game.boot(q);
       STD.Stage.start();
       document.body.classList.add('ready');

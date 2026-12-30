@@ -84,6 +84,8 @@
       h += '<div class="stats"><span><span class="shape-atk"></span>' + d.atk + '<i>攻击</i></span><span><span class="shape-hp"></span>' + Math.max(0, d.hp) + '<i>船体</i></span></div>';
       kws.forEach((k) => { h += '<p class="kw"><b>' + STD.KEYWORDS[k].name + '</b>' + STD.KEYWORDS[k].text + '</p>'; });
       if (def.text) h += '<p class="kw">' + esc(def.text) + (d.elite ? '<i>（精英：数值翻倍）</i>' : '') + '</p>';
+      if (def.role) h += '<p class="role"><b>定位</b>' + esc(def.role) + '</p>';
+      if (def.counter) h += '<p class="role"><b>克制</b>' + esc(def.counter) + '</p>';
       h += '<p class="line">' + esc(def.line || '') + '</p>';
       if (hint) h += '<p class="act">' + esc(hint) + '</p>';
       return h;

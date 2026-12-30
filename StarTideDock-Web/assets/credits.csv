@@ -29,8 +29,41 @@ assets/captains/flo.svg,灯匠芙洛徽章立绘,本项目自制（tools/gen-art
 assets/captains/gordon.svg,老锚戈登徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
 assets/captains/qinglan.svg,釉师青岚徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
 assets/captains/abacus.svg,账房算盘鸦徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
-assets/captains/marrow.svg,船长徽章（第 4 步备用）徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
-assets/captains/vane.svg,船长徽章（第 4 步备用）徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
-assets/captains/ember.svg,船长徽章（第 4 步备用）徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
-assets/captains/quill.svg,船长徽章（第 4 步备用）徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
+assets/captains/marrow.svg,坞匠玛罗船长徽章,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；第 4 步启用；替换规格见 docs/art-brief.md
+assets/captains/vane.svg,风标瓦恩船长徽章,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；第 4 步启用；替换规格见 docs/art-brief.md
+assets/captains/ember.svg,炉工小烬船长徽章,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；第 4 步启用；替换规格见 docs/art-brief.md
+assets/captains/quill.svg,书记官翎船长徽章,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；第 4 步启用；替换规格见 docs/art-brief.md
+assets/crew/putty_snail.svg,补釉蜗牛立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/buoy_jelly.svg,浮标水母立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/deck_runner.svg,甲板信鸽立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/scrap_magpie.svg,拾荒喜鹊立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/glaze_apprentice.svg,上釉学徒立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/shard_gull.svg,拾瓷鸥立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/hatch_frog.svg,舱盖蛙立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/tin_shepherd.svg,铁皮牧鹅立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/whistle_marten.svg,哨音貂立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/drum_pecker.svg,鼓点啄木鸟立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/bollard_toad.svg,系缆桩蟾立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/enamel_ray.svg,珐琅鳐立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/bellows_puffer.svg,风箱河豚立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/nest_barge.svg,巢箱驳船立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/mirror_slug.svg,镜面海兔立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/harpoon_marlin.svg,鱼叉旗鱼立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/rear_gunner.svg,尾炮鹅立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/glaze_master.svg,釉彩大匠立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/swarm_conductor.svg,群鸣指挥立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/launch_ramp.svg,弹射鼬立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/relay_captain.svg,接力队长立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/ram_narwhal.svg,冲角独角鲸立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/sapper_mole.svg,爆破鼹立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/tide_surgeon.svg,潮汐医师立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/kiln_phoenix.svg,窑变凤立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/ark_tortoise.svg,方舟陆龟立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/tempest_roc.svg,飓风大鹏立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/abyss_angler.svg,深渊鮟鱇立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+assets/crew/tide_drone.svg,回流无人机立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,第 4 步新增；生成器与配方同为本项目原创；替换规格见 docs/art-brief.md
+js/ui/tide.js（PATHS）,潮汐航线三枚徽记（顺风 / 雾港 / 回流）,本项目自制（手写 SVG 路径，写在代码里）,StarTideDock-Web 项目组,项目自有,可用,DOM 图标与说明共用；甲板投影由 js/view/tokens.js 程序绘制
 saves/demo-midgame.json,中盘演示存档（第 8 轮招募）,本项目自制（tools/make-demo.js 由规则核心生成）,StarTideDock-Web 项目组,项目自有,可用,saves/demo.js 为同一内容的内嵌副本
+saves/route-choice-r3.json,航线选择存档（第 3 轮公开航线时）,本项目自制（tools/route-study.js 由规则核心生成）,StarTideDock-Web 项目组,项目自有,可用,平衡研究与验收用；可在「导入存档」里打开
+saves/route-choice-r6.json,航线选择存档（第 6 轮公开航线时）,本项目自制（tools/route-study.js 由规则核心生成）,StarTideDock-Web 项目组,项目自有,可用,平衡研究与验收用；可在「导入存档」里打开
+saves/route-choice-r9.json,航线选择存档（第 9 轮公开航线时）,本项目自制（tools/route-study.js 由规则核心生成）,StarTideDock-Web 项目组,项目自有,可用,平衡研究与验收用；可在「导入存档」里打开

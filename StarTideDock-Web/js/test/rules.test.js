@@ -249,7 +249,7 @@
       const r = R.exec(s, { type: 'buy', p: 0, shop: 0, to: { zone: 'bench', idx: 6 } });
       T.ok(r.ok && r.events.some((e) => e.type === 'merged'));
       const e = p.deck[3]; T.ok(e && e.elite, '精英留在原甲板位');
-      T.eq(e.atk, 2 * 2 + 2); T.eq(e.hp, 3 * 2 + 4); T.ok(e.shield);
+      const tug = STD.CREW.ceramic_tug; T.eq(e.atk, tug.atk * 2 + 2); T.eq(e.hp, tug.hp * 2 + 4); T.ok(e.shield);
       T.eq(p.bench.filter(Boolean).length, 0); T.deep(R.check(s), []);
       const pool = s.pool.ceramic_tug; R.exec(s, { type: 'sell', p: 0, from: { zone: 'deck', idx: 3 } });
       T.eq(s.pool.ceramic_tug, pool + 3, '精英占三份库存'); T.deep(R.check(s), []);
@@ -289,10 +289,11 @@
       const lead = give(s, 0, 'lamp_hermit', 'deck', 1); give(s, 0, 'signal_heron', 'deck', 3); const right = give(s, 0, 'glaze_otter', 'deck', 4);
       setShop(s, 0, ['bilge_cat', null, null]);
       R.exec(s, { type: 'buy', p: 0, shop: 0, to: { zone: 'bench', idx: 0 } });
-      T.eq(lead.atk, 2); T.eq(lead.hp, 5);
+      const L = STD.CREW.lamp_hermit, O = STD.CREW.glaze_otter;
+      T.eq(lead.atk, L.atk + 1); T.eq(lead.hp, L.hp + 1);
       give(s, 1, 'lamp_hermit', 'deck', 0);
       R.exec(s, { type: 'sail' });
-      T.eq(right.bA, 1); T.eq(right.hp, 3, '永久加成带回招募'); T.eq(lead.hp, 5, '战斗伤害不带回');
+      T.eq(right.bA, 1); T.eq(right.hp, O.hp + 1, '永久加成带回招募'); T.eq(lead.hp, L.hp + 1, '战斗伤害不带回');
     });
   });
 

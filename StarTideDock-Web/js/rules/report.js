@@ -23,6 +23,14 @@
     return { units, board };
   }
 
+  /* 一句话说清这条航线本场起了什么作用 */
+  function routeText(r) {
+    if (r.id === 'backflow') return r.fired ? '补了一架回流无人机' : '没有触发';
+    if (!r.covered) return '对应号位没有船员';
+    if (!r.fired) return '照顾 ' + r.covered + ' 人，没有触发';
+    return r.id === 'tailwind' ? '触发 ' + r.fired + ' 次，共 +' + r.value + ' 攻击' : '触发 ' + r.fired + ' 次，共减免 ' + r.value + ' 点';
+  }
+
   function build(b, side) {
     const ev = b.events, st = ev[0], end = ev[ev.length - 1], foe = 1 - side;
     const units = {}, who = (s) => (s === side ? '我方' : '对方');
@@ -30,6 +38,9 @@
     const reg = (u, s) => { units[u.id] = { id: u.id, side: s, crew: u.crew, elite: !!u.elite, tier: u.tier, power: u.atk + u.hp, dealt: 0, kills: 0 }; };
     st.sides.forEach((S, s) => S.units.forEach((u) => { if (u) reg(u, s); }));
     const blocked = [0, 0], shields = [0, 0], kills = [], lines = [], summons = [0, 0];
+    /* 航线：双方各自选了哪条、触发了几次、合计数值 */
+    const RD = (STD.Routes && STD.Routes.DEFS) || {};
+    const routes = [0, 1].map((s) => (st.sides[s].route && RD[st.sides[s].route] ? { id: st.sides[s].route, name: RD[st.sides[s].route].name, fired: 0, value: 0, covered: 0 } : null));
     let n = 0;
     const credit = (byId, r, fx) => {
       const v = units[r.u], by = units[byId]; if (!v) return;
@@ -37,12 +48,12 @@
       if (by && r.dmg > 0) by.dealt += r.dmg;
       if (r.dead) { if (by) by.kills++; kills.push({ by: byId, victim: r.u, n, fx: !!fx, power: v.power, side: v.side }); }
     };
-    const part = (r) => (r.absorbed ? '被陶甲挡下 ' + (r.blocked || 0) : r.dmg > 0 ? '−' + r.dmg + (r.dead ? '，击倒' : '') : '无伤');
+    const part = (r) => (r.absorbed ? '被陶甲挡下 ' + (r.blocked || 0) : r.dmg > 0 ? '−' + r.dmg + (r.dead ? '，击倒' : '') : '无伤') + (r.reduced ? '（雾港线减免 ' + r.reduced + '）' : '');
     lines.push({ kind: 'start', text: '我方 ' + st.sides[side].units.filter(Boolean).length + ' 人，对方 ' + st.sides[foe].units.filter(Boolean).length + ' 人；' + (st.first === side ? '我方' : '对方') + '先攻' });
     ev.forEach((e) => {
       if (e.t === 'attack') {
         n++; credit(e.a, e.toD); credit(e.d, e.toA);
-        lines.push({ kind: e.side === side ? 'mine' : 'foe', n, text: '第 ' + n + ' 次冲撞　' + tag(e.a) + ' → ' + tag(e.d) + '：' + part(e.toD) + '；反击：' + part(e.toA) + (e.extra ? '（追加攻击）' : '') + (e.bonus ? '（航线 +' + e.bonus + '）' : '') });
+        lines.push({ kind: e.side === side ? 'mine' : 'foe', n, text: '第 ' + n + ' 次冲撞　' + tag(e.a) + ' → ' + tag(e.d) + '：' + part(e.toD) + '；反击：' + part(e.toA) + (e.extra ? '（追加攻击）' : '') + (e.bonus ? '（顺风线 +' + e.bonus + '）' : '') });
       } else if (e.t === 'hit') { credit(e.by, e, true); lines.push({ kind: 'fx', text: '　' + tag(e.by) + '的效果命中' + tag(e.u) + '：' + part(e) }); }
       else if (e.t === 'trigger') lines.push({ kind: 'fx', text: '　' + tag(e.u) + ' 触发「' + (TRIG[e.on] || e.on) + '」' });
       else if (e.t === 'buff') lines.push({ kind: 'fx', text: '　' + tag(e.u) + ' +' + e.atk + '/+' + e.hp + '（现为 ' + e.natk + '/' + e.nhp + '）' });
@@ -50,7 +61,15 @@
       else if (e.t === 'summon') { reg(e.unit, e.side); units[e.unit.id].summoned = true; summons[e.side]++; lines.push({ kind: 'fx', text: '　' + who(e.side) + '召唤 ' + nm(e.unit) + '（' + e.unit.atk + '/' + e.unit.hp + '）到 ' + (e.slot + 1) + ' 号位' }); }
       else if (e.t === 'fizzle') lines.push({ kind: 'fx', text: '　' + who(e.side) + '甲板已满，一次召唤落空' });
       else if (e.t === 'deaths') lines.push({ kind: 'out', text: '　退场：' + e.us.map(tag).join('、') });
-      else if (e.t === 'route') lines.push({ kind: 'fx', text: '　' + (e.text || '航线效果触发') });
+      else if (e.t === 'grant') lines.push({ kind: 'fx', text: '　' + tag(e.u) + ' 获得' + ((STD.KEYWORDS[e.key] || {}).name || e.key) });
+      else if (e.t === 'route') {
+        const r = routes[e.side]; if (!r) return;
+        if (e.kind === 'begin') { r.covered = e.us.length; lines.push({ kind: 'route', text: who(e.side) + '航线「' + r.name + '」' + (e.route === 'backflow' ? '：首名船员阵亡后补一架无人机' : e.us.length ? '：照顾 ' + e.us.map(tag).join('、') : '：对应号位没有船员，本场无人受益') }); }
+        else {
+          r.fired++; r.value += e.kind === 'backflow' ? 1 : e.n;
+          lines.push({ kind: 'route', text: '　' + (e.kind === 'tailwind' ? tag(e.u) + ' 乘顺风线，这次攻击 +' + e.n : e.kind === 'fog' ? tag(e.u) + ' 借雾港线，这次伤害 −' + e.n : who(e.side) + '回流线触发，补一架回流无人机') });
+        }
+      }
     });
     const won = end.winner === side, lost = end.winner === foe;
     /* 关键击杀：败方被击倒的最强单位；平局取全场最强的被击倒者 */
@@ -64,6 +83,7 @@
       result: won ? 'win' : lost ? 'loss' : 'draw', damage: end.damage, attacks: end.attacks, first: st.first === side ? 'me' : 'foe', capped: !!end.capped, anomaly: end.anomaly || null,
       names: [b.names[side], b.names[foe]], parts, partsSum: sum, cappedDamage: !!parts && sum > end.damage,
       blocked: { mine: blocked[side], foe: blocked[foe] }, shields: { mine: shields[side], foe: shields[foe] }, summons: { mine: summons[side], foe: summons[foe] },
+      routes: { mine: routes[side] ? Object.assign({ text: routeText(routes[side]) }, routes[side]) : null, foe: routes[foe] ? Object.assign({ text: routeText(routes[foe]) }, routes[foe]) : null },
       keyKill: key ? { by: tag(key.by), victim: tag(key.victim), n: key.n, fx: key.fx } : null,
       best: { mine: best(side), foe: best(foe) }, kills: kills.length, lines, digest: b.digest
     };

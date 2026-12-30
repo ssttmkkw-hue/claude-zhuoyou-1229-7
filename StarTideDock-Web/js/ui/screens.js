@@ -46,7 +46,8 @@
         const c = STD.HEROES[id];
         h += '<button class="cap" data-act="pick" data-arg="' + id + '" aria-pressed="' + (o.picked === id ? 'true' : 'false') + '"' + (i === 0 ? ' data-focus' : '') + '><img src="' + c.art + '" alt=""><b>' + esc(c.name) + '</b><small>' + esc(c.title) + '</small><p>' + esc(c.text) + '</p><p class="why">' + esc(c.why) + '</p></button>';
       });
-      h += '</div><div class="row-btns"><span class="grow">三选一。七名电脑船长各自随机选择，可能与你相同。种子 ' + esc(o.seed) + '</span>';
+      h += '</div><button class="toggle" data-act="routes" role="switch" aria-checked="' + (o.routes ? 'true' : 'false') + '"><span class="knob" aria-hidden="true"></span><b>潮汐航线：' + (o.routes ? '开' : '关') + '</b><span>第 3 轮起每 3 轮公开三条航线，每人选一条，按甲板号位照顾船员，持续三场。关闭则是基础规则。</span></button>';
+      h += '<div class="row-btns"><span class="grow">三选一。七名电脑船长各自随机选择，可能与你相同。种子 ' + esc(o.seed) + '</span>';
       h += '<button class="btn" data-act="back">返回</button><button class="btn primary" data-act="go"' + (o.picked ? '' : ' disabled') + '><span class="ico ico-sail" aria-hidden="true"></span>启航</button></div></div>';
       Screens.show('captain', h, onAct, false);
     },
@@ -62,6 +63,10 @@
       h += '<div><b>关键击倒</b>' + (r.keyKill ? '第 ' + r.keyKill.n + ' 次冲撞' + (r.keyKill.fx ? '后的连锁里' : '') + '，' + esc(r.keyKill.by) + ' 击倒了 ' + esc(r.keyKill.victim) : '本场没有击倒') + '</div>';
       h += '<div><b>陶甲吸收</b>我方挡下 ' + r.blocked.mine + ' 点（' + r.shields.mine + ' 次）· 对方挡下 ' + r.blocked.foe + ' 点（' + r.shields.foe + ' 次）</div>';
       h += '<div><b>输出最高</b>我方 ' + (r.best.mine ? esc(r.best.mine.name) + ' ' + r.best.mine.dealt + ' 点' : '无') + ' · 对方 ' + (r.best.foe ? esc(r.best.foe.name) + ' ' + r.best.foe.dealt + ' 点' : '无') + '</div>';
+      if (r.routes && (r.routes.mine || r.routes.foe)) {
+        const one = (x) => (x ? x.name + '：' + x.text : '没有航线');
+        h += '<div><b>潮汐航线</b>我方 ' + esc(one(r.routes.mine)) + ' · 对方 ' + esc(one(r.routes.foe)) + '</div>';
+      }
       h += '</div><div class="log" tabindex="0" aria-label="逐次结算">' + r.lines.map((l) => '<p class="' + l.kind + '">' + esc(l.text) + '</p>').join('') + '</div>';
       if (o.others && o.others.length) h += '<p class="others">同轮其他对局：' + o.others.map(esc).join('；') + '</p>';
       h += '<div class="row-btns"><span class="grow">战果摘要 ' + esc(r.digest || '') + (r.anomaly ? ' · 异常：' + esc(r.anomaly) : '') + '</span><button class="btn primary" data-act="close" data-focus>关闭</button></div></div>';

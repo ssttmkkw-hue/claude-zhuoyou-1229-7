@@ -14,7 +14,7 @@
   }
 
   function snap(u) {
-    return u ? { id: u.id, side: u.side, slot: u.slot, crew: u.crew, elite: u.elite, token: u.token, atk: u.atk, hp: u.hp, guard: u.guard, shield: u.shield, tier: u.tier } : null;
+    return u ? { id: u.id, side: u.side, slot: u.slot, crew: u.crew, elite: u.elite, token: u.token, copy: !!u.copy, atk: u.atk, hp: u.hp, guard: u.guard, shield: u.shield, tier: u.tier } : null;
   }
 
   /* A、B：{ name, tier, units:[6 个招募单位或 null], sideFx?:[效果], route?:航线 }。opt：{ seed }。 */
@@ -35,15 +35,15 @@
     const find = (id) => { for (let s = 0; s < 2; s++) for (let i = 0; i < CAP.slots; i++) { const u = board[s][i]; if (u && u.id === id) return u; } return null; };
     const n0 = alive(0).length, n1 = alive(1).length;
     const first = n0 > n1 ? 0 : n1 > n0 ? 1 : rng.int(2);
-    const R = opt.routes ? STD.Routes : null;
-    if (R) R.begin({ meta, board, flags, alive, emit });
+    const R = opt.routes && STD.Routes ? STD.Routes.runtime({ meta, board, emit, first }) : null;
 
-    emit({ t: 'start', first, sides: [0, 1].map((s) => ({ name: meta[s].name, tier: meta[s].tier, route: meta[s].route || null, units: board[s].map(snap) })) });
+    emit({ t: 'start', first, sides: [0, 1].map((s) => ({ name: meta[s].name, tier: meta[s].tier, route: opt.routes ? (meta[s].route || null) : null, units: board[s].map(snap) })) });
+    if (R) R.begin();
 
     function fire(on, u, ctx) {
       const d = STD.defOf(u.crew);
       if (!d || !d.fx) return;
-      for (let i = 0; i < d.fx.length; i++) if (d.fx[i].on === on) queue.push({ u, fx: d.fx[i], ctx: ctx || null });
+      for (let i = 0; i < d.fx.length; i++) if (d.fx[i].on === on) queue.push({ u, fx: d.fx[i], ctx: ctx || null, k: on + i });
     }
 
     function pick(u, who, ctx) {
@@ -89,14 +89,15 @@
         alive(v.side).forEach((w) => fire('allyShieldBreak', w, { target: v }));
         return r;
       }
-      if (R) { const cut = R.reduce(v, n, flags); if (cut > 0) { r.reduced = cut; n -= cut; } }
+      if (R) { const cut = R.reduce(v, n); if (cut > 0) { r.reduced = cut; n -= cut; } }
       if (n <= 0) return r;
       v.hp -= n; r.dmg = n; r.hp = v.hp; r.dead = v.hp <= 0;
       if (!r.dead) fire('hurt', v);
       return r;
     }
 
-    function summon(side, tokenId, near, by, elite) {
+    /* o：复制体用，覆盖身材与等级 { atk, hp, tier } */
+    function summon(side, tokenId, near, by, elite, o) {
       const row = board[side];
       let slot = -1;
       if (near >= 0 && near < CAP.slots && !row[near]) slot = near;
@@ -106,15 +107,17 @@
       }
       if (slot < 0) { emit({ t: 'fizzle', by: by ? by.id : null, side, why: 'full', token: tokenId }); return null; }
       const d = STD.defOf(tokenId), m = elite ? 2 : 1;
-      const u = { id: 'x' + side + '_' + (sid++), side, slot, crew: tokenId, elite: !!elite, token: !!d.token, atk: d.atk * m, hp: d.hp * m, tier: d.tier, guard: !!d.guard, shield: !!d.shield, swift: false, twin: !!d.twin, initial: false, gone: false };
+      const u = { id: 'x' + side + '_' + (sid++), side, slot, crew: tokenId, elite: !!elite, token: !!d.token, copy: !!o, atk: (o ? o.atk : d.atk) * m, hp: (o ? o.hp : d.hp) * m, tier: o ? o.tier : d.tier, guard: !!d.guard, shield: !!d.shield, swift: false, twin: !!d.twin, initial: false, gone: false };
       row[slot] = u;
       emit({ t: 'summon', side, slot, unit: snap(u), by: by ? by.id : null });
       alive(side).forEach((w) => { if (w !== u) fire('allySummon', w, { target: u }); });
       return u;
     }
 
-    function exec(u, fx, ctx) {
+    function exec(u, fx, ctx, k) {
       if (fx.on !== 'death' && (u.hp <= 0 || u.gone)) return;
+      if (fx.do === 'attackNow' && ctx && ctx.extra) return;          /* 追加攻击不会再引出追加攻击 */
+      if (fx.limit) { u.cnt = u.cnt || {}; if ((u.cnt[k] || 0) >= fx.limit) return; u.cnt[k] = (u.cnt[k] || 0) + 1; }   /* 每场次数上限 */
       const m = u.elite ? 2 : 1;
       emit({ t: 'trigger', u: u.id, side: u.side, on: fx.on, do: fx.do });
       if (fx.do === 'summon') { for (let k = 0; k < fx.n; k++) summon(u.side, fx.token, u.slot, u, u.elite); }
@@ -131,12 +134,18 @@
         });
       } else if (fx.do === 'attackNow') {
         pick(u, fx.who, ctx).forEach((v) => { if (extra.length < CAP.extra) extra.push(v.id); });
+      } else if (fx.do === 'grant') {
+        /* 赋予关键词：swift 只在开战时赋予才来得及生效 */
+        pick(u, fx.who, ctx).forEach((v) => { if (!v[fx.key]) { v[fx.key] = true; emit({ t: 'grant', u: v.id, by: u.id, key: fx.key }); } });
+      } else if (fx.do === 'copy') {
+        /* 复制体：同名船员、固定身材、按 1 级计；不是初始船员 */
+        pick(u, fx.who, ctx).forEach((v) => summon(u.side, v.crew, u.slot, u, false, { atk: (fx.atk || 1) * m, hp: (fx.hp || 1) * m, tier: 1 }));
       }
     }
     function drain() {
       while (queue.length) {
         if (++chain > CAP.chain) { anomaly = anomaly || 'chain_limit'; queue.length = 0; break; }
-        const q = queue.shift(); exec(q.u, q.fx, q.ctx);
+        const q = queue.shift(); exec(q.u, q.fx, q.ctx, q.k);
       }
     }
     /* 分批处理阵亡：同批双方同时移除，再按先攻方、另一方的顺序触发遗言 */
@@ -153,7 +162,7 @@
         dead.forEach((u) => fire('death', u));
         dead.forEach((u) => alive(u.side).forEach((w) => fire('allyDeath', w, { target: u })));
         drain();
-        if (R) R.afterDeaths(dead, { summon, flags, emit, board });
+        if (R) R.afterDeaths(dead, summon);
       }
     }
 
@@ -164,10 +173,10 @@
       const d = pool[rng.int(pool.length)];
       attacks++;
       let atk = a.atk, bonus = 0;
-      if (R) { bonus = R.attackBonus(a, flags); atk += bonus; }
+      if (R) { bonus = R.attackBonus(a); atk += bonus; }
       const toD = damage(d, atk), toA = damage(a, d.atk);
       emit({ t: 'attack', side: a.side, a: a.id, d: d.id, atk, bonus, toD, toA, extra: !!isExtra });
-      if (a.hp > 0) { fire('afterAttack', a, { target: d }); if (toD.dead) fire('kill', a, { target: d }); }
+      if (a.hp > 0) { fire('afterAttack', a, { target: d, extra: !!isExtra }); if (toD.dead) fire('kill', a, { target: d, extra: !!isExtra }); }
       resolve();
       return true;
     }

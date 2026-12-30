@@ -1,0 +1,669 @@
+{
+ "tests": {
+  "node": "种子 std-20261230｜通过 94/94｜失败 0｜11221 ms",
+  "browser": "通过 94 / 94　失败 0　种子 std-20261230　耗时 2366 ms",
+  "total": 94,
+  "passed": 94,
+  "failed": 0,
+  "checks": [
+   {
+    "pass": true,
+    "what": "tests.html 双击打开全部通过（94/94）"
+   },
+   {
+    "pass": true,
+    "what": "Node 下同一套测试全部通过：种子 std-20261230｜通过 94/94｜失败 0｜11221 ms"
+   }
+  ]
+ },
+ "toggle": {
+  "checks": [
+   {
+    "pass": true,
+    "what": "开关默认关闭"
+   },
+   {
+    "pass": true,
+    "what": "点一下打开，文字变为「开」，并记到本机设置"
+   },
+   {
+    "pass": true,
+    "what": "开启后第 1 轮显示「第 3 轮公开」的提示，甲板出现 1–6 号位编号"
+   },
+   {
+    "pass": true,
+    "what": "甲板号位编号已画出"
+   },
+   {
+    "pass": true,
+    "what": "再开一局时开关保持上次的「开」"
+   },
+   {
+    "pass": true,
+    "what": "键盘空格也能切换（关）"
+   },
+   {
+    "pass": true,
+    "what": "关闭时打到第 4 轮：没有航线面板、没有投影、没有号位编号"
+   },
+   {
+    "pass": true,
+    "what": "关闭时战报里没有航线条目"
+   }
+  ],
+  "offRows": [
+   {
+    "round": 1,
+    "hidden": true,
+    "proj": 0,
+    "nums": false,
+    "on": false,
+    "report": {
+     "mine": null,
+     "foe": null
+    }
+   },
+   {
+    "round": 2,
+    "hidden": true,
+    "proj": 0,
+    "nums": false,
+    "on": false,
+    "report": {
+     "mine": null,
+     "foe": null
+    }
+   },
+   {
+    "round": 3,
+    "hidden": true,
+    "proj": 0,
+    "nums": false,
+    "on": false,
+    "report": {
+     "mine": null,
+     "foe": null
+    }
+   },
+   {
+    "round": 4,
+    "hidden": true,
+    "proj": 0,
+    "nums": false,
+    "on": false,
+    "report": {
+     "mine": null,
+     "foe": null
+    }
+   }
+  ]
+ },
+ "flow": {
+  "rounds": [],
+  "round3": {
+   "hidden": false,
+   "cls": "cards",
+   "cards": [
+    {
+     "id": "tailwind",
+     "pressed": "false",
+     "who": "照顾：补釉蜗牛、补釉蜗牛",
+     "name": "顺风线"
+    },
+    {
+     "id": "fog",
+     "pressed": "false",
+     "who": "5、6 号位现在没有船员",
+     "name": "雾港线"
+    },
+    {
+     "id": "backflow",
+     "pressed": "false",
+     "who": "首名船员阵亡后补一架无人机",
+     "name": "回流线"
+    }
+   ],
+   "chip": null,
+   "vs": [],
+   "route": null,
+   "left": 0,
+   "proj": [],
+   "nums": true,
+   "round": 3,
+   "on": true
+  },
+  "checks": [
+   {
+    "pass": true,
+    "what": "第 3 轮招募开始：甲板上方摊开三张航线卡（顺风 / 雾港 / 回流）"
+   },
+   {
+    "pass": true,
+    "what": "每张卡都写了按当前甲板谁会受益（或号位没人）：顺风线→照顾：补釉蜗牛、补釉蜗牛；雾港线→5、6 号位现在没有船员；回流线→首名船员阵亡后补一架无人机"
+   },
+   {
+    "pass": true,
+    "what": "悬停顺风线：投影落在 1、2 号位"
+   },
+   {
+    "pass": true,
+    "what": "悬停雾港线：投影落在 5、6 号位"
+   },
+   {
+    "pass": true,
+    "what": "悬停回流线：投影落在最左侧空位（deck4:backflow）"
+   },
+   {
+    "pass": true,
+    "what": "移开后投影消失（还没选）"
+   },
+   {
+    "pass": true,
+    "what": "公开轮没选就点出航：提醒一次、不出航（这一轮可以选潮汐航线（甲板上方三选一）。再点一次则不选直接出航）"
+   },
+   {
+    "pass": true,
+    "what": "点选顺风线：收成标签「顺风线 · 本轮起管 3 场 · 改选」"
+   },
+   {
+    "pass": true,
+    "what": "选定后 1、2 号位保留常驻投影"
+   },
+   {
+    "pass": true,
+    "what": "点标签重新摊开，已选的那张带「已选」标记"
+   },
+   {
+    "pass": true,
+    "what": "出航前改选雾港线成功，仍是 3 场"
+   },
+   {
+    "pass": true,
+    "what": "三次选择都记进了命令日志（tailwind→fog→tailwind）"
+   },
+   {
+    "pass": true,
+    "what": "交锋时公开双方的航线：我方：顺风线 / 对方：顺风线"
+   },
+   {
+    "pass": true,
+    "what": "顺风线在交锋里触发并有演出提示（触发 2 次，共 +6 攻击）"
+   },
+   {
+    "pass": true,
+    "what": "战报逐条记录了航线的照顾对象与每次触发"
+   },
+   {
+    "pass": true,
+    "what": "战报摘要里有「潮汐航线」一栏：潮汐航线我方 顺风线：触发 2 次，共 +6 攻击 · 对方 顺风线：触发 1 次，共 +3 攻击"
+   },
+   {
+    "pass": true,
+    "what": "第 4 轮：标签显示「还剩 2 场」，不能改选"
+   },
+   {
+    "pass": true,
+    "what": "第 5 轮：还剩 1 场"
+   },
+   {
+    "pass": true,
+    "what": "第 6 轮：上一条到期，再次摊开三选一"
+   },
+   {
+    "pass": true,
+    "what": "按命令日志回放（含航线命令）得到同一份状态摘要（174 条命令）"
+   },
+   {
+    "pass": true,
+    "what": "打开「减少动态效果」后投影照常显示（静止）"
+   }
+  ],
+  "preview": {
+   "tailwind": [
+    "deck0:tailwind",
+    "deck1:tailwind"
+   ],
+   "fog": [
+    "deck4:fog",
+    "deck5:fog"
+   ],
+   "backflow": [
+    "deck4:backflow"
+   ]
+  },
+  "battle3": {
+   "marks": [
+    "tailwind"
+   ],
+   "routes": {
+    "mine": {
+     "text": "触发 2 次，共 +6 攻击",
+     "id": "tailwind",
+     "name": "顺风线",
+     "fired": 2,
+     "value": 6,
+     "covered": 2
+    },
+    "foe": {
+     "text": "触发 1 次，共 +3 攻击",
+     "id": "tailwind",
+     "name": "顺风线",
+     "fired": 1,
+     "value": 3,
+     "covered": 2
+    }
+   },
+   "lines": [
+    "我方航线「顺风线」：照顾 我方补釉蜗牛、我方补釉蜗牛",
+    "对方航线「顺风线」：照顾 对方灯塔寄居蟹、对方浮标水母",
+    "　我方补釉蜗牛 乘顺风线，这次攻击 +3",
+    "　对方灯塔寄居蟹 乘顺风线，这次攻击 +3",
+    "　我方补釉蜗牛 乘顺风线，这次攻击 +3"
+   ],
+   "vs": [
+    "我方：顺风线",
+    "对方：顺风线"
+   ]
+  },
+  "chips": [
+   {
+    "round": 4,
+    "cls": "chip",
+    "chip": "顺风线 · 还剩 2 场",
+    "route": "tailwind",
+    "left": 2,
+    "cards": 0
+   },
+   {
+    "round": 5,
+    "cls": "chip",
+    "chip": "顺风线 · 还剩 1 场",
+    "route": "tailwind",
+    "left": 1,
+    "cards": 0
+   },
+   {
+    "round": 6,
+    "cls": "cards",
+    "chip": null,
+    "route": null,
+    "left": 0,
+    "cards": 3
+   }
+  ],
+  "replay": {
+   "same": true,
+   "bad": 0,
+   "n": 174,
+   "check": 0
+  }
+ },
+ "hints": {
+  "tailwind": {
+   "marks": [
+    "tailwind"
+   ],
+   "mine": {
+    "text": "触发 2 次，共 +6 攻击",
+    "id": "tailwind",
+    "name": "顺风线",
+    "fired": 2,
+    "value": 6,
+    "covered": 2
+   }
+  },
+  "checks": [
+   {
+    "pass": true,
+    "what": "顺风线：交锋中触发并出现提示（触发 2 次，共 +6 攻击；演出标记 2 次）"
+   },
+   {
+    "pass": true,
+    "what": "雾港线：交锋中触发并出现提示（触发 2 次，共减免 4 点；演出标记 2 次）"
+   },
+   {
+    "pass": true,
+    "what": "回流线：交锋中触发并出现提示（补了一架回流无人机；演出标记 1 次）"
+   }
+  ],
+  "fog": {
+   "marks": [
+    "fog"
+   ],
+   "mine": {
+    "text": "触发 2 次，共减免 4 点",
+    "id": "fog",
+    "name": "雾港线",
+    "fired": 2,
+    "value": 4,
+    "covered": 2
+   }
+  },
+  "backflow": {
+   "marks": [
+    "backflow"
+   ],
+   "mine": {
+    "text": "补了一架回流无人机",
+    "id": "backflow",
+    "name": "回流线",
+    "fired": 1,
+    "value": 1,
+    "covered": 0
+   }
+  }
+ },
+ "modes": {
+  "midExit": {
+   "stage": "battle",
+   "route": "tailwind"
+  },
+  "rows": [
+   {
+    "round": 1,
+    "digest": "2fece958",
+    "myHp": 28,
+    "myRoute": null
+   },
+   {
+    "round": 2,
+    "digest": "f96da86f",
+    "myHp": 26,
+    "myRoute": null
+   },
+   {
+    "round": 3,
+    "digest": "e39fbc1e",
+    "myHp": 22,
+    "myRoute": "tailwind"
+   },
+   {
+    "round": 4,
+    "digest": "d9787155",
+    "myHp": 22,
+    "myRoute": "tailwind"
+   },
+   {
+    "round": 5,
+    "digest": "438f94b6",
+    "myHp": 22,
+    "myRoute": "tailwind"
+   },
+   {
+    "round": 6,
+    "digest": "3e25a4ac",
+    "myHp": 22,
+    "myRoute": "fog"
+   },
+   {
+    "round": 7,
+    "digest": "c366e2b7",
+    "myHp": 22,
+    "myRoute": "fog"
+   }
+  ],
+  "frames": {
+   "1x": 3844,
+   "2x": 1926,
+   "skip": 740
+  },
+  "fired": 8,
+  "same": {
+   "2x": true,
+   "skip": true,
+   "reload": true
+  },
+  "checks": [
+   {
+    "pass": true,
+    "what": "对比局打满 7 轮，其中带着航线出战并触发（我方共触发 8 次）"
+   },
+   {
+    "pass": true,
+    "what": "航线开：2 倍速与 1 倍速每轮结算摘要、八人耐久、各自航线一致"
+   },
+   {
+    "pass": true,
+    "what": "航线开：每场都在不同时刻跳过，逐轮结果与 1 倍速一致"
+   },
+   {
+    "pass": true,
+    "what": "航线开：交锋中途退出、读档重播后逐轮结果一致"
+   },
+   {
+    "pass": true,
+    "what": "跳过演出时战报里的航线触发次数与看完时相同（8）"
+   }
+  ]
+ },
+ "saves": {
+  "checks": [
+   {
+    "pass": true,
+    "what": "选好航线后关掉页面再继续：摘要一致，标签仍是「回流线 · 改选」"
+   },
+   {
+    "pass": true,
+    "what": "导出的存档在全新浏览器环境里导入：航线开关与已选航线都带过来了"
+   },
+   {
+    "pass": true,
+    "what": "存档里航线被改成不存在的值：拒绝载入（未知航线）"
+   },
+   {
+    "pass": true,
+    "what": "三份选择存档（第 3 / 6 / 9 轮）都能导入并停在三选一"
+   },
+   {
+    "pass": true,
+    "what": "内置演示存档已按新规则版本重新生成（rules-0.4，航线关）"
+   }
+  ],
+  "choice": [
+   {
+    "id": "r3",
+    "ok": true,
+    "round": 3,
+    "cards": 3,
+    "who": [
+     "照顾：铆钉麻雀、铆钉麻雀",
+     "5、6 号位现在没有船员",
+     "首名船员阵亡后补一架无人机"
+    ]
+   },
+   {
+    "id": "r6",
+    "ok": true,
+    "round": 6,
+    "cards": 3,
+    "who": [
+     "照顾：信号鹭、精英灯塔寄居蟹",
+     "5、6 号位现在没有船员",
+     "首名船员阵亡后补一架无人机"
+    ]
+   },
+   {
+    "id": "r9",
+    "ok": true,
+    "round": 9,
+    "cards": 3,
+    "who": [
+     "照顾：精英珐琅鳐、精英拾荒喜鹊",
+     "照顾：鱼叉旗鱼、拾瓷鸥",
+     "首名船员阵亡后补一架无人机"
+    ]
+   }
+  ]
+ },
+ "auto": {
+  "on": {
+   "n": 100,
+   "over": 100,
+   "bad": 0,
+   "replay": 100,
+   "places": [
+    12,
+    18,
+    16,
+    9,
+    10,
+    16,
+    8,
+    11
+   ],
+   "rounds": 15.39,
+   "secs": 15.9,
+   "last": true
+  },
+  "off": {
+   "n": 100,
+   "over": 100,
+   "bad": 0,
+   "replay": 100,
+   "places": [
+    15,
+    12,
+    18,
+    11,
+    12,
+    10,
+    10,
+    12
+   ],
+   "rounds": 15.51,
+   "secs": 14.7,
+   "last": false
+  },
+  "checks": [
+   {
+    "pass": true,
+    "what": "页面内代管 100 局（航线开）：全部打完、不变量完好、回放一致"
+   },
+   {
+    "pass": true,
+    "what": "页面内代管 100 局（航线关）：全部打完、不变量完好、回放一致"
+   }
+  ],
+  "after": {
+   "counts": {
+    "fx": 0,
+    "anim": {
+     "tweens": 0,
+     "waits": 0
+    },
+    "voices": 0,
+    "tokens": 16,
+    "busy": false
+   },
+   "screen": "final"
+  }
+ },
+ "sizes": {
+  "1280x720": {
+   "min": 14,
+   "n": 18,
+   "cards": [
+    {
+     "w": 243,
+     "h": 177,
+     "over": false
+    },
+    {
+     "w": 243,
+     "h": 177,
+     "over": false
+    },
+    {
+     "w": 243,
+     "h": 177,
+     "over": false
+    }
+   ],
+   "tip": true
+  },
+  "checks": [
+   {
+    "pass": true,
+    "what": "1280×720 下航线面板与提示卡的最小字号 ≥14px（实测 14px，18 处文字）"
+   },
+   {
+    "pass": true,
+    "what": "1280×720：三张航线卡文字没有溢出"
+   },
+   {
+    "pass": true,
+    "what": "1280×720：船员提示卡里有「定位」「克制」两行"
+   },
+   {
+    "pass": true,
+    "what": "1920×1080：三张航线卡文字没有溢出"
+   },
+   {
+    "pass": true,
+    "what": "1920×1080：船员提示卡里有「定位」「克制」两行"
+   },
+   {
+    "pass": true,
+    "what": "2560×1440：三张航线卡文字没有溢出"
+   },
+   {
+    "pass": true,
+    "what": "2560×1440：船员提示卡里有「定位」「克制」两行"
+   }
+  ],
+  "1920x1080": {
+   "min": 21,
+   "n": 18,
+   "cards": [
+    {
+     "w": 364,
+     "h": 266,
+     "over": false
+    },
+    {
+     "w": 364,
+     "h": 266,
+     "over": false
+    },
+    {
+     "w": 364,
+     "h": 266,
+     "over": false
+    }
+   ],
+   "tip": true
+  },
+  "2560x1440": {
+   "min": 28,
+   "n": 18,
+   "cards": [
+    {
+     "w": 485,
+     "h": 354,
+     "over": false
+    },
+    {
+     "w": 485,
+     "h": 354,
+     "over": false
+    },
+    {
+     "w": 485,
+     "h": 354,
+     "over": false
+    }
+   ],
+   "tip": true
+  }
+ },
+ "summary": {
+  "checks": 53,
+  "passed": 53,
+  "failed": [],
+  "crashed": [],
+  "consoleErrors": [],
+  "external": [],
+  "ran": "all",
+  "at": "2026-12-30T20:55:46.790Z"
+ }
+}

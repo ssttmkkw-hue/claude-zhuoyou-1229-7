@@ -60,7 +60,7 @@
       const scene = q.get('scene');
       if (q.get('auto')) Game.auto = { visible: true, style: q.get('auto') === '1' ? 'steady' : q.get('auto') };
       if (scene === 'sample' || scene === 'practice') Game.start(scene, q.get('seed'));
-      else if (scene === 'full') { const seed = q.get('seed') || newSeed(); Game.begin(q.get('hero') || offersFor(seed)[0], seed); }
+      else if (scene === 'full') { const seed = q.get('seed') || newSeed(); if (q.get('routes') != null) Game.routes = q.get('routes') !== '0'; Game.begin(q.get('hero') || offersFor(seed)[0], seed); }
       else Game.toTitle();
     },
     toTitle(note) {
@@ -82,8 +82,10 @@
     },
     newVoyage() {
       const seed = newSeed(), offers = offersFor(seed); let picked = null;
-      const draw = () => Screens.captain({ offers, picked, seed }, (act, arg) => {
+      Game.routes = !!STD.Store.get('routes', false);
+      const draw = () => Screens.captain({ offers, picked, seed, routes: Game.routes }, (act, arg) => {
         if (act === 'pick') { picked = arg; draw(); }
+        else if (act === 'routes') { Game.routes = !Game.routes; STD.Store.set('routes', Game.routes); STD.Audio.play('select'); draw(); const b = document.querySelector('#screen [data-act="routes"]'); if (b) b.focus(); }
         else if (act === 'go' && picked) Game.begin(picked, seed);
         else if (act === 'back') Game.toTitle();
       });
@@ -107,7 +109,8 @@
     },
     enter(stage, meta) {
       Game.stage = stage; Game.seen = meta.seen || {}; Game.report = meta.report || null; Game.reportRound = meta.reportRound || 0; Game.others = meta.others || [];
-      Game.warned = false; Game.last = null; Game.hideHint();
+      Game.warned = false; Game.warnedRoute = false; Game.last = null; Game.hideHint();
+      if (STD.Tide) { STD.Tide.open = false; STD.Tide.hover = null; STD.Tide.key = ''; }
       Game.timerLeft = STD.Settings.timer && Game.mode === 'full' ? TIMER_MS : null;
       Screens.hide(); $('speedctl').hidden = true;
       Director.reset(Session.state);
@@ -204,8 +207,11 @@
           if (Game.mode === 'sample') { STD.Audio.play('error'); Hud.toast('甲板上还没有船员：先招募，再把船员拖上甲板', 1560, 800); return; }
           if (idle) { Game.warned = true; STD.Audio.play('error'); Hud.toast('甲板是空的，这样出航必败。再点一次确认出航', 1500, 800); return; }
         }
+        /* 公开航线的那一轮还没选：提醒一次，再点就按不选出航 */
+        if (!force && !Game.warnedRoute && STD.Tide) { const st = STD.Tide.status(); if (st && st.offer && !st.picked) { Game.warnedRoute = true; STD.Audio.play('error'); Hud.toast('这一轮可以选潮汐航线（甲板上方三选一）。再点一次则不选直接出航', 1500, 800); return; } }
         if (Game.tut) { Game.tut = null; STD.Store.set('tutorialDone', true); }
         Game.hideHint(); Game.timerLeft = null;
+        if (STD.Tide) { STD.Tide.open = false; STD.Tide.hover = null; }
         /* 战斗前保存完整快照：此刻退出再读档，会重新出航并得到同一份战果，不会重复扣血 */
         if (Game.mode === 'full') { Game.preSail = Save.exportText(Game.snapshot('pending-sail')); Game.save('pending-sail'); }
         Game.stage = 'battle';
@@ -215,7 +221,7 @@
         Game.sync();
       } else if (Game.stage === 'result') {
         if (Game.mode === 'sample') return;
-        Game.warned = false;
+        Game.warned = false; Game.warnedRoute = false;
         const r = Session.dispatch({ type: 'next' });
         if (!r.ok) { STD.Audio.play('error'); Hud.toast(r.reason, 1560, 800); }
       } else if (Game.stage === 'out') Game.fastForward();
@@ -304,7 +310,7 @@
 
     /* ---------- 读数、按钮与航线图 ---------- */
     sync() {
-      if (!Session.G) { Hud.setPrimary('出航', false); Hud.setSecondary(null); return; }
+      if (!Session.G) { Hud.setPrimary('出航', false); Hud.setSecondary(null); if (STD.Tide) STD.Tide.sync(); return; }
       const s = Session.state, hold = Game.stage === 'battle', sample = Game.mode === 'sample', full = Game.mode === 'full', C = R.CFG;
       Hud.setGold(s.gold, Game.last && Game.last.gold !== s.gold);
       if (!hold) Hud.setHull(s.hp, Game.last && Game.last.hp !== s.hp);
@@ -319,6 +325,7 @@
       Hud.setSecondary(battle ? null : sample ? '重置样片' : full ? (Game.report ? '战报 · 第 ' + Game.reportRound + ' 轮' : null) : '重新开局');
       if (!hold) Hud.renderRoute(full ? Game.routeFull() : Game.routeHtml());
       Game.last = { gold: s.gold, hp: hold && Game.last ? Game.last.hp : s.hp };
+      if (STD.Tide) STD.Tide.sync();
       Game.noteSave();
     },
     phaseText() {

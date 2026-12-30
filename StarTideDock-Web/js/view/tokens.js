@@ -169,9 +169,45 @@
     c.restore();
   }
 
+  /* 潮汐航线的甲板投影：顺风为琥珀色风纹，雾港为淡蓝雾环，回流为青绿回卷。形状各不相同，不只靠颜色区分 */
+  const PROJ = { tailwind: '255,196,90', fog: '170,210,255', backflow: '120,230,200' };
+  function drawProj(c, m, time) {
+    const p = L.slot(m.zone, m.idx, 3), col = PROJ[m.route] || '255,255,255', a = m.strong ? 1 : 0.62, rx = 80 * p.s, ry = 26 * p.s, y = p.y + 4;
+    const still = STD.Fx.reduced, t = still ? 0 : time;
+    c.save();
+    c.fillStyle = 'rgba(' + col + ',' + (0.13 * a) + ')'; ell(c, p.x, y, rx, ry); c.fill();
+    c.strokeStyle = 'rgba(' + col + ',' + (0.85 * a) + ')'; c.lineWidth = 3; c.lineCap = 'round';
+    if (m.route === 'tailwind') {
+      /* 三道朝敌方方向流动的风纹 */
+      ell(c, p.x, y, rx, ry); c.stroke();
+      const dir = m.zone === 'enemy' ? 1 : -1, ph = (t / 900) % 1;
+      for (let i = 0; i < 3; i++) { const yy = y + dir * (ry + 8 + ((i + ph) % 3) * 9); c.globalAlpha = a * (1 - ((i + ph) % 3) / 3); c.beginPath(); c.moveTo(p.x - 26, yy + dir * -7); c.lineTo(p.x, yy + dir * 3); c.lineTo(p.x + 26, yy + dir * -7); c.stroke(); }
+    } else if (m.route === 'fog') {
+      /* 两圈虚线雾环 */
+      c.setLineDash([4, 9]); c.lineDashOffset = -t / 70; ell(c, p.x, y, rx, ry); c.stroke();
+      c.globalAlpha = 0.55 * a; c.lineDashOffset = t / 90; ell(c, p.x, y, rx + 12, ry + 6); c.stroke(); c.setLineDash([]);
+    } else {
+      /* 回卷的箭头环 */
+      c.setLineDash([16, 10]); c.lineDashOffset = t / 40; ell(c, p.x, y, rx, ry); c.stroke(); c.setLineDash([]);
+      c.beginPath(); c.moveTo(p.x + rx - 4, y - 14); c.lineTo(p.x + rx + 2, y - 1); c.lineTo(p.x + rx + 15, y - 9); c.stroke();
+    }
+    c.restore();
+  }
+  /* 固定的物理槽位编号（1–6）：航线按号位照顾船员 */
+  function drawSlotNums(c) {
+    c.save(); c.font = '700 22px ' + (STD.FONT_NUM || 'sans-serif'); c.textAlign = 'center'; c.textBaseline = 'middle';
+    for (let i = 0; i < 6; i++) {
+      const p = L.deckSlot(i), x = p.x - 86, y = p.y + 30;
+      c.fillStyle = 'rgba(10,14,30,.7)'; c.beginPath(); c.arc(x, y, 15, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(255,224,170,.55)'; c.lineWidth = 1.5; c.stroke();
+      c.fillStyle = 'rgba(255,236,200,.95)'; c.fillText(String(i + 1), x, y + 1);
+    }
+    c.restore();
+  }
+
   const Tokens = {
     list, map,
-    ghost: null, marks: [], selected: null, dragged: null, frozen: false,
+    ghost: null, marks: [], proj: [], slotNums: false, selected: null, dragged: null, frozen: false,
     get(uid) { return map[uid]; },
     ensure(unit, zone, pos) {
       let t = map[unit.uid];
@@ -187,7 +223,7 @@
       return t;
     },
     remove(uid) { const t = map[uid]; if (!t) return; delete map[uid]; list.splice(list.indexOf(t), 1); STD.Anim.killOf(t); },
-    clear() { list.slice().forEach((t) => Tokens.remove(t.uid)); Tokens.ghost = null; Tokens.marks = []; Tokens.selected = null; Tokens.dragged = null; Tokens.frozen = false; },
+    clear() { list.slice().forEach((t) => Tokens.remove(t.uid)); Tokens.ghost = null; Tokens.marks = []; Tokens.proj = []; Tokens.selected = null; Tokens.dragged = null; Tokens.frozen = false; },
     screenPos(uid) { const t = map[uid]; return t ? place(t) : null; },
     hitTest(x, y, zones) {
       let best = null;
@@ -202,6 +238,8 @@
     },
     draw(c, time) {
       const order = list.slice().sort((a, b) => (a.z - b.z) || (ZORDER[a.zone] - ZORDER[b.zone]) || (a.y - b.y));
+      if (Tokens.slotNums) drawSlotNums(c);
+      for (let i = 0; i < Tokens.proj.length; i++) drawProj(c, Tokens.proj[i], time);
       for (let i = 0; i < Tokens.marks.length; i++) drawMark(c, Tokens.marks[i], time);
       if (Tokens.ghost) {
         const gh = Tokens.ghost, px = 150 * gh.s;

@@ -61,6 +61,8 @@
     freeze() { tone('sine', 1760, 1320, 0.18, 0.08); tone('triangle', 2640, 2640, 0.1, 0.05, 0.05); noise('highpass', 5200, 5200, 1, 0.07, 0.05); },
     upgrade() { [392, 523.25, 783.99].forEach((f, i) => tone('triangle', f, f, 0.22, 0.11, i * 0.08)); tone('sine', 98, 98, 0.4, 0.2); },
     merge() { [659.25, 880, 1318.5].forEach((f, i) => tone('triangle', f, f, 0.26, 0.11, i * 0.07)); noise('highpass', 4200, 6000, 1, 0.2, 0.05, 0.1); },
+    /* 航线触发：两声上行的风铃 */
+    route() { tone('sine', 783.99, 1174.7, 0.16, 0.09); tone('triangle', 1568, 1568, 0.12, 0.05, 0.08); noise('bandpass', 2400, 3600, 2, 0.14, 0.04); },
     trigger() { tone('triangle', 880, 990, 0.08, 0.07); },
     buff() { tone('sine', 587.33, 880, 0.14, 0.09); },
     glaze() { tone('sine', 1396.9, 2093, 0.16, 0.08); noise('highpass', 4800, 4800, 1, 0.06, 0.04); },
