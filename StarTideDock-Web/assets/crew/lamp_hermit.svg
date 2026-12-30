@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1536" viewBox="0 0 512 512">
+  <!-- 灯塔寄居蟹｜原创自制矢量立绘（StarTideDock-Web）。朝向画面右侧。 -->
+  <defs>
+    <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffab6b"/><stop offset=".45" stop-color="#d9603a"/><stop offset="1" stop-color="#6b2530"/>
+    </linearGradient>
+    <linearGradient id="leg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9532f"/><stop offset="1" stop-color="#5a1f2a"/>
+    </linearGradient>
+    <linearGradient id="claw" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc08a"/><stop offset=".5" stop-color="#e2683c"/><stop offset="1" stop-color="#7a2a2e"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f0b071"/><stop offset=".5" stop-color="#b3682f"/><stop offset="1" stop-color="#5b3320"/>
+    </linearGradient>
+    <linearGradient id="verdi" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9be0cb"/><stop offset=".5" stop-color="#3f9485"/><stop offset="1" stop-color="#1d4a4f"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity=".85"/><stop offset=".5" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#6fb6e8" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="drum" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fbf4dd"/><stop offset=".6" stop-color="#d9d2bd"/><stop offset="1" stop-color="#7d86a8"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6cf" stop-opacity=".95"/><stop offset=".35" stop-color="#ffc45a" stop-opacity=".55"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 后排步足 -->
+  <g fill="none" stroke="url(#leg)" stroke-width="24" stroke-linecap="round">
+    <path d="M168 404 Q112 410 92 468"/>
+    <path d="M204 424 Q168 446 156 488"/>
+    <path d="M330 426 Q366 448 380 488"/>
+    <path d="M366 408 Q418 420 436 466"/>
+  </g>
+  <g fill="#3d1420">
+    <circle cx="91" cy="471" r="9"/><circle cx="156" cy="490" r="9"/><circle cx="381" cy="490" r="9"/><circle cx="437" cy="469" r="9"/>
+  </g>
+
+  <!-- 小螯 -->
+  <path d="M152 378 Q108 368 98 338" fill="none" stroke="url(#leg)" stroke-width="22" stroke-linecap="round"/>
+  <path d="M70 322 C66 292 88 276 110 284 C122 300 122 326 106 342 C90 346 74 340 70 322 Z" fill="url(#claw)"/>
+  <path d="M82 292 C84 268 100 256 118 260 C112 272 110 282 112 292 Z" fill="#e2683c"/>
+
+  <!-- 灯塔（背负） -->
+  <g transform="rotate(-7 250 310)">
+    <ellipse cx="250" cy="206" rx="118" ry="118" fill="url(#halo)"/>
+    <!-- 瓷质塔基 -->
+    <path d="M178 318 L190 248 L310 248 L322 318 Z" fill="url(#drum)"/>
+    <path d="M183 292 L317 292 L319 304 L181 304 Z" fill="#2f5fa8"/>
+    <path d="M187 262 L313 262" stroke="#2f5fa8" stroke-width="4"/>
+    <rect x="238" y="270" width="24" height="34" rx="12" fill="#3a2a2a"/>
+    <!-- 玻璃灯室 -->
+    <path d="M196 248 L206 136 L294 136 L304 248 Z" fill="url(#glass)"/>
+    <path d="M250 232 C226 214 232 186 250 160 C268 186 274 214 250 232 Z" fill="#ffb347"/>
+    <path d="M250 228 C238 214 241 198 250 182 C259 198 262 214 250 228 Z" fill="#fff6cf"/>
+    <g stroke="url(#copper)" stroke-width="7" stroke-linecap="round">
+      <path d="M196 248 L206 136"/><path d="M228 248 L232 136"/><path d="M272 248 L268 136"/><path d="M304 248 L294 136"/>
+    </g>
+    <path d="M214 150 L224 236" stroke="#ffffff" stroke-opacity=".55" stroke-width="6" stroke-linecap="round"/>
+    <!-- 走廊环 -->
+    <path d="M176 244 Q250 268 324 244 L324 256 Q250 280 176 256 Z" fill="url(#copper)"/>
+    <path d="M192 132 Q250 150 308 132 L308 142 Q250 160 192 142 Z" fill="url(#copper)"/>
+    <!-- 铜绿塔顶 -->
+    <path d="M182 136 Q214 86 250 58 Q286 86 318 136 Q250 154 182 136 Z" fill="url(#verdi)"/>
+    <path d="M250 58 Q286 86 318 136" fill="none" stroke="#8fc2ff" stroke-opacity=".75" stroke-width="5" stroke-linecap="round"/>
+    <path d="M250 60 L250 34" stroke="url(#copper)" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="250" cy="30" r="10" fill="#ffc45a"/>
+    <!-- 基座箍 -->
+    <path d="M166 314 Q250 344 334 314 L336 332 Q250 362 164 332 Z" fill="url(#copper)"/>
+    <path d="M304 248 L322 318" stroke="#8fc2ff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- 绑缆 -->
+  <g fill="none" stroke="#e7cf9a" stroke-width="6" stroke-linecap="round">
+    <path d="M178 336 Q160 362 150 392"/><path d="M322 322 Q352 350 366 384"/>
+  </g>
+
+  <!-- 甲壳 -->
+  <path d="M118 388 C116 332 186 314 258 314 C338 314 402 338 402 392 C402 432 340 452 258 452 C178 452 120 436 118 388 Z" fill="url(#shell)"/>
+  <path d="M146 362 C176 336 226 328 268 330" fill="none" stroke="#ffd9ae" stroke-opacity=".8" stroke-width="8" stroke-linecap="round"/>
+  <path d="M392 366 C404 392 396 424 356 440" fill="none" stroke="#8fc2ff" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/>
+  <g fill="#8e3428" fill-opacity=".6">
+    <circle cx="190" cy="400" r="9"/><circle cx="226" cy="420" r="6"/><circle cx="168" cy="424" r="5"/>
+  </g>
+
+  <!-- 眼柄与眼（最高明度焦点） -->
+  <g stroke="#c9532f" stroke-width="11" stroke-linecap="round">
+    <path d="M306 330 L312 284"/><path d="M346 334 L358 288"/>
+  </g>
+  <circle cx="313" cy="270" r="19" fill="#fffbe8"/><circle cx="360" cy="274" r="18" fill="#fffbe8"/>
+  <circle cx="319" cy="270" r="9" fill="#1a1420"/><circle cx="366" cy="274" r="9" fill="#1a1420"/>
+  <circle cx="322" cy="266" r="3.5" fill="#fff"/><circle cx="369" cy="270" r="3.5" fill="#fff"/>
+  <path d="M332 372 Q352 386 374 372" fill="none" stroke="#5a1f2a" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- 大螯（前景） -->
+  <path d="M370 398 Q420 392 436 350" fill="none" stroke="url(#leg)" stroke-width="28" stroke-linecap="round"/>
+  <path d="M398 330 C390 292 410 262 440 256 C470 262 484 296 474 330 C462 352 420 356 398 330 Z" fill="url(#claw)"/>
+  <path d="M418 268 C420 228 452 204 486 212 C472 226 462 246 462 268 Z" fill="url(#claw)"/>
+  <path d="M470 282 C486 268 498 248 498 226 C510 258 500 300 476 318 Z" fill="#d9603a"/>
+  <path d="M412 300 C416 284 426 272 440 268" fill="none" stroke="#ffe2bf" stroke-opacity=".85" stroke-width="6" stroke-linecap="round"/>
+  <path d="M474 330 C466 346 446 352 428 348" fill="none" stroke="#8fc2ff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+</svg>

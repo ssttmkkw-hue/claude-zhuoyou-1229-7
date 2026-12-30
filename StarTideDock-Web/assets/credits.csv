@@ -1,0 +1,9 @@
+路径,内容,来源,作者,许可,状态,备注
+assets/crew/lamp_hermit.svg,灯塔寄居蟹立绘,本项目自制（手写 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,替换规格见 docs/art-brief.md
+assets/crew/glider_navigator.svg,鼯鼠领航员立绘,本项目自制（手写 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,替换规格见 docs/art-brief.md
+assets/crew/ceramic_tug.svg,陶甲鲸拖船立绘,本项目自制（手写 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,替换规格见 docs/art-brief.md
+js/view/scene.js,场景三层（云海/铜骨架/甲板）、升降机、对方飞船,本项目自制（Canvas 2D 程序化绘制）,StarTideDock-Web 项目组,项目自有,可用,可被 2560×1440 分层位图替换
+js/view/tokens.js,底座、读数牌、陶甲穹壳、槽位标记,本项目自制（Canvas 2D 程序化绘制）,StarTideDock-Web 项目组,项目自有,可用,
+js/view/fx.js,碎片、火花、烟、冲击闪光、浮动数字,本项目自制（Canvas 2D 程序化绘制）,StarTideDock-Web 项目组,项目自有,可用,
+js/audio/synth.js,全部音效与环境风声,本项目自制（WebAudio 实时合成，无采样）,StarTideDock-Web 项目组,项目自有,可用,无外部音频文件
+css/main.css,界面图标与框体,本项目自制（CSS 绘制）,StarTideDock-Web 项目组,项目自有,可用,字体仅使用系统字体回退，不随包分发字体文件

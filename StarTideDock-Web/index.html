@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星潮船坞</title>
+<link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <canvas id="cv-bg" aria-hidden="true"></canvas>
+    <canvas id="cv-fg" aria-hidden="true"></canvas>
+    <div id="hit" aria-hidden="true"></div>
+    <div id="ui">
+      <div id="gold" class="plate" role="status">
+        <span class="coin" aria-hidden="true"></span>
+        <span id="gold-num" class="num">0</span>
+        <span class="lbl">金币</span>
+        <span id="gold-next" class="next" hidden></span>
+      </div>
+      <div id="phase" class="plate"><b>星潮船坞</b><span id="phase-text"></span></div>
+
+      <div id="lbl-shop" class="zone-label on-brass">升降机 · 候选船员</div>
+      <div id="lbl-deck" class="zone-label">甲板 · 自左向右登舰</div>
+      <div id="lbl-bench" class="zone-label">候场舱</div>
+      <div id="lbl-enemy" class="zone-label enemy" hidden></div>
+
+      <aside id="route" aria-label="航线图">
+        <h2>航线图</h2>
+        <div id="route-body"></div>
+      </aside>
+
+      <div id="actions"></div>
+      <button id="btn-battle" class="btn primary" type="button"><span class="ico ico-sail" aria-hidden="true"></span><span class="btn-text">出航试战</span></button>
+      <button id="btn-reset" class="btn" type="button">重置样片</button>
+      <button id="btn-settings" class="btn small" type="button" aria-haspopup="dialog" aria-controls="settings">设置</button>
+
+      <div id="settings" role="dialog" aria-label="设置" hidden>
+        <h2>设置</h2>
+        <label class="row"><span>主音量</span><input id="vol-master" type="range" min="0" max="100" step="1"></label>
+        <label class="row"><span>音效</span><input id="vol-sfx" type="range" min="0" max="100" step="1"></label>
+        <label class="row"><span>环境声</span><input id="vol-amb" type="range" min="0" max="100" step="1"></label>
+        <label class="row check"><input id="opt-reduced" type="checkbox"><span>减少动态效果（关闭震屏与大幅视差）</span></label>
+        <p id="settings-note" class="note"></p>
+        <button id="btn-settings-close" class="btn small" type="button">关闭</button>
+      </div>
+
+      <div id="slots"></div>
+      <div id="tip" role="tooltip" hidden></div>
+      <div id="drag-tag" hidden></div>
+      <div id="toast" role="alert" hidden></div>
+      <div id="banner" hidden><b id="banner-title"></b><span id="banner-sub"></span></div>
+      <div id="overlay" hidden></div>
+      <div id="pause" hidden>已暂停 · 回到窗口后继续</div>
+      <div id="live" class="sr" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+<noscript>需要启用 JavaScript 才能运行星潮船坞。</noscript>
+<script defer src="js/core/ns.js"></script>
+<script defer src="js/core/anim.js"></script>
+<script defer src="js/core/rng.js"></script>
+<script defer src="js/core/board.js"></script>
+<script defer src="js/data/crew.js"></script>
+<script defer src="js/sample/sample-rules.js"></script>
+<script defer src="js/view/layout.js"></script>
+<script defer src="js/view/assets.js"></script>
+<script defer src="js/view/scene.js"></script>
+<script defer src="js/view/fx.js"></script>
+<script defer src="js/view/tokens.js"></script>
+<script defer src="js/view/stage.js"></script>
+<script defer src="js/audio/synth.js"></script>
+<script defer src="js/ui/hud.js"></script>
+<script defer src="js/app/session.js"></script>
+<script defer src="js/app/director.js"></script>
+<script defer src="js/ui/input.js"></script>
+<script defer src="js/app/main.js"></script>
+</body>
+</html>

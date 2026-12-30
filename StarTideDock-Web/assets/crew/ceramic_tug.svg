@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1536" viewBox="0 0 512 512">
+  <!-- 陶甲鲸拖船｜原创自制矢量立绘（StarTideDock-Web）。朝向画面右侧。 -->
+  <defs>
+    <linearGradient id="hide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6d86c4"/><stop offset=".55" stop-color="#3c4f8e"/><stop offset="1" stop-color="#1c2450"/>
+    </linearGradient>
+    <linearGradient id="belly" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9e4d2"/><stop offset="1" stop-color="#8d94b8"/>
+    </linearGradient>
+    <linearGradient id="glaze" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e3efe6"/><stop offset="1" stop-color="#9fc4c0"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f5bd80"/><stop offset=".5" stop-color="#b3682f"/><stop offset="1" stop-color="#5b3320"/>
+    </linearGradient>
+    <linearGradient id="rope" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e7cf9a"/><stop offset="1" stop-color="#8a6a42"/>
+    </linearGradient>
+    <radialGradient id="steam" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 尾鳍与拖缆 -->
+  <path d="M104 318 C70 300 50 262 52 214 C36 206 20 184 16 160 C40 166 60 178 72 196 C84 176 104 162 128 158 C124 186 112 206 96 218 C100 252 116 278 140 292 Z" fill="url(#hide)"/>
+  <path d="M52 214 C36 206 20 184 16 160" fill="none" stroke="#a9c4ff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+  <path d="M60 268 Q26 296 20 344 Q18 380 40 396" fill="none" stroke="url(#rope)" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="66" cy="262" r="13" fill="none" stroke="url(#copper)" stroke-width="7"/>
+
+  <!-- 烟囱与蒸汽 -->
+  <circle cx="196" cy="54" r="34" fill="url(#steam)"/><circle cx="162" cy="34" r="24" fill="url(#steam)"/><circle cx="222" cy="26" r="20" fill="url(#steam)"/>
+  <path d="M190 178 L196 88 L242 88 L250 178 Z" fill="url(#copper)"/>
+  <path d="M190 104 L248 104 L249 120 L189 120 Z" fill="#2c6b66"/>
+  <ellipse cx="219" cy="88" rx="24" ry="8" fill="#3a2118"/>
+
+  <!-- 驾驶小舱 -->
+  <path d="M268 176 L272 122 L338 122 L346 182 Z" fill="#324a4e"/>
+  <path d="M262 122 L348 122 L340 106 L270 106 Z" fill="url(#copper)"/>
+  <rect x="284" y="136" width="42" height="26" rx="5" fill="#ffc45a"/>
+  <path d="M305 136 L305 162" stroke="#5b3320" stroke-width="4"/>
+
+  <!-- 鲸身 -->
+  <path d="M96 318 C84 232 176 166 292 166 C404 166 484 222 486 300 C488 364 420 414 300 420 C206 424 126 396 96 318 Z" fill="url(#hide)"/>
+  <!-- 腹部与喉褶 -->
+  <path d="M132 352 C200 372 330 372 480 322 C468 378 398 412 300 418 C226 420 164 400 132 352 Z" fill="url(#belly)"/>
+  <g fill="none" stroke="#7b83aa" stroke-width="4" stroke-linecap="round" stroke-opacity=".8">
+    <path d="M190 384 Q300 396 442 352"/><path d="M228 402 Q320 408 418 376"/>
+  </g>
+
+  <!-- 陶瓷装甲：额甲 -->
+  <path d="M286 168 C380 164 456 204 482 270 C436 244 364 232 292 238 Z" fill="url(#glaze)" stroke="#2f5fa8" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="none" stroke="#2f5fa8" stroke-width="4" stroke-linecap="round">
+    <path d="M318 206 q10 -14 22 -2 q8 10 -4 14"/><path d="M366 210 q10 -14 22 -2 q8 10 -4 14"/><path d="M414 226 q10 -12 20 0 q6 10 -6 12"/>
+    <path d="M300 184 Q380 180 448 214"/>
+  </g>
+  <path d="M330 170 L344 200 L336 216 L352 236" fill="none" stroke="#e0b050" stroke-width="3" stroke-linecap="round"/>
+  <!-- 背甲瓦片 -->
+  <g stroke="#2f5fa8" stroke-width="4" stroke-linejoin="round">
+    <path d="M118 262 C132 222 164 198 198 190 L214 246 C184 252 160 266 146 284 Z" fill="url(#glaze)"/>
+    <path d="M196 190 C222 178 252 172 284 170 L290 236 C264 236 238 240 214 248 Z" fill="url(#glaze)"/>
+  </g>
+  <g fill="none" stroke="#2f5fa8" stroke-width="4" stroke-linecap="round">
+    <path d="M150 248 q8 -14 20 -4 q8 8 -2 14"/><path d="M232 212 q8 -14 20 -4 q8 8 -2 14"/>
+  </g>
+  <path d="M176 198 L186 226 L178 244" fill="none" stroke="#e0b050" stroke-width="3" stroke-linecap="round"/>
+  <g fill="#b3682f"><circle cx="206" cy="200" r="5"/><circle cx="286" cy="182" r="5"/><circle cx="296" cy="226" r="5"/><circle cx="208" cy="240" r="5"/></g>
+  <path d="M130 244 C146 216 170 200 196 192" fill="none" stroke="#ffffff" stroke-opacity=".9" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- 眼与嘴（最高明度焦点） -->
+  <circle cx="412" cy="286" r="19" fill="#fffbe8"/><circle cx="417" cy="287" r="11" fill="#1a1420"/><circle cx="421" cy="282" r="4" fill="#fff"/>
+  <path d="M390 268 Q412 256 434 270" fill="none" stroke="#1c2450" stroke-width="6" stroke-linecap="round"/>
+  <path d="M480 318 Q442 346 392 338" fill="none" stroke="#1c2450" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="382" cy="318" rx="13" ry="8" fill="#ff8a7a" fill-opacity=".55"/>
+
+  <!-- 船鼻缆绳护舷 -->
+  <path d="M474 268 C496 276 502 306 492 328" fill="none" stroke="url(#rope)" stroke-width="16" stroke-linecap="round"/>
+  <g stroke="#6d4f30" stroke-width="3"><path d="M480 276 L496 272"/><path d="M486 292 L502 292"/><path d="M486 310 L500 316"/></g>
+
+  <!-- 鳍肢与推进桨 -->
+  <path d="M300 376 C306 420 286 452 246 470 C246 432 250 404 262 378 Z" fill="url(#hide)"/>
+  <path d="M300 376 C306 420 286 452 246 470" fill="none" stroke="#a9c4ff" stroke-opacity=".6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M150 392 L134 430" stroke="url(#copper)" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="130" cy="436" rx="26" ry="9" fill="url(#copper)" transform="rotate(-24 130 436)"/>
+  <ellipse cx="130" cy="436" rx="9" ry="26" fill="#b3682f" transform="rotate(-24 130 436)"/>
+
+  <!-- 冷蓝勾边 -->
+  <path d="M486 300 C488 364 420 414 300 420" fill="none" stroke="#8fc2ff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+  <path d="M112 280 C120 230 180 180 292 168" fill="none" stroke="#dfe8ff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+</svg>

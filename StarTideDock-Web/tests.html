@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>星潮船坞测试</title>
+<style>
+  body { margin: 0; padding: 32px 40px; background: #0d1330; color: #efe7d2; font: 18px/1.6 "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "WenQuanYi Zen Hei", sans-serif; }
+  h1 { margin: 0 0 8px; font-size: 34px; letter-spacing: 4px; }
+  h1.good { color: #7fe3b0; } h1.good::before { content: "✓ "; }
+  h1.bad { color: #ff7a5c; } h1.bad::before { content: "✕ "; }
+  .sum b { font-size: 26px; color: #ffe0a3; }
+  code { background: #1b2552; padding: 2px 8px; border-radius: 6px; }
+  .fail li { margin: 10px 0; padding: 10px 14px; background: rgba(255, 90, 60, .12); border-left: 4px solid #ff5a3c; }
+  .notes li { margin: 4px 0; color: #c9d2f0; }
+  .hint { color: #aab3d3; }
+</style>
+</head>
+<body>
+<div id="out">正在运行测试…</div>
+<script defer src="js/core/ns.js"></script>
+<script defer src="js/core/rng.js"></script>
+<script defer src="js/core/board.js"></script>
+<script defer src="js/data/crew.js"></script>
+<script defer src="js/sample/sample-rules.js"></script>
+<script defer src="js/test/harness.js"></script>
+<script defer src="js/test/sample.test.js"></script>
+<script defer src="js/test/run-ui.js"></script>
+</body>
+</html>
