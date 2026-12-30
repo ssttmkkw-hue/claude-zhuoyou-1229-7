@@ -9,7 +9,7 @@ const path = require('path');
   p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errs.push(m.type() + ': ' + m.text()); });
   p.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
   p.on('requestfailed', (r) => errs.push('requestfailed: ' + r.url()));
-  await p.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
+  await p.goto('file://' + path.resolve(__dirname, '..', 'index.html') + '?scene=sample');
   await p.waitForTimeout(wait);
   await p.screenshot({ path: out });
   console.log(errs.length ? errs.join('\n') : 'console clean');

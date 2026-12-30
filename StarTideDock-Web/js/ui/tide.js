@@ -26,7 +26,12 @@
     sync() {
       const el = $('tide'), Game = STD.Game, st = Tide.status();
       if (!st || !st.me.alive || Game.stage === 'title' || Game.stage === 'over') { if (!el.hidden) { el.hidden = true; el.innerHTML = ''; Tide.key = ''; } Tide.project(); return; }
-      if (Game.stage !== 'recruit') { Tide.project(); return; }       /* 交锋时由 battle() 接管 */
+      if (Game.stage !== 'recruit') {                                   /* 交锋时由 battle() 接管；出航后就不能再改选，先把入口收起来 */
+        const chip = el.querySelector('.tide-chip[data-open]'), cards = el.querySelector('.tide-cards');
+        if (chip) { chip.removeAttribute('data-open'); chip.disabled = true; const i = chip.querySelector('i'); if (i) i.remove(); Tide.key = ''; }
+        if (cards) { el.innerHTML = ''; el.hidden = true; Tide.key = ''; }
+        Tide.project(); return;
+      }
       const deck = st.me.deck, showCards = st.offer && (!st.picked || Tide.open);
       const key = ['r', st.round, st.route, st.left, showCards ? 1 : 0, deck.map((u) => (u ? u.uid : '-')).join(''), STD.Game.canAct() ? 1 : 0].join('|');
       if (key !== Tide.key) {

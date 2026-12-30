@@ -7,6 +7,7 @@
   const TAU = Math.PI * 2;
   let k = 1, far = null, mid = null, near = null, enemyC = null, vig = null, puff = null, fogC = null;
   let elevC = {};
+  let fogS = [], enemyFog = null, glowS = [], poolS = [], elevGlow = null;   /* 按显示尺寸预渲染的雾团与灯光贴图：每帧只做 1:1 贴图，不放大、不新建渐变 */
   const S = { elev: 0, enemy: 0, dim: 0, px: 0, py: 0, tpx: 0, tpy: 0, shopN: 3, t: 0, reduced: false };
 
   const LAMPS = [
@@ -33,9 +34,9 @@
   function rad(c, x, y, r, stops) { const gr = c.createRadialGradient(x, y, 0, x, y, r); stops.forEach((s) => gr.addColorStop(s[0], s[1])); return gr; }
   function line(c, x1, y1, x2, y2) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
 
-  function layer(m, paint, w, h) {
+  function layer(m, paint, w, h, opaque) {
     const W = (w || L.W) + m * 2, H = (h || L.H) + m * 2;
-    const cv = STD.Assets.makeCanvas(W * k, H * k), c = cv.getContext('2d');
+    const cv = STD.Assets.makeCanvas(W * k, H * k), c = cv.getContext('2d', opaque ? { alpha: false } : undefined);
     c.scale(k, k); c.translate(m, m);
     paint(c);
     return cv;
@@ -322,11 +323,16 @@
     S, LAMPS, EL, EN,
     build(scale) {
       k = scale;
-      far = layer(FAR_M, paintFar); mid = layer(MID_M, paintMid); near = layer(0, paintNear);
+      far = layer(FAR_M, paintFar, 0, 0, true); mid = layer(MID_M, paintMid); near = layer(0, paintNear);
       enemyC = layer(0, paintEnemy, EN.w, EN.h);
       vig = layer(0, paintVignette);
       elevC = {};
       if (!puff) { puff = softSprite(96, '214,226,255'); fogC = softSprite(256, '150,170,235'); }
+      const scaled = (w, h) => layer(0, (c) => c.drawImage(fogC, 0, 0, w, h), w, h);
+      fogS = fogs.map((f) => scaled(f.w, f.h)); enemyFog = scaled(1420, 520);
+      glowS = LAMPS.map((l) => { const r = Math.ceil(l.r * 1.1); return layer(0, (c) => { c.fillStyle = rad(c, r, r, r, [[0, 'rgba(255,196,110,.55)'], [0.3, 'rgba(255,160,70,.16)'], [1, 'rgba(255,140,60,0)']]); c.fillRect(0, 0, r * 2, r * 2); }, r * 2, r * 2); });
+      poolS = LAMPS.map((l) => { const p = l.pool; return layer(0, (c) => { c.translate(p.rx, p.ry); c.scale(1, p.ry / p.rx); c.fillStyle = rad(c, 0, 0, p.rx, [[0, 'rgba(255,186,96,.44)'], [0.55, 'rgba(255,150,70,.12)'], [1, 'rgba(255,140,60,0)']]); c.fillRect(-p.rx, -p.rx, p.rx * 2, p.rx * 2); }, p.rx * 2, p.ry * 2); });
+      elevGlow = layer(0, (c) => { c.fillStyle = rad(c, EL.w / 2 + 20, 120, 120, [[0, 'rgba(255,200,120,.46)'], [1, 'rgba(255,150,70,0)']]); c.fillRect(0, 0, EL.w + 40, 240); }, EL.w + 40, 240);
     },
     setParallax(nx, ny) { S.tpx = nx; S.tpy = ny; },
     update(dt) {
@@ -352,20 +358,21 @@
     elevY() { return -S.elev * 980; },
     /* 背景画布：三层 + 动态局部 */
     drawBack(c) {
-      c.drawImage(far, -FAR_M + S.px * 8, -FAR_M + S.py * 5, L.W + FAR_M * 2, L.H + FAR_M * 2);
+      /* 视差偏移对齐到整个设备像素：整幅图层按 1:1 贴图，不触发逐像素滤波 */
+      const sn = (v) => Math.round(v * k) / k;
+      c.drawImage(far, sn(-FAR_M + S.px * 8), sn(-FAR_M + S.py * 5), L.W + FAR_M * 2, L.H + FAR_M * 2);
+      const fx = S.px * 12;
+      for (let i = 0; i < fogs.length; i++) { const fg = fogs[i]; c.globalAlpha = fg.a; c.drawImage(fogS[i], sn(fg.x + fx), fg.y, fg.w, fg.h); }
       c.globalAlpha = 1;
-      fogs.forEach((fg) => { c.globalAlpha = fg.a; c.drawImage(fogC, fg.x + S.px * 12, fg.y, fg.w, fg.h); });
-      c.globalAlpha = 1;
-      const mx = S.px * 16, my = S.py * 9;
+      const mx = sn(S.px * 16), my = sn(S.py * 9);
       c.drawImage(mid, -MID_M + mx, -MID_M + my, L.W + MID_M * 2, L.H + MID_M * 2);
-      /* 灯芯辉光（随中景） */
+      /* 灯芯辉光（随中景）：预渲染贴图，闪烁只调透明度 */
       c.globalCompositeOperation = 'lighter';
-      LAMPS.forEach((l) => {
-        const fl = Scene.lampFlicker(l), r = l.r * fl;
-        c.fillStyle = rad(c, l.x + mx, l.y + my, r, [[0, 'rgba(255,196,110,' + (0.5 * fl).toFixed(3) + ')'], [0.3, 'rgba(255,160,70,.16)'], [1, 'rgba(255,140,60,0)']]);
-        c.fillRect(l.x + mx - r, l.y + my - r, r * 2, r * 2);
-      });
-      c.globalCompositeOperation = 'source-over';
+      for (let i = 0; i < LAMPS.length; i++) {
+        const l = LAMPS[i], r = Math.ceil(l.r * 1.1);
+        c.globalAlpha = Math.min(1, Scene.lampFlicker(l) * 0.9); c.drawImage(glowS[i], l.x + mx - r, l.y + my - r, r * 2, r * 2);
+      }
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
       for (let i = 0; i < puffs.length; i++) {
         const p = puffs[i], a = Math.sin(Math.PI * Math.min(1, p.life / p.max));
         c.globalAlpha = 0.34 * a; c.drawImage(puff, p.x - p.r + mx, p.y - p.r + my, p.r * 2, p.r * 2);
@@ -374,26 +381,22 @@
       drawRope(c, ROPES[2], mx, my);
       /* 对方飞船自雾中靠近 */
       if (S.enemy > 0.001) {
-        const e = S.enemy, oy = (1 - e) * -330, sc = 0.9 + 0.1 * e;
-        c.save(); c.globalAlpha = Math.min(1, e * 1.25);
-        c.translate(EN.x + EN.w / 2, EN.y + oy); c.scale(sc, sc);
-        c.drawImage(enemyC, -EN.w / 2, 0, EN.w, EN.h);
-        c.restore();
-        c.globalAlpha = 0.5 * Math.sin(Math.PI * Math.min(1, e));
-        c.drawImage(fogC, 250, 120 + oy, 1420, 520);
+        /* 自雾中滑入并淡入。整艘船始终按 1:1、整像素位置贴图：带缩放的整船绘制在没有显卡加速时每帧要花近 10 毫秒 */
+        const e = S.enemy, oy = (1 - e) * -330;
+        c.globalAlpha = Math.min(1, e * 1.25);
+        c.drawImage(enemyC, EN.x, sn(EN.y + oy), EN.w, EN.h);
+        const fa = 0.5 * Math.sin(Math.PI * Math.min(1, e));
+        if (fa > 0.004) { c.globalAlpha = fa; c.drawImage(enemyFog, 250, sn(120 + oy), 1420, 520); }
         c.globalAlpha = 1;
       }
       c.drawImage(near, 0, 0, L.W, L.H);
       /* 甲板上的灯光投影 */
       c.globalCompositeOperation = 'lighter';
-      LAMPS.forEach((l) => {
-        const fl = Scene.lampFlicker(l), p = l.pool;
-        c.save(); c.translate(p.x, p.y); c.scale(1, p.ry / p.rx);
-        c.fillStyle = rad(c, 0, 0, p.rx, [[0, 'rgba(255,186,96,' + (0.4 * fl).toFixed(3) + ')'], [0.55, 'rgba(255,150,70,.12)'], [1, 'rgba(255,140,60,0)']]);
-        c.fillRect(-p.rx, -p.rx, p.rx * 2, p.rx * 2);
-        c.restore();
-      });
-      c.globalCompositeOperation = 'source-over';
+      for (let i = 0; i < LAMPS.length; i++) {
+        const p = LAMPS[i].pool;
+        c.globalAlpha = Math.min(1, Scene.lampFlicker(LAMPS[i]) * 0.9); c.drawImage(poolS[i], p.x - p.rx, p.y - p.ry, p.rx * 2, p.ry * 2);
+      }
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
       drawRope(c, ROPES[0], 0, 0); drawRope(c, ROPES[1], 0, 0);
       /* 升降机：交战时整体上升退场 */
       if (S.elev < 0.999) {
@@ -408,13 +411,12 @@
         [EL.x + 26, EL.x + EL.w - 26].forEach((x, i) => {
           c.beginPath(); c.moveTo(x, EL.y + 12 + ey); c.quadraticCurveTo(x + sw * (i ? 1 : -1), (EL.y + ey) / 2 + 40, x + (i ? -30 : 30), -30); c.stroke();
         });
-        c.drawImage(elevC[n], EL.x, EL.y + ey, EL.w, EL.h);
+        const eyS = S.elev < 0.001 ? 0 : ey;
+        c.drawImage(elevC[n], EL.x, EL.y + eyS, EL.w, EL.h);
         /* 升降机顶的灯芯 */
-        const fl = Scene.lampFlicker({ ph: 5.2 });
         c.globalCompositeOperation = 'lighter';
-        c.fillStyle = rad(c, EL.x + EL.w / 2, EL.y + 40 + ey, 110 * fl, [[0, 'rgba(255,200,120,.42)'], [1, 'rgba(255,150,70,0)']]);
-        c.fillRect(EL.x - 20, EL.y - 80 + ey, EL.w + 40, 240);
-        c.globalCompositeOperation = 'source-over';
+        c.globalAlpha = Math.min(1, Scene.lampFlicker({ ph: 5.2 }) * 0.9); c.drawImage(elevGlow, EL.x - 20, EL.y - 80 + eyS, EL.w + 40, 240);
+        c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
       }
       if (S.dim > 0.001) { c.fillStyle = 'rgba(5,7,20,' + (0.5 * S.dim).toFixed(3) + ')'; rr(c, 400, 840, 1132, 216, 20); c.fill(); }
     },

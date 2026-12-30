@@ -10,7 +10,7 @@ const fs = require('fs');
   const errs = [];
   p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
   p.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
-  await p.goto('file://' + path.resolve(__dirname, '..', 'index.html'));
+  await p.goto('file://' + path.resolve(__dirname, '..', 'index.html') + '?scene=sample');
   await p.waitForTimeout(700);
   const k = w / 1920;
   const at = (x, y) => [x * k, y * k];

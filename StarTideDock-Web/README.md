@@ -1,42 +1,44 @@
 # 星潮船坞（StarTideDock-Web）
 
-离线单机的原创酒馆式自走棋。玩家在浮空修船厂招募船员、编排登舰顺序、观看自动交锋。
+离线单机的原创酒馆式自走棋。你在夜航的浮空修船厂招募船员、编排登舰顺序，与七位电脑船长轮流自动交锋，活到最后的人获胜。
+
+世界观、角色、布局、图标、文字、特效与音效全部原创；不含任何第三方素材、代码库、字体或音频。
 
 ## 怎么运行
 
-解压后双击 `index.html`，浏览器以 `file://` 打开即可。不需要安装软件、启动服务器、联网或登录。
+1. 解压到任意文件夹（文件夹名可以有中文和空格）。
+2. 双击 `index.html`，浏览器以 `file://` 打开即可。不需要安装软件、启动服务器、联网或登录。
+3. 标题页点「新航程」→ 选船长 →「启航」。
 
-测试入口是 `tests.html`，同样双击运行，页面显示通过数、失败原因和种子。
+双击 `tests.html` 可以跑一遍规则自检，页面显示通过数、失败原因和种子。
 
-- `index.html`：标题页 → 新航程 → 选船长 → 八人整局（你对七名电脑船长）。选船长页下方有「潮汐航线」开关，默认关闭。
-- `index.html?scene=full&seed=任意文字&hero=flo`：跳过标题页直接开一局，同种子同操作结果一致。再加 `&routes=1` 打开潮汐航线。
-- `index.html?scene=full&auto=1`：电脑代管你的席位，可以旁观一整局。
-- `index.html?scene=practice`：双人练习（第 2 步的对局）。
-- `index.html?scene=sample`：固定数据的表现测试场景（第 1 步样片，用真实规则结算）。
+目标环境是 macOS 上的 Safari 与 Chrome，鼠标或触控板，1280×720 到 2560×1440。**目前只在 Linux 的无头 Chromium 上做过自动验收**，Safari 与 macOS 没有实测，详见 `docs/known-issues.md`。
 
-## 存档在哪里
+## 文档
 
-- 自动存档写在浏览器的本地存储里（键名 `std.save.a` 与 `std.save.b`，两份轮流写，带版本、序号与校验）。每次有效的招募操作后保存一次，出航前另存一份完整快照。
-- 浏览器按「页面地址」区分本地存储：把文件夹挪到别处、换一个浏览器、用无痕窗口，都会看不到原来的自动存档。部分浏览器对 `file://` 页面会直接禁用本地存储，这时标题页会用红字提示，游戏照常能玩。
-- 任何时候都可以在「设置 → 导出存档」下载一个 JSON 文件，在标题页或设置里「导入存档」读回来。换电脑、换浏览器、备份进度都用这个办法。
-- `saves/demo-midgame.json` 是随包的中盘演示存档（第 8 轮），标题页「载入演示存档」可以直接进入。
-- `saves/route-choice-r3.json`、`-r6.json`、`-r9.json` 是开着潮汐航线、正停在三选一时刻的存档，用「导入存档」打开。
+| 文件 | 内容 |
+|---|---|
+| `docs/manual.md` | 操作说明：一轮怎么过、鼠标与键盘、设置、潮汐航线、**存档位置与备份恢复**、常见问题 |
+| `docs/licenses.md` | 资源许可清单（汇总）；逐文件清单在 `assets/credits.csv` |
+| `docs/test-report.md` | 测试报告：规则回归、整局流程、存档、性能实测、离线包验证，以及没有验证的项目 |
+| `docs/known-issues.md` | 已知问题 |
+| `docs/balance.md` | 45 名船员、8 名船长、三条航线的一览与平衡记录 |
+
+## 存档（简要）
+
+- 自动存档在浏览器的本地存储里，跟着「页面地址」走。移动或改名文件夹、换浏览器、用无痕窗口都会看不到原来的自动存档。
+- 「设置 → 导出存档」下载一个 JSON 文件；标题页或设置里「导入存档」读回。换位置、换浏览器、换电脑之前先导出。
+- `saves/` 里有随包存档：三份中盘存档（第 5、9、12 轮）、一份演示存档（第 8 轮）、三份潮汐航线选择存档。说明见 `saves/README.txt`。
+
+## 其他入口
+
+- `index.html?scene=full&seed=任意文字&hero=flo&routes=1`：跳过标题页直接开局；同种子同操作结果一致；`routes=1` 打开潮汐航线。
+- `index.html?scene=full&auto=1`：电脑代管你的席位，旁观一整局。
+- `index.html?scene=practice`：一对一练习。`index.html?scene=sample`：固定数据的演出测试场景。
 
 ## 潮汐航线（可选规则）
 
-在选船长页打开开关后生效，关闭时是基础规则。
-
-- 第 3 轮起每 3 轮，招募开始时向八位船长公开同样的三条航线；每人选一条，管接下来三场战斗；出航前可以改选；交锋时公开双方的选择。
-- 航线只照顾「初始船员」（开战时就站在甲板上的，召唤物与复制体不算），按甲板的固定号位（1–6）算：
-  - **顺风线**：1、2 号位，本场第一次主动攻击 +3 攻击，只管那一次。
-  - **雾港线**：5、6 号位，本场第一次受到的伤害 −3（最低 0）；陶甲先挡，减免留给下一次。
-  - **回流线**：本方第一名初始船员阵亡、那一批遗言结算完后，在最左侧空位召唤一架 2/2 回流无人机；甲板满则落空；每场一次。
-- 悬停航线卡会把受照顾的号位投到甲板上；选定后投影常驻。战报里有航线一栏和逐次触发记录。
-
-## 平衡
-
-- 数值只改 `js/data/balance.js`（船员、船长、航线），说明文字里的数字会跟着变。
-- 平衡记录与 45 名船员一览在 `docs/balance.md`，原始模拟数据在 `docs/balance/`。
+选船长页下方的开关，默认关闭。第 3 轮起每 3 轮公开三条航线，选一条管三场战斗，按甲板固定号位照顾初始船员：顺风线（1、2 号位首次主动攻击 +3）、雾港线（5、6 号位首次受到的伤害 −3）、回流线（第一名初始船员阵亡后补一架 2/2 无人机）。详见 `docs/manual.md` 第 5 节。
 
 ## 目录
 
@@ -45,63 +47,92 @@
 | `index.html` / `tests.html` | 游戏入口 / 测试入口 |
 | `css/` | 界面样式 |
 | `js/core/` | 命名空间、补间、随机数、槽位排布 |
-| `js/data/`、`js/rules/` | 船员数据与规则核心（只处理数据） |
+| `js/data/`、`js/rules/` | 船员、船长、平衡表与规则核心（只处理数据） |
 | `js/view/` | Canvas 场景、立牌、粒子、主循环 |
 | `js/ui/` | DOM 界面与输入 |
 | `js/ai/` | 电脑船长（只发命令，不改数据） |
 | `js/app/` | 会话、演出导演、对局流程、存档、启动 |
-| `saves/` | 中盘演示存档、三份航线选择存档 |
 | `js/audio/` | WebAudio 合成音效 |
-| `js/test/` | 测试用例与框架 |
-| `assets/` | 素材与 `credits.csv` 许可清单 |
-| `docs/handoff/` | 每一步的交接记录 |
-| `tools/` | 开发与验收脚本（需要 Node 与 Playwright，玩家不需要） |
-| `shots/` | 实机截图与录像 |
+| `js/test/` | 测试用例与框架（`tests.html` 使用） |
+| `assets/` | 立绘、徽章与 `credits.csv` 许可清单 |
+| `saves/` | 随包存档 |
+| `docs/` | 说明文档 |
 
-## 开发脚本
+以下只在**源工程**里有，离线包里没有：
+
+| 路径 | 内容 |
+|---|---|
+| `tools/` | 开发、验收、测量与打包脚本（需要 Node 与 Playwright） |
+| `shots/` | 每一步的实机截图与录像 |
+| `docs/handoff/` | 每一步的交接记录 |
+| `docs/balance/`、`docs/perf.json`、`docs/dist-report.json` | 平衡模拟、性能测量、离线包验证的原始数据 |
+| `docs/art-brief.md` | 美术缺口与终稿替换规格 |
+| `dist/` | 离线包 `StarTideDock-Web.zip`、校验值、文件清单 |
+
+## 开发脚本（源工程）
+
+规则测试：
 
 ```bash
 node tools/run-tests.js
 ```
 
+各步验收（第 5 步是总回归）：
+
 ```bash
-node tools/accept-step4.js
+node tools/accept-step5.js
 ```
+
+性能测量（三个场景各 60 秒 + 连续 10 局内存）：
+
+```bash
+node tools/measure.js
+```
+
+素材与许可核对：
+
+```bash
+node tools/check-assets.js
+```
+
+测试报告（由上面几项的实测数据生成，报告本身会进离线包，所以先生成再打包）：
+
+```bash
+node tools/test-report.js
+```
+
+打包与离线包验证：
+
+```bash
+node tools/pack.js
+```
+
+```bash
+node tools/verify-dist.js
+```
+
+录一段未剪辑的实机录像：
+
+```bash
+node tools/record.js
+```
+
+平衡（改 `js/data/balance.js` 之后）：
 
 ```bash
 node tools/sim.js --games 1000 --seed bal --routes
 ```
 
 ```bash
-node tools/route-study.js --seeds 500
-```
-
-```bash
 node tools/balance-report.js
 ```
 
-```bash
-node tools/accept-step3.js
-```
+重新生成随包存档（规则版本变了就要重跑）：
 
 ```bash
 node tools/make-demo.js
 ```
 
 ```bash
-node tools/accept-step2.js
+node tools/make-saves.js
 ```
-
-```bash
-node tools/check-input.js
-```
-
-```bash
-node tools/accept-step1.js
-```
-
-```bash
-node tools/gen-art.js
-```
-
-各步的验收结果见 `docs/handoff/`。

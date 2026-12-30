@@ -22,6 +22,7 @@ body { font-family: var(--font); color: var(--paper); -webkit-font-smoothing: an
 #viewport { position: fixed; inset: 0; overflow: hidden; }
 #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: var(--ink); touch-action: none; }
 #stage canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; display: block; }
+#cv-vig { pointer-events: none; }
 #hit { position: absolute; inset: 0; cursor: default; touch-action: none; }
 #hit.grab { cursor: grab; } #hit.grabbing { cursor: grabbing; }
 #ui { position: absolute; inset: 0; pointer-events: none; font-size: 22px; line-height: 1.35; }

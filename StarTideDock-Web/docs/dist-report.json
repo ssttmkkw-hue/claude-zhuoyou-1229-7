@@ -1,0 +1,172 @@
+{
+ "at": "2026-12-30T22:41:19.565Z",
+ "checks": [
+  {
+   "pass": true,
+   "what": "压缩包的 SHA-256 与 dist/StarTideDock-Web.zip.sha256 一致（36c6e26cf3d92f7d…）"
+  },
+  {
+   "pass": true,
+   "what": "包内有 index.html 与 tests.html，没有开发脚本与截图（共 112 个文件）"
+  },
+  {
+   "pass": true,
+   "what": "包内没有依赖目录与构建产物：解压即用"
+  },
+  {
+   "pass": true,
+   "what": "tests.html 双击可用：通过 94 / 94　失败 0　种子 std-20261230"
+  },
+  {
+   "pass": true,
+   "what": "双击 index.html 进入标题页"
+  },
+  {
+   "pass": true,
+   "what": "第一次点击之前不发声（音频尚未启用）"
+  },
+  {
+   "pass": true,
+   "what": "第一次点击之后音频启用（AudioContext 运行中）"
+  },
+  {
+   "pass": true,
+   "what": "选好船长后进入第 1 轮招募"
+  },
+  {
+   "pass": true,
+   "what": "真实拖动：招募扣 3 金，船员登上甲板"
+  },
+  {
+   "pass": true,
+   "what": "音效可以播放（合成器接受了 3 个音效，在响的声音 11 路）；是否好听需要人来听"
+  },
+  {
+   "pass": true,
+   "what": "第 1 轮出航、交锋、结算完成"
+  },
+  {
+   "pass": true,
+   "what": "战报可以打开"
+  },
+  {
+   "pass": true,
+   "what": "进入第 2 轮"
+  },
+  {
+   "pass": true,
+   "what": "重新打开页面后「继续航程」可用（继续航程第 2 轮 · 船体 26 · 灯匠芙洛）"
+  },
+  {
+   "pass": true,
+   "what": "续局后的对局与离开时逐位一致（摘要 3e37fcee，22 条命令）"
+  },
+  {
+   "pass": true,
+   "what": "续局后潮汐航线开关仍然是开"
+  },
+  {
+   "pass": true,
+   "what": "导出存档：下载到一个 JSON 文件（StarTideDock-R2-std-myapyqvs.json，13.5 KB）"
+  },
+  {
+   "pass": true,
+   "what": "全新环境里没有自动存档"
+  },
+  {
+   "pass": true,
+   "what": "导入刚才导出的文件：回到同一局（摘要一致）"
+  },
+  {
+   "pass": true,
+   "what": "一局打到终局：第 13 轮结束，我方第 4 名，不变量完好（其中 11 场用了跳过）"
+  },
+  {
+   "pass": true,
+   "what": "最终排名页出现（final）"
+  },
+  {
+   "pass": true,
+   "what": "「再来一局」回到选船长页"
+  },
+  {
+   "pass": true,
+   "what": "标题页「载入演示存档」进入第 8 轮"
+  },
+  {
+   "pass": true,
+   "what": "随包存档 midgame-1-round5.json 可以导入（第 5 轮招募）"
+  },
+  {
+   "pass": true,
+   "what": "随包存档 midgame-2-round9.json 可以导入（第 9 轮招募）"
+  },
+  {
+   "pass": true,
+   "what": "随包存档 midgame-3-round12.json 可以导入（第 12 轮招募）"
+  },
+  {
+   "pass": true,
+   "what": "随包存档 route-choice-r3.json 可以导入（第 3 轮招募）"
+  },
+  {
+   "pass": true,
+   "what": "随包存档 route-choice-r6.json 可以导入（第 6 轮招募）"
+  },
+  {
+   "pass": true,
+   "what": "随包存档 route-choice-r9.json 可以导入（第 9 轮招募）"
+  },
+  {
+   "pass": true,
+   "what": "1280×720：舞台完整显示（1280×720），界面最小字号 14px"
+  },
+  {
+   "pass": true,
+   "what": "1920×1080：舞台完整显示（1920×1080），界面最小字号 21px"
+  },
+  {
+   "pass": true,
+   "what": "2560×1440：舞台完整显示（2560×1440），界面最小字号 28px"
+  },
+  {
+   "pass": true,
+   "what": "页面读取的 97 个本地文件全部在解压目录内"
+  },
+  {
+   "pass": true,
+   "what": "没有加载失败的文件"
+  },
+  {
+   "pass": true,
+   "what": "全程断网，没有任何外部请求"
+  },
+  {
+   "pass": true,
+   "what": "控制台没有错误"
+  }
+ ],
+ "console": [],
+ "external": [],
+ "failed": [],
+ "zip": {
+  "bytes": 290780,
+  "sha256": "36c6e26cf3d92f7dee0f8b8c2917a667e724b50b3b433adef9a61354a87bf90b",
+  "dir": "/tmp/星潮 船坞 离线验证 YS5xyw/解压 目录（含 空格）/StarTideDock-Web",
+  "files": 112
+ },
+ "browser": "Chromium 159.0.8154.112（Playwright 无头，Linux x64）",
+ "tests": "通过 94 / 94　失败 0　种子 std-20261230",
+ "end": {
+  "stage": "over",
+  "screen": "final",
+  "round": 13,
+  "place": 4,
+  "check": 0,
+  "skipped": 11,
+  "rows": 8
+ },
+ "filesRead": 97,
+ "passed": 36,
+ "total": 36
+}

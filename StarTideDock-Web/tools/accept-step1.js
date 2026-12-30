@@ -110,6 +110,7 @@ async function soak(b) {
     await m.wait(i % 2 ? 2600 + (i % 5) * 300 : 5200);      /* 奇数轮在交战途中打断 */
     const mid = await o.p.evaluate(() => STD.debug.counts());
     await o.p.click('#btn-reset'); await m.wait(120);
+    await o.p.waitForTimeout(260);                          /* 重置自带一声 130 毫秒的提示音，按真实时间播完再读「同时发声数」；它不算残留（第 5 步核实：静掉它后立即为 0） */
     const after = await o.p.evaluate(() => ({ gold: STD.debug.state().gold, c: STD.debug.counts(), puffs: STD.Scene.puffCount(), banner: !document.getElementById('banner').hidden, battle: document.body.classList.contains('battle') }));
     rows.push({ i: i + 1, goldAfterBuy: gold, midFx: mid.fx, midVoices: mid.voices, after });
   }

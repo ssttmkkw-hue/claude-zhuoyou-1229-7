@@ -2,7 +2,7 @@
 (function (g) {
   'use strict';
   const STD = g.STD;
-  const MAX_VOICES = 14;
+  const MAX_VOICES = 14, HARD_VOICES = 30;   /* 普通音效 14 路封顶；命中与破甲可以越过，但总数不超过 30 路 */
   let ctx = null, master = null, sfx = null, amb = null, noiseBuf = null, ambNode = null;
   const live = new Set();
   const last = {};
@@ -106,7 +106,7 @@
       if (!ctx || ctx.state !== 'running' || muted || !SOUNDS[name]) return false;
       const t = ctx.currentTime;
       if (last[name] != null && t - last[name] < 0.04) return false;   /* 防叠音 */
-      if (live.size >= MAX_VOICES && name !== 'hit' && name !== 'shatter') return false;
+      if (live.size >= HARD_VOICES || (live.size >= MAX_VOICES && name !== 'hit' && name !== 'shatter')) return false;
       last[name] = t; SOUNDS[name](); return true;
     },
     stopAll() { live.forEach((n) => { try { n.onended = null; n.stop(); } catch (e) { /* 已停止 */ } }); live.clear(); for (const k in last) delete last[k]; },

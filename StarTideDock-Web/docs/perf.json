@@ -1,0 +1,426 @@
+{
+ "env": {
+  "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.112 Safari/537.36",
+  "dpr": 1,
+  "inner": "1920x1080",
+  "backing": "1920x1080",
+  "cores": 4,
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "browser": "Chromium 159.0.8154.112（Playwright 无头）",
+  "os": "Linux 6.18.44-fc-v5796 x64",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz × 4",
+  "memGB": 15.7,
+  "root": "源工程目录",
+  "secsPerScene": 60,
+  "at": "2026-12-30T22:16:04.882Z"
+ },
+ "recruit": {
+  "secs": 60.3,
+  "frames": 3495,
+  "fps": 58,
+  "frameMs": {
+   "n": 3495,
+   "avg": 17.25,
+   "p50": 16.7,
+   "p95": 16.8,
+   "p99": 33.4,
+   "max": 33.5
+  },
+  "workMs": {
+   "n": 3495,
+   "avg": 0.82,
+   "p50": 0.8,
+   "p95": 1.3,
+   "p99": 1.8,
+   "max": 5
+  },
+  "over18": 3.49,
+  "over33": 35,
+  "audio": true,
+  "heap": {
+   "usedMB": 3.26,
+   "nodes": 3745,
+   "listeners": 271
+  },
+  "scene": {
+   "round": 9,
+   "stage": "recruit",
+   "shop": 5,
+   "deck": 6,
+   "bench": 8,
+   "tokens": 19,
+   "route": null,
+   "k": 1,
+   "dpr": 1
+  },
+  "hovers": 66,
+  "drags": 13,
+  "refreshes": 7
+ },
+ "summon": {
+  "secs": 60.1,
+  "frames": 3552,
+  "fps": 59.1,
+  "frameMs": {
+   "n": 3552,
+   "avg": 16.91,
+   "p50": 16.7,
+   "p95": 16.8,
+   "p99": 33.3,
+   "max": 49.9
+  },
+  "workMs": {
+   "n": 3552,
+   "avg": 1.03,
+   "p50": 0.6,
+   "p95": 1.9,
+   "p99": 9.2,
+   "max": 24
+  },
+  "over18": 1.44,
+  "over33": 10,
+  "audio": true,
+  "heap": {
+   "usedMB": 2.66,
+   "nodes": 3668,
+   "listeners": 268
+  },
+  "speed": 1,
+  "battles": 3,
+  "attacks": 54,
+  "summons": 46,
+  "peakFx": 49,
+  "peakVoices": 8,
+  "peakTokens": 15
+ },
+ "fast": {
+  "secs": 60,
+  "frames": 3427,
+  "fps": 57.1,
+  "frameMs": {
+   "n": 3427,
+   "avg": 17.52,
+   "p50": 16.7,
+   "p95": 33.2,
+   "p99": 33.4,
+   "max": 33.4
+  },
+  "workMs": {
+   "n": 3427,
+   "avg": 1.25,
+   "p50": 0.7,
+   "p95": 8.7,
+   "p99": 10.4,
+   "max": 12.9
+  },
+  "over18": 5.14,
+  "over33": 44,
+  "audio": true,
+  "heap": {
+   "usedMB": 2.69,
+   "nodes": 3660,
+   "listeners": 272
+  },
+  "speed": 2,
+  "battles": 7,
+  "attacks": 102,
+  "summons": 30,
+  "peakFx": 86,
+  "peakVoices": 15,
+  "peakTokens": 15
+ },
+ "console": [],
+ "games": {
+  "games": 10,
+  "secs": 60.8,
+  "rows": [
+   {
+    "game": 0,
+    "rounds": 0,
+    "usedMB": 1.92,
+    "nodes": 3491,
+    "listeners": 267
+   },
+   {
+    "game": 1,
+    "rounds": 19,
+    "stage": "over",
+    "frames": 2614,
+    "place": 8,
+    "tokens": 3,
+    "counts": {
+     "fx": 12,
+     "anim": {
+      "tweens": 0,
+      "waits": 1
+     },
+     "voices": 32,
+     "tokens": 3,
+     "busy": false
+    },
+    "check": 0,
+    "usedMB": 3.35,
+    "nodes": 4030,
+    "listeners": 261
+   },
+   {
+    "game": 2,
+    "rounds": 15,
+    "stage": "over",
+    "frames": 4764,
+    "place": 3,
+    "tokens": 1,
+    "counts": {
+     "fx": 14,
+     "anim": {
+      "tweens": 0,
+      "waits": 1
+     },
+     "voices": 32,
+     "tokens": 1,
+     "busy": false
+    },
+    "check": 0,
+    "usedMB": 3.53,
+    "nodes": 4190,
+    "listeners": 261
+   },
+   {
+    "game": 3,
+    "rounds": 17,
+    "stage": "over",
+    "frames": 4400,
+    "place": 6,
+    "tokens": 2,
+    "counts": {
+     "fx": 4,
+     "anim": {
+      "tweens": 0,
+      "waits": 1
+     },
+     "voices": 32,
+     "tokens": 2,
+     "busy": false
+    },
+    "check": 0,
+    "usedMB": 3.63,
+    "nodes": 4058,
+    "listeners": 261
+   },
+   {
+    "game": 4,
+    "rounds": 15,
+    "stage": "over",
+    "frames": 4956,
+    "place": 4,
+    "tokens": 5,
+    "counts": {
+     "fx": 7,
+     "anim": {
+      "tweens": 0,
+      "waits": 1
+     },
+     "voices": 31,
+     "tokens": 5,
+     "busy": false
+    },
+    "check": 0,
+    "usedMB": 3.65,
+    "nodes": 4246,
+    "listeners": 261
+   },
+   {
+    "game": 5,
+    "rounds": 16,
+    "stage": "over",
+    "frames": 6738,
+    "place": 3,
+    "tokens": 1,
+    "counts": {
+     "fx": 6,
+     "anim": {
+      "tweens": 0,
+      "waits": 1
+     },
+     "voices": 33,
+     "tokens": 1,
+     "busy": false
+    },
+    "check": 0,
+    "usedMB": 3.84,
+    "nodes": 4290,
+    "listeners": 261
+   },
+   {
+    "game": 6,
+    "rounds": 14,
+    "stage": "over",
+    "frames": 5126,
+    "place": 3,
+    "tokens": 3,
+    "counts": {
+     "fx": 5,
+     "anim": {
+      "tweens": 0,
+      "waits": 1
+     },
+     "voices": 31,
+     "tokens": 3,
+     "busy": false
+    },
+    "check": 0,
+    "usedMB": 3.79,
+    "nodes": 4174,
+    "listeners": 261
+   },
+   {
+    "game": 7,
+    "rounds": 16,
+    "stage": "over",
+    "frames": 2830,
+    "place": 7,
+    "tokens": 2,
+    "counts": {
+     "fx": 9,
+     "anim": {
+      "tweens": 0,
+      "waits": 1
+     },
+     "voices": 32,
+     "tokens": 2,
+     "busy": false
+    },
+    "check": 0,
+    "usedMB": 3.81,
+    "nodes": 4327,
+    "listeners": 261
+   },
+   {
+    "game": 8,
+    "rounds": 16,
+    "stage": "over",
+    "frames": 5588,
+    "place": 4,
+    "tokens": 1,
+    "counts": {
+     "fx": 6,
+     "anim": {
+      "tweens": 0,
+      "waits": 1
+     },
+     "voices": 33,
+     "tokens": 1,
+     "busy": false
+    },
+    "check": 0,
+    "usedMB": 3.87,
+    "nodes": 4324,
+    "listeners": 261
+   },
+   {
+    "game": 9,
+    "rounds": 15,
+    "stage": "over",
+    "frames": 6122,
+    "place": 4,
+    "tokens": 1,
+    "counts": {
+     "fx": 3,
+     "anim": {
+      "tweens": 0,
+      "waits": 1
+     },
+     "voices": 31,
+     "tokens": 1,
+     "busy": false
+    },
+    "check": 0,
+    "usedMB": 3.93,
+    "nodes": 4255,
+    "listeners": 261
+   },
+   {
+    "game": 10,
+    "rounds": 15,
+    "stage": "over",
+    "frames": 5968,
+    "place": 3,
+    "tokens": 4,
+    "counts": {
+     "fx": 4,
+     "anim": {
+      "tweens": 0,
+      "waits": 1
+     },
+     "voices": 34,
+     "tokens": 4,
+     "busy": false
+    },
+    "check": 0,
+    "usedMB": 3.89,
+    "nodes": 4275,
+    "listeners": 261
+   }
+  ],
+  "first3": 3.5,
+  "last3": 3.9,
+  "slopeMBperGame": 0.056,
+  "minMB": 3.35,
+  "maxMB": 3.93
+ },
+ "games20": {
+  "games": 20,
+  "secs": 111,
+  "first3": 3.46,
+  "last3": 3.77,
+  "slopeMBperGame": 0.014,
+  "minMB": 3.31,
+  "maxMB": 3.86,
+  "usedMB": [
+   1.85,
+   3.31,
+   3.48,
+   3.58,
+   3.62,
+   3.8,
+   3.71,
+   3.73,
+   3.79,
+   3.86,
+   3.82,
+   3.84,
+   3.81,
+   3.85,
+   3.77,
+   3.74,
+   3.8,
+   3.74,
+   3.75,
+   3.79,
+   3.77
+  ],
+  "listeners": [
+   267,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261,
+   261
+  ]
+ }
+}

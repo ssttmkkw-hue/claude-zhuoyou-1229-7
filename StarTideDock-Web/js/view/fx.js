@@ -1,9 +1,10 @@
-/* 粒子、冲击闪光、浮动数字与震屏。纯表现，可随时清空；有粒子预算上限。 */
+/* 粒子、冲击闪光、浮动数字与震屏。纯表现，可随时清空。
+   预算：粒子 180、同时闪光 3、浮字 16；同一处的相同说明字合并成「×N」，位置相撞的浮字向上让开。 */
 (function (g) {
   'use strict';
   const STD = g.STD;
   const TAU = Math.PI * 2;
-  const MAX = 180;
+  const MAX = 180, MAX_FLASH = 3, MERGE_MS = 520;
   const parts = [];
   const texts = [];
   const shake = { mag: 0, x: 0, y: 0 };
@@ -38,11 +39,38 @@
     ring(x, y, rgb, r0, r1) { add({ type: 'ring', x, y, rgb: rgb || '255,255,255', r0: r0 || 20, r1: r1 || 96, life: 0, max: 260 }); },
     /* 远程效果的一道光迹 */
     bolt(x1, y1, x2, y2, rgb) { add({ type: 'bolt', x: x1, y: y1, x2, y2, rgb: rgb || '255,190,110', life: 0, max: 200 }); },
-    flash(x, y, r, rgb) { add({ type: 'flash', x, y, r, rgb: rgb || '255,240,210', life: 0, max: 120 }); },
+    flash(x, y, r, rgb) {
+      let n = 0; for (let i = 0; i < parts.length; i++) if (parts[i].type === 'flash') n++;
+      if (n >= MAX_FLASH) return;                          /* 连锁时不让闪光叠成一片白 */
+      add({ type: 'flash', x, y, r, rgb: rgb || '255,240,210', life: 0, max: 120 });
+    },
     /* 浮动文字。kind: 'dmg' 带朱红爆裂底形；'label' 为说明字 */
     text(str, x, y, o) {
       o = o || {};
-      texts.push({ str, x, y, kind: o.kind || 'label', color: o.color || '#fff', stroke: o.stroke || '#0b0f22', size: o.size || 30, life: 0, max: o.max || 900, rise: o.rise == null ? 34 : o.rise });
+      const kind = o.kind || 'label', size = o.size || 30;
+      if (kind === 'label') {
+        /* 合并：同一处刚出现过一模一样的说明字，就在原来那条上记「×N」并重新计时 */
+        for (let i = texts.length - 1; i >= 0; i--) {
+          const t = texts[i];
+          if (t.kind === 'label' && t.base === str && t.life < MERGE_MS && Math.abs(t.x - x) < 70 && Math.abs(t.y0 - y) < 46) { t.n++; t.str = str + ' ×' + t.n; t.life = Math.min(t.life, 130); return; }
+        }
+      }
+      /* 避让：与还没淡出的浮字相撞就让到它上方，最多让三次。
+         浮字边显示边上升，先出现的那条已经升到半路，所以既比较「此刻」的位置，也比较两条各自升到头时的位置；
+         伤害数字带一圈星芒底，占位按底图的半径算，不按字号算 */
+      const y0 = y, rise = o.rise == null ? 34 : o.rise, w = Math.max(60, str.length * size * 0.9), hh = kind === 'dmg' ? 36 : size / 2;
+      for (let tries = 0; tries < 3; tries++) {
+        let hit = null, top = 0;
+        for (let i = 0; i < texts.length; i++) {
+          const t = texts[i];
+          if (t.life >= t.max * 0.75 || Math.abs(t.x - x) >= (t.w + w) / 2) continue;
+          const now = t.y - t.rise * STD.Ease.outCubic(t.life / t.max), end = t.y - t.rise + rise, gap = t.hh + hh + 2;
+          if (Math.abs(now - y) < gap || Math.abs(end - y) < gap) { hit = t; top = Math.min(now, end); break; }
+        }
+        if (!hit) break;
+        y = top - hit.hh - hh - 4;
+      }
+      texts.push({ str, base: str, n: 1, x, y, y0, w, hh, kind, color: o.color || '#fff', stroke: o.stroke || '#0b0f22', size, life: 0, max: o.max || 900, rise });
       if (texts.length > 16) texts.shift();
     },
     shakeBy(m) { if (!Fx.reduced) shake.mag = Math.max(shake.mag, m); },
@@ -113,7 +141,9 @@
       }
     },
     clear() { parts.length = 0; texts.length = 0; shake.mag = 0; shake.x = 0; shake.y = 0; },
-    count() { return parts.length + texts.length; }
+    count() { return parts.length + texts.length; },
+    stats() { let f = 0; for (let i = 0; i < parts.length; i++) if (parts[i].type === 'flash') f++; return { parts: parts.length, texts: texts.length, flashes: f, shake: +shake.mag.toFixed(2) }; },
+    peek() { return texts.map((t) => ({ str: t.str, x: Math.round(t.x), y: Math.round(t.y), kind: t.kind, life: Math.round(t.life) })); }
   };
   STD.FONT_NUM = '"Avenir Next Condensed","DIN Alternate","Arial Narrow","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei","WenQuanYi Zen Hei",sans-serif';
   STD.FONT_CN = '"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","WenQuanYi Zen Hei",sans-serif';

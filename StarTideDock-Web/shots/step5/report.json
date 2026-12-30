@@ -1,0 +1,378 @@
+{
+ "polish": {
+  "checks": [
+   {
+    "pass": true,
+    "what": "同一处连续四次相同的说明字合并成一条「整备 ×4」"
+   },
+   {
+    "pass": true,
+    "what": "同一处的不同浮字互相让开，不再叠在一起（纵向位置 500 / 469 / 417）"
+   },
+   {
+    "pass": true,
+    "what": "伤害数字不合并：三次伤害仍是三个数字"
+   },
+   {
+    "pass": true,
+    "what": "预算上限：同时闪光 3（≤3）、粒子 180（≤180）、浮字 16（≤16）"
+   },
+   {
+    "pass": true,
+    "what": "同时发声数封顶：连续触发 96 个音效，峰值 33 路（上限 30 路，单个音效内部最多再带 8 路）"
+   },
+   {
+    "pass": true,
+    "what": "同一音效在 40 毫秒内不叠播（三次连发只响 1 次）"
+   },
+   {
+    "pass": true,
+    "what": "连锁场景确实是连锁：一场里召唤 16 次、冲撞 20 次"
+   },
+   {
+    "pass": true,
+    "what": "连锁期间预算没有被突破：粒子峰值 45、闪光 2、浮字 5、音轨 8"
+   },
+   {
+    "pass": true,
+    "what": "重要事件保留可读间隔：1 倍速下相邻两次命中最短相隔 733 毫秒，中位 1067 毫秒"
+   },
+   {
+    "pass": true,
+    "what": "2 倍速下相邻两次命中最短相隔 517 毫秒；粒子峰值 61、闪光 2"
+   },
+   {
+    "pass": true,
+    "what": "静音时每次受伤都有数字、每次破甲都有「陶甲碎裂」字样（伤害数字 24 个 ≥ 冲撞伤害 21 次；破甲提示 7 个 ≥ 冲撞破甲 7 次）"
+   },
+   {
+    "pass": true,
+    "what": "静音时每次出手都有预备与命中动作（14 次），结束有战果横幅「我方落败」"
+   },
+   {
+    "pass": true,
+    "what": "减少动态效果：整场震屏幅度 0、视差位移 0，闪光亮度降到三成"
+   },
+   {
+    "pass": true,
+    "what": "背景层：静止时 120 帧里重绘 60 次（隔帧），过场时 40 帧里重绘 39 次（每帧）"
+   }
+  ],
+  "chain": {
+   "events": 90,
+   "attacks": 20,
+   "summons": 16,
+   "hits": 20,
+   "breaks": 0,
+   "peak": {
+    "fx": 45,
+    "flashes": 2,
+    "voices": 8,
+    "texts": 5,
+    "shake": 6.31,
+    "px": 0
+   },
+   "minGap": 733,
+   "medGap": 1067,
+   "tokens": 5
+  },
+  "mute": {
+   "events": 48,
+   "attacks": 14,
+   "summons": 5,
+   "hits": 21,
+   "breaks": 7,
+   "texts": {
+    "dmg": 24,
+    "shatter": 7,
+    "seen": {}
+   },
+   "marks": {
+    "engage": 1,
+    "windup": 14,
+    "lunge": 14,
+    "hit": 14,
+    "recover": 14,
+    "home": 14,
+    "route": 3,
+    "exit": 11,
+    "summon": 5,
+    "fxhit": 3,
+    "end": 1
+   },
+   "voices": 6,
+   "banner": "我方落败",
+   "phase": "交锋结束｜共 14 次冲撞"
+  },
+  "throttle": {
+   "idle": {
+    "frames": 120,
+    "bg": 60
+   },
+   "transition": {
+    "frames": 40,
+    "bg": 39
+   }
+  }
+ },
+ "gallery": {
+  "checks": [
+   {
+    "pass": true,
+    "what": "49 张立牌与 8 枚船长徽章全部加载成功，没有落到占位剪影；统一底座、读数牌与光照下的总览已输出"
+   }
+  ],
+  "made": {
+   "n": 49,
+   "heroes": 8,
+   "w": 1920,
+   "h": 1620,
+   "missing": []
+  }
+ },
+ "summary": {
+  "checks": 25,
+  "passed": 25,
+  "failed": [],
+  "ran": [
+   "polish",
+   "compare",
+   "gallery",
+   "regress"
+  ],
+  "consoleErrors": [],
+  "external": [],
+  "at": "2026-12-30T22:35:07.044Z"
+ },
+ "compare": {
+  "checks": [
+   {
+    "pass": true,
+    "what": "第 1 步验收脚本在当前版本上跑完"
+   },
+   {
+    "pass": true,
+    "what": "样片的动作时序仍在目标的一帧容差内，控制台无错误"
+   },
+   {
+    "pass": true,
+    "what": "样片连续重置 20 次无残留"
+   },
+   {
+    "pass": true,
+    "what": "生成 16 组并排对比图（shots/step5/compare/）；观感结论由人看图得出，见交接文档"
+   }
+  ],
+  "sample": {
+   "timing": {
+    "target": {
+     "hover": 100,
+     "snap": 150,
+     "windup": 120,
+     "lunge": 95,
+     "hitstop": 45,
+     "recover": 180,
+     "bounce": 240,
+     "exit": 340,
+     "gap": 300
+    },
+    "frameMs": 16.67,
+    "attacks": [
+     {
+      "预备": 116.7,
+      "突进": 100,
+      "停顿": 50,
+      "回位": 183.3,
+      "破甲": true,
+      "伤害": 0
+     },
+     {
+      "预备": 116.7,
+      "突进": 100,
+      "停顿": 33.3,
+      "回位": 183.3,
+      "破甲": false,
+      "伤害": 1
+     },
+     {
+      "预备": 116.7,
+      "突进": 100,
+      "停顿": 50,
+      "回位": 183.3,
+      "破甲": false,
+      "伤害": 2
+     }
+    ],
+    "framesSaved": 32,
+    "log": [
+     {
+      "t": 2783.4,
+      "tag": "engage",
+      "first": "me"
+     },
+     {
+      "t": 3066.7,
+      "tag": "windup",
+      "attacker": "u8"
+     },
+     {
+      "t": 3183.4,
+      "tag": "lunge"
+     },
+     {
+      "t": 3283.4,
+      "tag": "hit",
+      "absorbed": true,
+      "dmg": 0
+     },
+     {
+      "t": 3333.4,
+      "tag": "recover"
+     },
+     {
+      "t": 3333.4,
+      "tag": "exit",
+      "uids": [
+       "u8"
+      ]
+     },
+     {
+      "t": 3516.7,
+      "tag": "home"
+     },
+     {
+      "t": 4133.4,
+      "tag": "windup",
+      "attacker": "u7"
+     },
+     {
+      "t": 4250.1,
+      "tag": "lunge"
+     },
+     {
+      "t": 4350.1,
+      "tag": "hit",
+      "absorbed": false,
+      "dmg": 1
+     },
+     {
+      "t": 4383.4,
+      "tag": "recover"
+     },
+     {
+      "t": 4566.7,
+      "tag": "home"
+     },
+     {
+      "t": 4866.7,
+      "tag": "windup",
+      "attacker": "u10"
+     },
+     {
+      "t": 4983.4,
+      "tag": "lunge"
+     },
+     {
+      "t": 5083.4,
+      "tag": "hit",
+      "absorbed": false,
+      "dmg": 2
+     },
+     {
+      "t": 5133.4,
+      "tag": "recover"
+     },
+     {
+      "t": 5133.4,
+      "tag": "exit",
+      "uids": [
+       "u10"
+      ]
+     },
+     {
+      "t": 5316.7,
+      "tag": "home"
+     },
+     {
+      "t": 6016.7,
+      "tag": "end",
+      "winner": 0,
+      "damage": 4
+     }
+    ],
+    "pass": true
+   },
+   "soak": {
+    "rounds": 20,
+    "pass": true,
+    "bad": [],
+    "audioRunning": true,
+    "maxMidVoices": 3,
+    "maxMidFx": 2
+   },
+   "console": []
+  },
+  "pairs": 16
+ },
+ "regress": {
+  "checks": [
+   {
+    "pass": true,
+    "what": "规则测试（Node）：通过 94/94｜失败 0，种子 std-20261230"
+   },
+   {
+    "pass": true,
+    "what": "素材与许可核对：核对通过：没有缺失、重复、占位或许可缺口"
+   },
+   {
+    "pass": true,
+    "what": "输入与无障碍检查：13/13 项通过，控制台错误 0"
+   },
+   {
+    "pass": true,
+    "what": "第 2 步验收（练习对局与样片）：3 局练习回放一致；样片时序通过；连续重置通过；控制台错误 0"
+   },
+   {
+    "pass": true,
+    "what": "第 3 步验收（八人整局）：合计检查 55/55，控制台错误 0，外部请求 0"
+   },
+   {
+    "pass": true,
+    "what": "第 4 步验收（潮汐航线）：合计 53/53 项通过；中断 0；控制台错误 0；外部请求 0"
+   }
+  ],
+  "runs": {
+   "规则测试（Node）": {
+    "secs": 12,
+    "exit": 0,
+    "summary": "通过 94/94｜失败 0，种子 std-20261230"
+   },
+   "素材与许可核对": {
+    "secs": 0,
+    "exit": 0,
+    "summary": "核对通过：没有缺失、重复、占位或许可缺口"
+   },
+   "输入与无障碍检查": {
+    "secs": 14,
+    "exit": 0,
+    "summary": "13/13 项通过，控制台错误 0"
+   },
+   "第 2 步验收（练习对局与样片）": {
+    "secs": 316,
+    "exit": 0,
+    "summary": "3 局练习回放一致；样片时序通过；连续重置通过；控制台错误 0"
+   },
+   "第 3 步验收（八人整局）": {
+    "secs": 142,
+    "exit": 0,
+    "summary": "合计检查 55/55，控制台错误 0，外部请求 0"
+   },
+   "第 4 步验收（潮汐航线）": {
+    "secs": 198,
+    "exit": 0,
+    "summary": "合计 53/53 项通过；中断 0；控制台错误 0；外部请求 0"
+   }
+  },
+  "restored": true
+ }
+}

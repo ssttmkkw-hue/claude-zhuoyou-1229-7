@@ -67,3 +67,8 @@ saves/demo-midgame.json,中盘演示存档（第 8 轮招募）,本项目自制�
 saves/route-choice-r3.json,航线选择存档（第 3 轮公开航线时）,本项目自制（tools/route-study.js 由规则核心生成）,StarTideDock-Web 项目组,项目自有,可用,平衡研究与验收用；可在「导入存档」里打开
 saves/route-choice-r6.json,航线选择存档（第 6 轮公开航线时）,本项目自制（tools/route-study.js 由规则核心生成）,StarTideDock-Web 项目组,项目自有,可用,平衡研究与验收用；可在「导入存档」里打开
 saves/route-choice-r9.json,航线选择存档（第 9 轮公开航线时）,本项目自制（tools/route-study.js 由规则核心生成）,StarTideDock-Web 项目组,项目自有,可用,平衡研究与验收用；可在「导入存档」里打开
+saves/demo.js,中盘演示存档的内嵌副本（标题页「载入演示存档」用）,本项目自制（tools/make-demo.js 由规则核心生成）,StarTideDock-Web 项目组,项目自有,可用,与 saves/demo-midgame.json 内容相同
+saves/midgame-1-round5.json,中盘存档一（第 5 轮，基础规则）,本项目自制（tools/make-saves.js 由规则核心生成）,StarTideDock-Web 项目组,项目自有,可用,在「导入存档」里打开
+saves/midgame-2-round9.json,中盘存档二（第 9 轮，基础规则）,本项目自制（tools/make-saves.js 由规则核心生成）,StarTideDock-Web 项目组,项目自有,可用,在「导入存档」里打开
+saves/midgame-3-round12.json,中盘存档三（第 12 轮，潮汐航线开）,本项目自制（tools/make-saves.js 由规则核心生成）,StarTideDock-Web 项目组,项目自有,可用,在「导入存档」里打开
+saves/README.txt,随包存档说明,本项目自制（tools/make-saves.js 生成）,StarTideDock-Web 项目组,项目自有,可用,列出每份存档的种子与局面

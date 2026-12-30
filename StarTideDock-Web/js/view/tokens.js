@@ -15,14 +15,27 @@
     let x = t.x + t.ox, y = t.y + t.oy, a = t.alpha, s = t.s * t.sc * (1 + 0.05 * t.hv - 0.05 * t.pr);
     if (t.zone === 'shop' && !t.free) y += STD.Scene.elevY();
     if (t.zone === 'enemy') {
-      const e = S.enemy, EN = STD.Scene.EN, sc = 0.9 + 0.1 * e, cx = EN.x + EN.w / 2;
-      x = cx + (x - cx) * sc; y = EN.y + (1 - e) * -330 + (y - EN.y) * sc; s *= sc; a *= Math.min(1, e * 1.25);
+      const e = S.enemy;                                   /* 与 Scene.drawBack 里的对方飞船同步：只平移与淡入，不缩放 */
+      y += (1 - e) * -330; a *= Math.min(1, e * 1.25);
     }
     return { x, y, s, a };
   }
 
   function drawBase(c, x, y, s, t) {
     const enemy = t.zone === 'enemy';
+    if (t.d.elite) {
+      /* 精英：轮廓上多一层黄铜台阶和两侧的翼形护耳（不只是换颜色），再配右上角的星徽 */
+      const br = c.createLinearGradient(x - 76 * s, 0, x + 76 * s, 0);
+      br.addColorStop(0, '#ffe7a6'); br.addColorStop(0.5, '#c8922e'); br.addColorStop(1, '#5e3c12');
+      c.fillStyle = '#2a1608'; ell(c, x, y + 15 * s, 76 * s, 23 * s); c.fill();
+      c.fillStyle = br; ell(c, x, y + 9 * s, 76 * s, 23 * s); c.fill();
+      c.strokeStyle = '#3a1d0a'; c.lineWidth = 1.6; c.lineJoin = 'round';
+      [-1, 1].forEach((d) => {
+        c.fillStyle = d < 0 ? '#ffe09a' : '#b9842c';
+        c.beginPath(); c.moveTo(x + d * 62 * s, y + 4 * s); c.quadraticCurveTo(x + d * 88 * s, y - 2 * s, x + d * 86 * s, y - 34 * s);
+        c.quadraticCurveTo(x + d * 78 * s, y - 16 * s, x + d * 66 * s, y - 12 * s); c.closePath(); c.fill(); c.stroke();
+      });
+    }
     c.fillStyle = enemy ? '#141a33' : '#2e1a14'; ell(c, x, y + 7 * s, 62 * s, 19 * s); c.fill();
     const gr = c.createLinearGradient(x - 62 * s, 0, x + 62 * s, 0);
     if (enemy) { gr.addColorStop(0, '#b9c6e8'); gr.addColorStop(0.5, '#55628f'); gr.addColorStop(1, '#1e2648'); }

@@ -4,6 +4,7 @@
   const STD = g.STD;
   const imgs = {};
   const sprites = {};
+  const queue = [];                    /* 待预热的精灵：[id, 像素尺寸, 剪影颜色或 null] */
 
   function makeCanvas(w, h) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.ceil(w)); c.height = Math.max(1, Math.ceil(h)); return c; }
 
@@ -32,7 +33,19 @@
       });
     },
     missing() { return Object.keys(imgs).filter((k) => !imgs[k]); },
-    flush() { for (const k in sprites) delete sprites[k]; },
+    flush() { for (const k in sprites) delete sprites[k]; queue.length = 0; },
+    /* 预热：把马上要用到的立绘提前栅格化，每帧最多做 n 张，避免首次出场那一帧卡顿 */
+    warm(id, px, color) { if (imgs[id] !== undefined) queue.push([id, px, color || null]); },
+    pump(n) {
+      for (let done = 0; queue.length && done < (n || 2);) {
+        const q = queue.shift(), px = Math.max(8, Math.round(q[1] / 8) * 8);
+        if (sprites[q[0] + '@' + px + (q[2] ? '#' + q[2] : '')]) continue;
+        if (q[2]) Assets.silhouette(q[0], q[1], q[2]); else Assets.sprite(q[0], q[1]);
+        done++;
+      }
+    },
+    pending() { return queue.length; },
+    cached() { return Object.keys(sprites).length; },
     /* 把立绘栅格化到固定像素尺寸并缓存，避免每帧重绘矢量。 */
     sprite(id, px) {
       px = Math.max(8, Math.round(px / 8) * 8);

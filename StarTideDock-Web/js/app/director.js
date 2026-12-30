@@ -22,6 +22,16 @@
     layout(state, opt) {
       opt = opt || {};
       const seen = {}, n = state.shop.length, S = STD.Scene.S;
+      if (S.shopN !== n || Director.warmK !== STD.Stage.k) {
+        /* 升降机这一档尺寸的立绘全部排队预热：之后刷新候选时不用现场栅格化 */
+        Director.warmK = STD.Stage.k;
+        const k = 150 * STD.Stage.k * 1.12, all = Object.keys(STD.CREW).concat(Object.keys(STD.TOKENS));
+        Object.keys(STD.CREW).forEach((id) => STD.Assets.warm(id, k * L.shopSlot(0, n).s));
+        if (!Director.warmed || Director.warmed !== STD.Stage.k) {       /* 交锋要用的两档尺寸（对方甲板、我方甲板）只需排一次 */
+          Director.warmed = STD.Stage.k;
+          all.forEach((id) => STD.Assets.warm(id, k * L.enemySlot(0).s)); all.forEach((id) => STD.Assets.warm(id, k * L.deckSlot(0).s));
+        }
+      }
       S.shopN = n;
       [['shop', state.shop], ['deck', state.deck], ['bench', state.bench]].forEach((z) => {
         z[1].forEach((u, i) => {
@@ -229,6 +239,10 @@
         t.side = side; return t;
       };
       Director.busy = true; Director.battle = { ms, names: b.names, ghost: b.ghost };
+      /* 趁对方靠近的这一秒多，把本场会出场的船员（含召唤物）的受击闪白提前备好；立绘本身在招募的空闲时间已经预热 */
+      const warm = (crew, side) => { const px = 150 * posOf(side, 0).s * STD.Stage.k * 1.12; STD.Assets.warm(crew, px); STD.Assets.warm(crew, px, '#ffffff'); };
+      [0, 1].forEach((sd) => start.sides[sd].units.forEach((u) => { if (u) warm(u.crew, sd); }));
+      evs.forEach((ev) => { if (ev.t === 'summon') warm(ev.unit.crew, ev.side); });
       Hud.setBattle(true); Hud.hideTip(); Hud.setPhase('交锋｜对方飞船正从雾中靠近');
       start.sides[ms].units.forEach((u) => { if (u) mk(u, ms); });
       start.sides[es].units.forEach((u) => { if (u) mk(u, es); });

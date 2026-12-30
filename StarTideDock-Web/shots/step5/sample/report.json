@@ -1,0 +1,243 @@
+{
+  "date": "2026-12-30T22:20:16.826Z",
+  "browser": "Chromium 159.0.8154.112（Playwright 无头，Linux）",
+  "resolutions": {
+    "1920x1080": {
+      "scale": 1,
+      "backingScale": 1,
+      "canvas": "1920x1080",
+      "px": {
+        "立牌读数": 29,
+        "金币数字": 46,
+        "阶段说明": 24,
+        "区域标签": 22,
+        "航线正文": 22,
+        "主按钮": 32,
+        "浮动伤害数字": 34
+      },
+      "fresh": {
+        "gold": 10,
+        "counts": {
+          "fx": 0,
+          "anim": {
+            "tweens": 0,
+            "waits": 0
+          },
+          "voices": 1,
+          "tokens": 3,
+          "busy": false
+        }
+      }
+    },
+    "1280x720": {
+      "scale": 0.6667,
+      "backingScale": 0.6667,
+      "canvas": "1280x720",
+      "px": {
+        "立牌读数": 19.3,
+        "金币数字": 30.7,
+        "阶段说明": 16,
+        "区域标签": 14.7,
+        "航线正文": 14.7,
+        "主按钮": 21.3,
+        "浮动伤害数字": 22.7
+      },
+      "fresh": {
+        "gold": 10,
+        "counts": {
+          "fx": 0,
+          "anim": {
+            "tweens": 0,
+            "waits": 0
+          },
+          "voices": 1,
+          "tokens": 3,
+          "busy": false
+        }
+      }
+    },
+    "2560x1440": {
+      "scale": 1.3333,
+      "backingScale": 1.3333,
+      "canvas": "2560x1440",
+      "px": {
+        "立牌读数": 38.7,
+        "金币数字": 61.3,
+        "阶段说明": 32,
+        "区域标签": 29.3,
+        "航线正文": 29.3,
+        "主按钮": 42.7,
+        "浮动伤害数字": 45.3
+      },
+      "fresh": {
+        "gold": 10,
+        "counts": {
+          "fx": 0,
+          "anim": {
+            "tweens": 0,
+            "waits": 0
+          },
+          "voices": 0,
+          "tokens": 3,
+          "busy": false
+        }
+      }
+    }
+  },
+  "timing": {
+    "target": {
+      "hover": 100,
+      "snap": 150,
+      "windup": 120,
+      "lunge": 95,
+      "hitstop": 45,
+      "recover": 180,
+      "bounce": 240,
+      "exit": 340,
+      "gap": 300
+    },
+    "frameMs": 16.67,
+    "attacks": [
+      {
+        "预备": 116.7,
+        "突进": 100,
+        "停顿": 50,
+        "回位": 183.3,
+        "破甲": true,
+        "伤害": 0
+      },
+      {
+        "预备": 116.7,
+        "突进": 100,
+        "停顿": 33.3,
+        "回位": 183.3,
+        "破甲": false,
+        "伤害": 1
+      },
+      {
+        "预备": 116.7,
+        "突进": 100,
+        "停顿": 50,
+        "回位": 183.3,
+        "破甲": false,
+        "伤害": 2
+      }
+    ],
+    "framesSaved": 32,
+    "log": [
+      {
+        "t": 2783.4,
+        "tag": "engage",
+        "first": "me"
+      },
+      {
+        "t": 3066.7,
+        "tag": "windup",
+        "attacker": "u8"
+      },
+      {
+        "t": 3183.4,
+        "tag": "lunge"
+      },
+      {
+        "t": 3283.4,
+        "tag": "hit",
+        "absorbed": true,
+        "dmg": 0
+      },
+      {
+        "t": 3333.4,
+        "tag": "recover"
+      },
+      {
+        "t": 3333.4,
+        "tag": "exit",
+        "uids": [
+          "u8"
+        ]
+      },
+      {
+        "t": 3516.7,
+        "tag": "home"
+      },
+      {
+        "t": 4133.4,
+        "tag": "windup",
+        "attacker": "u7"
+      },
+      {
+        "t": 4250.1,
+        "tag": "lunge"
+      },
+      {
+        "t": 4350.1,
+        "tag": "hit",
+        "absorbed": false,
+        "dmg": 1
+      },
+      {
+        "t": 4383.4,
+        "tag": "recover"
+      },
+      {
+        "t": 4566.7,
+        "tag": "home"
+      },
+      {
+        "t": 4866.7,
+        "tag": "windup",
+        "attacker": "u10"
+      },
+      {
+        "t": 4983.4,
+        "tag": "lunge"
+      },
+      {
+        "t": 5083.4,
+        "tag": "hit",
+        "absorbed": false,
+        "dmg": 2
+      },
+      {
+        "t": 5133.4,
+        "tag": "recover"
+      },
+      {
+        "t": 5133.4,
+        "tag": "exit",
+        "uids": [
+          "u10"
+        ]
+      },
+      {
+        "t": 5316.7,
+        "tag": "home"
+      },
+      {
+        "t": 6016.7,
+        "tag": "end",
+        "winner": 0,
+        "damage": 4
+      }
+    ],
+    "pass": true
+  },
+  "soak": {
+    "rounds": 20,
+    "pass": true,
+    "bad": [],
+    "audioRunning": true,
+    "maxMidVoices": 3,
+    "maxMidFx": 2
+  },
+  "console": [],
+  "video": "shots/step5/sample/样片-完整操作.mp4",
+  "videoPerf": {
+    "frames": 600,
+    "avgMs": 22.36,
+    "fps": 44.7,
+    "p95": 33.4,
+    "p99": 50,
+    "max": 50.1
+  }
+}
