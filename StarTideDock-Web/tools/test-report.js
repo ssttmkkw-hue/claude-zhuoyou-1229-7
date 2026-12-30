@@ -5,13 +5,14 @@
 const fs = require('fs'), path = require('path');
 const root = path.resolve(__dirname, '..');
 const J = (f) => (fs.existsSync(path.join(root, f)) ? JSON.parse(fs.readFileSync(path.join(root, f), 'utf8')) : null);
-const perf = J('docs/perf.json'), dist = J('docs/dist-report.json'), s5 = J('shots/step5/report.json'), rec = J('shots/step5/record.json'), before = J('docs/perf-before.json');
+const perf = J('docs/perf.json'), dist = J('docs/dist-report.json'), s5 = J('shots/step5/report.json'), rec = J('shots/step5/record.json'), before = J('docs/perf-before.json'), mid = J('docs/perf-step5.json');
 if (!perf || !dist || !s5) { console.error('缺少原始数据：先跑 measure.js、verify-dist.js、accept-step5.js'); process.exit(1); }
 const L = [], P = (s) => L.push(s == null ? '' : s);
 const mark = (c) => (c.pass ? '通过' : '**未过**');
 const reg = (s5.regress && s5.regress.runs) || {};
 const allChecks = ['polish', 'compare', 'gallery', 'regress'].flatMap((k) => (s5[k] ? s5[k].checks : []));
-const target = (x) => (x.fps >= 59 && x.frameMs.p95 <= 18 ? '达标' : x.frameMs.p95 <= 18 ? 'P95 达标，平均帧率略低于 60' : '**未达标**');
+const target = (x) => (x.frameMs.p95 > 18 ? '**P95 未达标**' : x.fps >= 59.95 ? '达标' : 'P95 达标；平均 ' + x.fps + ' 帧');
+const three = [perf.recruit, perf.summon, perf.fast], allP95 = three.every((x) => x.frameMs.p95 <= 18), fpsLo = Math.min.apply(null, three.map((x) => x.fps)), fpsHi = Math.max.apply(null, three.map((x) => x.fps));
 
 P('# 星潮船坞｜测试报告');
 P();
@@ -23,7 +24,9 @@ P('| 方面 | 结论 | 依据 |');
 P('|---|---|---|');
 P('| 功能 | **在测试环境里通过**；目标环境未验证 | 规则测试、八人整局、存档、潮汐航线、输入与无障碍的自动验收全部通过（见第 3、4 节）。没有在 macOS、Safari、真实触控板上跑过，也没有真人完整试玩 |');
 P('| 表现 | **功能性通过**；观感未经人评审 | 提示合并与避让、闪光 / 粒子 / 音轨上限、静音可读、减少动态效果都有实测（第 5 节）。立绘是参数化矢量稿而非终稿原画；声音没有人听过 |');
-P('| 性能 | **未通过**（按 60 帧、P95 ≤ 18 毫秒的目标；仅测试机） | 三个场景里两个的 P95 达到 18 毫秒以内但平均帧率略低于 60，「2 倍速交锋」的 P95 没有达到（第 6 节）。连续多局没有观察到内存持续增长。测试机没有显卡，数字不能代表 Mac；目标机未测 |');
+P(allP95
+  ? '| 性能 | **测试机上达到 P95 ≤ 18 毫秒**；平均帧率 ' + fpsLo + '–' + fpsHi + '，比 60 略低；目标机未验证 | 三个场景各测 60 秒，P95 帧间隔都在 18 毫秒以内（第 6 节）。连续多局没有观察到内存持续增长。测试机没有显卡，数字不能代表 Mac |'
+  : '| 性能 | **未通过**（按 60 帧、P95 ≤ 18 毫秒的目标；仅测试机） | 至少一个场景的 P95 帧间隔超过 18 毫秒（第 6 节）。连续多局没有观察到内存持续增长。测试机没有显卡，数字不能代表 Mac；目标机未测 |');
 P('| 分发 | **在测试环境里通过**；Safari 未验证 | 压缩包解压到带中文和空格的目录后断网可玩，无外部请求、无加载失败（第 7 节）。只用 Chromium 验证过 |');
 P();
 P('没有验证的项目集中列在第 9 节。');
@@ -94,16 +97,19 @@ P('| 暗角改为一层独立的静态画布 | 原先每帧在前景层整屏重
 P('| 对方飞船靠近时取消 10% 缩放，只做滑入与淡入 | 带缩放的整船绘制每帧同步耗时约 9 毫秒 |');
 P('| 立绘预热：空闲时每帧栅格化一张，把升降机、双方甲板三档尺寸提前备好；交锋开始时再备好受击闪白 | 立绘首次出场要现场把矢量图栅格化，会造成单帧卡顿 |');
 P('| 同时闪光上限 3，粒子上限 180，浮字上限 16，普通音效 14 路、总数 30 路 | 连锁触发时不让效果无限叠加 |');
-if (before) {
+P('| 底图缓存（迭代 1）：指针不动时把远景、雾、中景合成一张不透明的整屏图，每帧只贴一张；雾每漂过 3 个设备像素重新合成一次 | 过场时背景必须每帧重绘，原先每次重绘要贴一张不透明图、三张带透明度的雾、一张带透明度的整屏中景 |');
+P('| 指针视差引起的背景变化也按隔帧重绘（迭代 1） | 视差只移动远景与中景，立牌所在的甲板和升降机不动，每秒 30 次更新不会错位；原先指针一动背景就每帧整屏重绘 |');
+if (before && mid) {
   P();
-  P('调整前后的对照（调整前是 ' + before.secs + ' 秒短测，同一台机器、同一套场景脚本；当时没有启用音频）：');
+  P('三个阶段的对照（同一台机器、同一套场景脚本）。「调整前」是 ' + before.secs + ' 秒短测，当时没有启用音频；后两列是 60 秒正式测量：');
   P();
-  P('| 场景 | 调整前 平均帧率 / P95 帧间隔 | 调整后 平均帧率 / P95 帧间隔 |');
-  P('|---|---|---|');
-  [['满场招募', 'recruit'], ['双方满编连锁召唤', 'summon'], ['2 倍速交锋', 'fast']].forEach(([n, k]) => P('| ' + n + ' | ' + before[k].fps + ' 帧 / ' + before[k].p95 + ' 毫秒 | ' + perf[k].fps + ' 帧 / ' + perf[k].frameMs.p95 + ' 毫秒 |'));
+  P('| 场景 | 调整前：平均帧率 / P95 帧间隔 | 第 5 步提交时（' + mid.commit + '） | 迭代 1 之后（当前） |');
+  P('|---|---|---|---|');
+  [['满场招募', 'recruit'], ['双方满编连锁召唤', 'summon'], ['2 倍速交锋', 'fast']].forEach(([n, k]) => P('| ' + n + ' | ' + before[k].fps + ' 帧 / ' + before[k].p95 + ' 毫秒 | ' + mid[k].fps + ' 帧 / ' + mid[k].p95 + ' 毫秒（' + mid[k].over18 + '% 的帧超过 18 毫秒） | ' + perf[k].fps + ' 帧 / ' + perf[k].frameMs.p95 + ' 毫秒（' + perf[k].over18 + '%） |'));
 }
 P();
-P('**没有达标的部分**：「2 倍速交锋」的 P95 帧间隔是 ' + perf.fast.frameMs.p95 + ' 毫秒（目标 18），' + perf.fast.over18 + '% 的帧超过 18 毫秒。慢帧集中在对方飞船靠近与退场的过场里——这时背景层必须每帧整屏重绘，2 倍速下战斗短、过场占比高。' + (perf.recruit.frameMs.p95 <= 18 && perf.summon.frameMs.p95 <= 18 ? '另外两个场景的 P95 达标，但平均帧率是 ' + perf.recruit.fps + ' 与 ' + perf.summon.fps + '，略低于 60（各有约 ' + perf.recruit.over18 + '% 与 ' + perf.summon.over18 + '% 的帧掉到 33 毫秒）。' : ''));
+if (allP95) P('**对照目标**：三个场景的 P95 帧间隔都是 ' + three.map((x) => x.frameMs.p95).join(' / ') + ' 毫秒，在 18 毫秒以内；P99 是 ' + three.map((x) => x.frameMs.p99).join(' / ') + ' 毫秒。平均帧率 ' + three.map((x) => x.fps).join(' / ') + '，各有 ' + three.map((x) => x.over18 + '%').join(' / ') + ' 的帧超过 18 毫秒（掉一帧），所以平均值比 60 略低；这里不把它四舍五入成 60。');
+else P('**没有达标的部分**：' + [['满场招募', perf.recruit], ['连锁召唤', perf.summon], ['2 倍速交锋', perf.fast]].filter((r) => r[1].frameMs.p95 > 18).map((r) => '「' + r[0] + '」的 P95 帧间隔是 ' + r[1].frameMs.p95 + ' 毫秒（' + r[1].over18 + '% 的帧超过 18 毫秒）').join('；') + '。慢帧集中在对方飞船靠近与退场的过场里。');
 P();
 P('**这组数字的适用范围**：测试机没有显卡，Canvas 的每一次整屏贴图都由 CPU 完成；有硬件加速的机器上这类开销通常低一到两个数量级，但**目标机（Mac）上的帧率没有实测**，不能据此声称达标。');
 P();
@@ -118,7 +124,7 @@ P('| 轮数 | ' + g.rows.slice(1).map((r) => r.rounds).join(' | ') + ' |');
 P('| 堆内存（MB） | ' + g.rows.slice(1).map((r) => r.usedMB).join(' | ') + ' |');
 P();
 P('开局前 ' + g.rows[0].usedMB + ' MB。前三局均值 ' + g.first3 + ' MB，后三局均值 ' + g.last3 + ' MB，线性斜率 ' + g.slopeMBperGame + ' MB/局；事件监听器数量全程不变（' + g.rows[1].listeners + ' 个）。');
-if (perf.games20) P('为区分「缓存填满」与「泄漏」，另跑了 ' + perf.games20.games + ' 局：堆内存 ' + perf.games20.usedMB.slice(1).join('、') + ' MB——第 5 局之后在 ' + Math.min.apply(null, perf.games20.usedMB.slice(5)) + '–' + Math.max.apply(null, perf.games20.usedMB.slice(5)) + ' MB 之间波动，斜率 ' + perf.games20.slopeMBperGame + ' MB/局。（这 20 局是在最后一次浮字避让修正之前跑的，修正之后重跑的是上面的 10 局。）结论：**没有观察到持续增长**；前几局的上升来自立绘缓存逐步填满。画布与贴图占用的显存不在这个数字里，没有单独测量。');
+if (perf.games20) P('为区分「缓存填满」与「泄漏」，另跑了 ' + perf.games20.games + ' 局：堆内存 ' + perf.games20.usedMB.slice(1).join('、') + ' MB——第 5 局之后在 ' + Math.min.apply(null, perf.games20.usedMB.slice(5)) + '–' + Math.max.apply(null, perf.games20.usedMB.slice(5)) + ' MB 之间波动，斜率 ' + perf.games20.slopeMBperGame + ' MB/局。（这 20 局是第 5 步中途跑的，之后的浮字避让修正与迭代 1 的底图缓存之后，重跑的是上面的 10 局。）结论：**没有观察到持续增长**；前几局的上升来自立绘缓存逐步填满。画布与贴图占用的显存不在这个数字里，没有单独测量。');
 P();
 P('## 7. 离线包验证（`node tools/verify-dist.js`）');
 P();

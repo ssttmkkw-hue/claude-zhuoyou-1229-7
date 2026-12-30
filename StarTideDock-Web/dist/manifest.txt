@@ -1,6 +1,6 @@
 StarTideDock-Web.zip
-SHA-256 36c6e26cf3d92f7dee0f8b8c2917a667e724b50b3b433adef9a61354a87bf90b
-压缩包 290780 字节；解压后 112 个文件，共 1048548 字节
+SHA-256 99b5a19aa6d3310fd921beb42e581ad020465614fa9967d60101da0b1e98776a
+压缩包 291411 字节；解压后 112 个文件，共 1050203 字节
 
 字节数  SHA-256（前 16 位）  路径
     6327  5d324da8d1f4a604  index.html
@@ -40,8 +40,8 @@ SHA-256 36c6e26cf3d92f7dee0f8b8c2917a667e724b50b3b433adef9a61354a87bf90b
     3211  a7a254ab7f75fc83  js/view/assets.js
    10052  7aec92d7a9da6da7  js/view/fx.js
     1954  c1ac3559fc141c62  js/view/layout.js
-   27261  44b83864b9f0245f  js/view/scene.js
-    5535  d04ad4f64ba314c0  js/view/stage.js
+   28313  2fea2b15beeb5681  js/view/scene.js
+    5591  744f4e1a654066db  js/view/stage.js
    17029  894146198ab558fb  js/view/tokens.js
     4041  6b9c7b430498eddd  assets/captains/abacus.svg
     5166  5b222f1baa14f839  assets/captains/ember.svg
@@ -112,6 +112,6 @@ SHA-256 36c6e26cf3d92f7dee0f8b8c2917a667e724b50b3b433adef9a61354a87bf90b
    55771  12dc57d11ad227c7  saves/route-choice-r9.json
     8528  b20ecb785abd6c35  docs/manual.md
     3220  55b8c101c6bd547b  docs/licenses.md
-   18185  3702973702b5e928  docs/test-report.md
-    4701  d18457c93770356c  docs/known-issues.md
+   18918  0a67f3c92d95512e  docs/test-report.md
+    4515  5048fec26b639b15  docs/known-issues.md
    27738  6d8c18e97311b2da  docs/balance.md

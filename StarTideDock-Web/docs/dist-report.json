@@ -1,9 +1,9 @@
 {
- "at": "2026-12-30T22:41:19.565Z",
+ "at": "2026-12-30T23:15:17.891Z",
  "checks": [
   {
    "pass": true,
-   "what": "压缩包的 SHA-256 与 dist/StarTideDock-Web.zip.sha256 一致（36c6e26cf3d92f7d…）"
+   "what": "压缩包的 SHA-256 与 dist/StarTideDock-Web.zip.sha256 一致（99b5a19aa6d3310f…）"
   },
   {
    "pass": true,
@@ -55,11 +55,11 @@
   },
   {
    "pass": true,
-   "what": "重新打开页面后「继续航程」可用（继续航程第 2 轮 · 船体 26 · 灯匠芙洛）"
+   "what": "重新打开页面后「继续航程」可用（继续航程第 2 轮 · 船体 28 · 风标瓦恩）"
   },
   {
    "pass": true,
-   "what": "续局后的对局与离开时逐位一致（摘要 3e37fcee，22 条命令）"
+   "what": "续局后的对局与离开时逐位一致（摘要 51acdeb2，24 条命令）"
   },
   {
    "pass": true,
@@ -67,7 +67,7 @@
   },
   {
    "pass": true,
-   "what": "导出存档：下载到一个 JSON 文件（StarTideDock-R2-std-myapyqvs.json，13.5 KB）"
+   "what": "导出存档：下载到一个 JSON 文件（StarTideDock-R2-std-myar6frw.json，13.5 KB）"
   },
   {
    "pass": true,
@@ -79,7 +79,7 @@
   },
   {
    "pass": true,
-   "what": "一局打到终局：第 13 轮结束，我方第 4 名，不变量完好（其中 11 场用了跳过）"
+   "what": "一局打到终局：第 19 轮结束，我方第 8 名，不变量完好（其中 8 场用了跳过）"
   },
   {
    "pass": true,
@@ -131,7 +131,7 @@
   },
   {
    "pass": true,
-   "what": "页面读取的 97 个本地文件全部在解压目录内"
+   "what": "页面读取的 96 个本地文件全部在解压目录内"
   },
   {
    "pass": true,
@@ -150,9 +150,9 @@
  "external": [],
  "failed": [],
  "zip": {
-  "bytes": 290780,
-  "sha256": "36c6e26cf3d92f7dee0f8b8c2917a667e724b50b3b433adef9a61354a87bf90b",
-  "dir": "/tmp/星潮 船坞 离线验证 YS5xyw/解压 目录（含 空格）/StarTideDock-Web",
+  "bytes": 291411,
+  "sha256": "99b5a19aa6d3310fd921beb42e581ad020465614fa9967d60101da0b1e98776a",
+  "dir": "/tmp/星潮 船坞 离线验证 d78cyz/解压 目录（含 空格）/StarTideDock-Web",
   "files": 112
  },
  "browser": "Chromium 159.0.8154.112（Playwright 无头，Linux x64）",
@@ -160,13 +160,13 @@
  "end": {
   "stage": "over",
   "screen": "final",
-  "round": 13,
-  "place": 4,
+  "round": 19,
+  "place": 8,
   "check": 0,
-  "skipped": 11,
+  "skipped": 8,
   "rows": 8
  },
- "filesRead": 97,
+ "filesRead": 96,
  "passed": 36,
  "total": 36
 }

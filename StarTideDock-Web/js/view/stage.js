@@ -6,11 +6,12 @@
   let stageEl, bgEl, fgEl, bg, fg, last = 0, raf = 0, started = false;
   const perf = { buf: new Float32Array(600), n: 0, i: 0 };
 
-  /* 背景层的重绘节流：画面静止时隔帧重绘（灯光闪烁、雾、蒸汽以 30 次每秒更新足够），
-     视差、升降机、对方飞船、压暗、震屏有变化时每帧重绘；手动步进（截图与验收）时每帧重绘。 */
+  /* 背景层的重绘节流：隔帧重绘（灯光闪烁、雾、蒸汽、指针视差以 30 次每秒更新足够——视差只移动远景与中景，
+     立牌所在的甲板、升降机不随视差移动，不会错位）；升降机、对方飞船、压暗、震屏有变化时每帧重绘，
+     因为立牌要跟着它们走；手动步进（截图与验收）时每帧重绘。 */
   let bgTick = 0, bgKey = '', bgShaken = false, vigEl = null;
   function bgDue(sh) {
-    const S = STD.Scene.S, key = S.elev.toFixed(3) + '|' + S.enemy.toFixed(3) + '|' + S.dim.toFixed(3) + '|' + Math.round(S.px * 16 * Stage.k) + '|' + Math.round(S.py * 9 * Stage.k) + '|' + S.shopN + '|' + Stage.k;
+    const S = STD.Scene.S, key = S.elev.toFixed(3) + '|' + S.enemy.toFixed(3) + '|' + S.dim.toFixed(3) + '|' + S.shopN + '|' + Stage.k;
     const shaking = sh.x !== 0 || sh.y !== 0, moved = key !== bgKey || shaking || bgShaken;
     bgKey = key; bgShaken = shaking; bgTick++;
     return moved || Stage.manual || !Stage.bgThrottle || (bgTick & 1) === 0;

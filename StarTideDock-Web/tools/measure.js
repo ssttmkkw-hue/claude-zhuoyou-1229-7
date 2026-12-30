@@ -32,6 +32,7 @@ async function page(b, q, log) {
   p.on('request', (r) => { if (!r.url().startsWith('file://')) log.push('外部请求 ' + r.url()); });
   await p.goto(url(q)); await p.waitForFunction(() => document.body.classList.contains('ready'));
   await p.mouse.click(960, 60);                            /* 一次真实点击：启用音频，测量时音效照常合成 */
+  if (flag('eval')) await p.evaluate(flag('eval'));        /* 对照实验用：--eval "STD.Scene.backCache = false" */
   const cdp = await ctx.newCDPSession(p); await cdp.send('Performance.enable'); await cdp.send('HeapProfiler.enable');
   return { ctx, p, cdp };
 }

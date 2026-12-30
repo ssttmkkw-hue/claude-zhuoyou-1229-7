@@ -7,6 +7,10 @@
   const TAU = Math.PI * 2;
   let k = 1, far = null, mid = null, near = null, enemyC = null, vig = null, puff = null, fogC = null;
   let elevC = {};
+  /* 底图缓存：指针不动（视差不变）时，把远景、雾、中景合成一张不透明的整屏图，每帧只贴这一张；
+     雾每漂过 FOG_Q 个设备像素才重新合成一次（每秒约 6 次）。指针在动时照旧逐层绘制。 */
+  const FOG_Q = 3;
+  let backC = null, backCtx = null, backKey = '', lastPar = '';
   let fogS = [], enemyFog = null, glowS = [], poolS = [], elevGlow = null;   /* 按显示尺寸预渲染的雾团与灯光贴图：每帧只做 1:1 贴图，不放大、不新建渐变 */
   const S = { elev: 0, enemy: 0, dim: 0, px: 0, py: 0, tpx: 0, tpy: 0, shopN: 3, t: 0, reduced: false };
 
@@ -324,6 +328,7 @@
     build(scale) {
       k = scale;
       far = layer(FAR_M, paintFar, 0, 0, true); mid = layer(MID_M, paintMid); near = layer(0, paintNear);
+      backC = STD.Assets.makeCanvas(L.W * k, L.H * k); backCtx = backC.getContext('2d', { alpha: false }); backKey = ''; lastPar = '';
       enemyC = layer(0, paintEnemy, EN.w, EN.h);
       vig = layer(0, paintVignette);
       elevC = {};
@@ -359,13 +364,21 @@
     /* 背景画布：三层 + 动态局部 */
     drawBack(c) {
       /* 视差偏移对齐到整个设备像素：整幅图层按 1:1 贴图，不触发逐像素滤波 */
-      const sn = (v) => Math.round(v * k) / k;
-      c.drawImage(far, sn(-FAR_M + S.px * 8), sn(-FAR_M + S.py * 5), L.W + FAR_M * 2, L.H + FAR_M * 2);
-      const fx = S.px * 12;
-      for (let i = 0; i < fogs.length; i++) { const fg = fogs[i]; c.globalAlpha = fg.a; c.drawImage(fogS[i], sn(fg.x + fx), fg.y, fg.w, fg.h); }
-      c.globalAlpha = 1;
-      const mx = sn(S.px * 16), my = sn(S.py * 9);
-      c.drawImage(mid, -MID_M + mx, -MID_M + my, L.W + MID_M * 2, L.H + MID_M * 2);
+      const sn = (v) => Math.round(v * k) / k, fq = (v) => Math.round((v * k) / FOG_Q) * FOG_Q / k;
+      const fx = S.px * 12, mx = sn(S.px * 16), my = sn(S.py * 9), fxs = sn(-FAR_M + S.px * 8), fys = sn(-FAR_M + S.py * 5);
+      const base = (cc) => {
+        cc.drawImage(far, fxs, fys, L.W + FAR_M * 2, L.H + FAR_M * 2);
+        for (let i = 0; i < fogs.length; i++) { const fg = fogs[i]; cc.globalAlpha = fg.a; cc.drawImage(fogS[i], fq(fg.x + fx), fg.y, fg.w, fg.h); }
+        cc.globalAlpha = 1;
+        cc.drawImage(mid, -MID_M + mx, -MID_M + my, L.W + MID_M * 2, L.H + MID_M * 2);
+      };
+      const par = fxs + '|' + fys + '|' + mx + '|' + my + '|' + k;
+      if (Scene.backCache && par === lastPar) {
+        let key = par; for (let i = 0; i < fogs.length; i++) key += '|' + fq(fogs[i].x + fx);
+        if (key !== backKey) { backCtx.setTransform(k, 0, 0, k, 0, 0); base(backCtx); backKey = key; Scene.backBuilds++; }
+        c.drawImage(backC, 0, 0, L.W, L.H);
+      } else base(c);
+      lastPar = par;
       /* 灯芯辉光（随中景）：预渲染贴图，闪烁只调透明度 */
       c.globalCompositeOperation = 'lighter';
       for (let i = 0; i < LAMPS.length; i++) {
@@ -421,6 +434,7 @@
       if (S.dim > 0.001) { c.fillStyle = 'rgba(5,7,20,' + (0.5 * S.dim).toFixed(3) + ')'; rr(c, 400, 840, 1132, 216, 20); c.fill(); }
     },
     drawFront(c) { c.drawImage(vig, 0, 0, L.W, L.H); },
+    backCache: true, backBuilds: 0,
     puffCount() { return puffs.length; }
   };
   STD.Scene = Scene;
