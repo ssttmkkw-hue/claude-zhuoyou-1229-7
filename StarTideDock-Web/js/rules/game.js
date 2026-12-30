@@ -4,7 +4,7 @@
 (function (g) {
   'use strict';
   const STD = g.STD, B = STD.Board;
-  const VERSION = 'rules-0.2';
+  const VERSION = 'rules-0.3';
   const CFG = {
     HP: 28, DECK: 6, BENCH: 8,
     BUY: 3, SELL: 1, REFRESH: 1,
@@ -117,19 +117,23 @@
       let best = null;
       for (let t = 0; t < 16; t++) {
         const order = rng.shuffle(live.slice()), pairs = [];
+        let rot = 0;
         if (order.length % 2) {
-          /* 奇数：一人迎战最近淘汰者的快照，尽量轮换 */
+          /* 奇数：一人迎战最近淘汰者的快照，尽量轮换。前半数尝试严格按轮换挑人；
+             若那样总会造成连续重复，后半数尝试放宽轮换——「不连续重复」优先于「轮换」 */
           let min = Infinity; order.forEach((id) => { min = Math.min(min, s.players[id].ghostFights); });
           let cand = order.filter((id) => s.players[id].ghostFights === min);
           const fresh = cand.filter((id) => s.players[id].lastOpp !== 'ghost'); if (fresh.length) cand = fresh;
-          const gid = cand[rng.int(cand.length)];
+          if (t >= 8) cand = order;
+          const gid = cand[rng.int(cand.length)], gp = s.players[gid];
+          rot = (gp.ghostFights - min) * 2 + (gp.lastOpp === 'ghost' ? 1 : 0);
           order.splice(order.indexOf(gid), 1);
           pairs.push({ a: gid, b: null, ghost: !!s.ghost });
         }
         let rep = 0;
         for (let i = 0; i < order.length; i += 2) { pairs.push({ a: order[i], b: order[i + 1], ghost: false }); if (s.players[order[i]].lastOpp === order[i + 1]) rep++; }
-        if (!best || rep < best.rep) best = { rep, pairs };
-        if (rep === 0) break;                        /* 优先避免连续重复 */
+        if (!best || rep < best.rep || (rep === best.rep && rot < best.rot)) best = { rep, rot, pairs };
+        if (rep === 0 && (rot === 0 || t >= 15)) break;   /* 优先避免连续重复 */
       }
       return best.pairs;
     });

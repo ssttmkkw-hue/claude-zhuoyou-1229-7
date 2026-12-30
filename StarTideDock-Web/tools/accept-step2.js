@@ -16,7 +16,7 @@ async function testsPage(b) {
 
 /* 1920 下逐步截图：招募各操作与一场带触发/召唤的交锋 */
 async function stills(b) {
-  const o = await D.open(b, 1920, 1080, { query: '?seed=step2-a', log: report.console }), dir = path.join(out, '1920x1080');
+  const o = await D.open(b, 1920, 1080, { query: '?scene=practice&seed=step2-a', log: report.console }), dir = path.join(out, '1920x1080');
   fs.mkdirSync(dir, { recursive: true });
   const shot = (n) => o.p.screenshot({ path: path.join(dir, n + '.jpg'), type: 'jpeg', quality: 88 });
   const notes = [];
@@ -69,7 +69,7 @@ async function stills(b) {
 
 /* 另外两种分辨率各取两帧，并量字号 */
 async function sizes(b, w, h) {
-  const o = await D.open(b, w, h, { query: '?seed=step2-a', log: report.console }), dir = path.join(out, w + 'x' + h);
+  const o = await D.open(b, w, h, { query: '?scene=practice&seed=step2-a', log: report.console }), dir = path.join(out, w + 'x' + h);
   fs.mkdirSync(dir, { recursive: true });
   await o.setManual(true); await o.step(30);
   await o.autoRecruit(); await o.sail(); await o.next(); await o.autoRecruit(); await o.sail(); await o.next();
@@ -88,7 +88,7 @@ async function sizes(b, w, h) {
 
 /* 实时连续游玩：打到航程结束，核对每一步的不变量、提交的命令能否原样回放 */
 async function play(b, seed) {
-  const o = await D.open(b, 1920, 1080, { query: '?seed=' + seed, log: report.console }), rows = [];
+  const o = await D.open(b, 1920, 1080, { query: '?scene=practice&seed=' + seed, log: report.console }), rows = [];
   await o.p.evaluate(() => { STD.Director.speed = 4; });      /* 只加快演出，不影响结果 */
   for (let r = 1; r <= 30; r++) {
     await o.autoRecruit();
@@ -111,7 +111,7 @@ async function play(b, seed) {
 
 async function video(b) {
   const vdir = path.join(out, 'video-raw'); fs.rmSync(vdir, { recursive: true, force: true });
-  const o = await D.open(b, 1920, 1080, { query: '?seed=step2-a', log: report.console, context: { recordVideo: { dir: vdir, size: { width: 1920, height: 1080 } } } });
+  const o = await D.open(b, 1920, 1080, { query: '?scene=practice&seed=step2-a', log: report.console, context: { recordVideo: { dir: vdir, size: { width: 1920, height: 1080 } } } });
   await o.wait(1200);
   for (let r = 1; r <= 3; r++) {
     if (r === 1) { const h = await o.pos('shop', 1); await o.move(h.x, h.y, 8); await o.wait(900); }

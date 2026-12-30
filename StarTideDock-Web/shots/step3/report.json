@@ -1,0 +1,620 @@
+{
+ "tests": {
+  "node": "种子 std-20261230｜通过 62/62｜失败 0｜10147 ms",
+  "browser": {
+   "passed": "62",
+   "total": "62",
+   "failed": "0",
+   "seed": "std-20261230",
+   "done": "1",
+   "summary": "通过 62 / 62　失败 0　种子 std-20261230　耗时 1775 ms"
+  }
+ },
+ "flow": {
+  "rounds": [
+   {
+    "round": 2,
+    "hp": 28,
+    "stage": "result",
+    "bad": 0,
+    "saveSeq": 11
+   },
+   {
+    "round": 3,
+    "hp": 28,
+    "stage": "result",
+    "bad": 0,
+    "saveSeq": 17
+   },
+   {
+    "round": 4,
+    "hp": 28,
+    "stage": "result",
+    "bad": 0,
+    "saveSeq": 24
+   },
+   {
+    "round": 5,
+    "hp": 28,
+    "stage": "result",
+    "bad": 0,
+    "saveSeq": 30
+   },
+   {
+    "round": 6,
+    "hp": 23,
+    "stage": "result",
+    "bad": 0,
+    "saveSeq": 37
+   },
+   {
+    "round": 7,
+    "hp": 18,
+    "stage": "result",
+    "bad": 0,
+    "saveSeq": 42
+   },
+   {
+    "round": 8,
+    "hp": 6,
+    "stage": "result",
+    "bad": 0,
+    "saveSeq": 48
+   },
+   {
+    "round": 9,
+    "hp": -2,
+    "stage": "out",
+    "bad": 0,
+    "saveSeq": 54
+   }
+  ],
+  "checks": [
+   {
+    "pass": true,
+    "what": "首次打开停在标题页，「继续航程」不可用，「载入演示存档」可用"
+   },
+   {
+    "pass": true,
+    "what": "三名不同的船长可选，未选时「启航」不可用"
+   },
+   {
+    "pass": true,
+    "what": "启航后进入第 1 轮招募"
+   },
+   {
+    "pass": true,
+    "what": "八个席位，七名电脑各有风格与船长"
+   },
+   {
+    "pass": true,
+    "what": "首次游玩出现第 ① 条提示（招募）"
+   },
+   {
+    "pass": true,
+    "what": "招募后出现第 ② 条提示（部署）"
+   },
+   {
+    "pass": true,
+    "what": "上甲板后出现第 ③ 条提示（出航）"
+   },
+   {
+    "pass": true,
+    "what": "出航后提示收起，出现 1×/2×/跳过"
+   },
+   {
+    "pass": true,
+    "what": "点「战报」打开完整战报"
+   },
+   {
+    "pass": true,
+    "what": "Esc 关闭战报"
+   },
+   {
+    "pass": true,
+    "what": "走完三步后记下「教学已完成」"
+   },
+   {
+    "pass": true,
+    "what": "对局结束后显示最终排名（第 8 名）"
+   },
+   {
+    "pass": true,
+    "what": "排名表列出 8 人"
+   },
+   {
+    "pass": true,
+    "what": "整局命令日志回放后状态摘要一致（532 条命令）"
+   },
+   {
+    "pass": true,
+    "what": "「再来一局」回到选船长"
+   },
+   {
+    "pass": true,
+    "what": "新的一局从第 1 轮开始、换了种子，且不再弹教学"
+   }
+  ],
+  "players": [
+   {
+    "name": "你",
+    "hero": "qinglan",
+    "ai": null
+   },
+   {
+    "name": "钴蓝信使",
+    "hero": "gordon",
+    "ai": "steady"
+   },
+   {
+    "name": "夜航邮船",
+    "hero": "gordon",
+    "ai": "rush"
+   },
+   {
+    "name": "雾港三号",
+    "hero": "flo",
+    "ai": "focus"
+   },
+   {
+    "name": "白鲸快递",
+    "hero": "gordon",
+    "ai": "steady"
+   },
+   {
+    "name": "半月拖网",
+    "hero": "abacus",
+    "ai": "rush"
+   },
+   {
+    "name": "琥珀灯塔",
+    "hero": "gordon",
+    "ai": "focus"
+   },
+   {
+    "name": "风筝舰队",
+    "hero": "abacus",
+    "ai": "steady"
+   }
+  ],
+  "seed": "std-myajrh1h",
+  "endStage": "out",
+  "endRound": 9,
+  "place": 8,
+  "finalRound": 17,
+  "final": [
+   "1钴蓝信使老锚戈登 · 五级船坞8 胜 5 负 4 平 · 存活到第 17 轮",
+   "2雾港三号灯匠芙洛 · 五级船坞10 胜 4 负 3 平 · 第 17 轮出局",
+   "3风筝舰队账房算盘鸦 · 五级船坞4 胜 5 负 3 平 · 第 12 轮出局",
+   "4琥珀灯塔老锚戈登 · 五级船坞6 胜 5 负 1 平 · 第 12 轮出局",
+   "5夜航邮船老锚戈登 · 四级船坞4 胜 5 负 1 平 · 第 10 轮出局",
+   "6半月拖网账房算盘鸦 · 三级船坞2 胜 4 负 3 平 · 第 9 轮出局",
+   "7白鲸快递老锚戈登 · 五级船坞1 胜 7 负 1 平 · 第 9 轮出局",
+   "8你釉师青岚 · 四级船坞5 胜 4 负 · 第 9 轮出局"
+  ],
+  "replay": {
+   "same": true,
+   "bad": 0,
+   "cmds": 532
+  },
+  "countsAfterRestart": {
+   "fx": 0,
+   "anim": {
+    "tweens": 0,
+    "waits": 0
+   },
+   "voices": 0,
+   "tokens": 3,
+   "busy": false
+  }
+ },
+ "modes": {
+  "midExit": {
+   "stage": "battle",
+   "slots": [
+    {
+     "seq": 24,
+     "stage": "recruit",
+     "round": 4
+    },
+    {
+     "seq": 25,
+     "stage": "pending-sail",
+     "round": 4
+    }
+   ],
+   "title": "第 4 轮 · 船体 32 · 老锚戈登"
+  },
+  "rows": [
+   {
+    "round": 1,
+    "digest": "bccacb1b",
+    "myHp": 34
+   },
+   {
+    "round": 2,
+    "digest": "725dbb8b",
+    "myHp": 32
+   },
+   {
+    "round": 3,
+    "digest": "e3c0e4a3",
+    "myHp": 32
+   },
+   {
+    "round": 4,
+    "digest": "4b01d126",
+    "myHp": 29
+   },
+   {
+    "round": 5,
+    "digest": "4e85867f",
+    "myHp": 23
+   },
+   {
+    "round": 6,
+    "digest": "33236b63",
+    "myHp": 23
+   }
+  ],
+  "frames": {
+   "1x": 3284,
+   "2x": 1648,
+   "skip": 644
+  },
+  "same": {
+   "2x": true,
+   "skip": true,
+   "reload": true
+  },
+  "checks": [
+   {
+    "pass": true,
+    "what": "2 倍速与 1 倍速每轮结算摘要一致"
+   },
+   {
+    "pass": true,
+    "what": "每场都跳过与 1 倍速每轮结算摘要一致"
+   },
+   {
+    "pass": true,
+    "what": "交锋中途退出、读档重播后每轮结算摘要一致（耐久没有重复扣）"
+   },
+   {
+    "pass": true,
+    "what": "交锋期间本机最新存档是出航前快照"
+   },
+   {
+    "pass": true,
+    "what": "演出时长：2 倍速约为一半，跳过更短（帧数 3284 / 1648 / 644）"
+   }
+  ]
+ },
+ "saves": {
+  "checks": [
+   {
+    "pass": true,
+    "what": "本机存储可用，自动存档在持续写入（第 19 次）"
+   },
+   {
+    "pass": true,
+    "what": "关闭页面重开后「继续航程」回到同一状态（第 4 轮 · 船体 28 · 灯匠芙洛）"
+   },
+   {
+    "pass": true,
+    "what": "「导出存档」下载了一个 JSON 文件（StarTideDock-R4-save-1.json，22546 字节）"
+   },
+   {
+    "pass": true,
+    "what": "较新的存档被截断后，自动退回上一份有效记录并提示（序号 20 → 19）"
+   },
+   {
+    "pass": true,
+    "what": "两份都损坏时「继续航程」不可用，仍可开新局"
+   },
+   {
+    "pass": true,
+    "what": "导入被改动过的文件：拒绝并说明原因（导入失败：校验不通过，文件可能损坏或被改动）"
+   },
+   {
+    "pass": true,
+    "what": "导入非 JSON 文件：拒绝"
+   },
+   {
+    "pass": true,
+    "what": "新环境里没有存档"
+   },
+   {
+    "pass": true,
+    "what": "在另一个浏览器环境导入导出的文件，回到同一状态"
+   },
+   {
+    "pass": true,
+    "what": "导入后的金币、候选、甲板、候场舱与导出前逐项相同"
+   },
+   {
+    "pass": true,
+    "what": "导入后可以继续对局并自动存档"
+   },
+   {
+    "pass": true,
+    "what": "标题页「载入演示存档」直接进入第 8 轮招募"
+   },
+   {
+    "pass": true,
+    "what": "演示存档载入后能正常出航结算"
+   },
+   {
+    "pass": true,
+    "what": "saves/demo-midgame.json 经「导入存档」得到与按钮相同的局面"
+   },
+   {
+    "pass": true,
+    "what": "禁用存储（拒绝访问）：标题页明确提示手动保存"
+   },
+   {
+    "pass": true,
+    "what": "禁用存储（拒绝访问）：照常打到第 2 轮结算"
+   },
+   {
+    "pass": true,
+    "what": "禁用存储（拒绝访问）：仍能导出有效存档；设置里说明「浏览器不允许本地存储：进度只在本页内保留，请导出存档。」"
+   },
+   {
+    "pass": true,
+    "what": "禁用存储（写入即抛错）：标题页明确提示手动保存"
+   },
+   {
+    "pass": true,
+    "what": "禁用存储（写入即抛错）：照常打到第 2 轮结算"
+   },
+   {
+    "pass": true,
+    "what": "禁用存储（写入即抛错）：仍能导出有效存档；设置里说明「浏览器不允许本地存储：进度只在本页内保留，请导出存档。」"
+   }
+  ],
+  "reopen": {
+   "label": "第 4 轮 · 船体 28 · 灯匠芙洛",
+   "round": 4
+  },
+  "exportName": "StarTideDock-R4-save-1.json",
+  "exportBytes": 22546,
+  "fallback": {
+   "foot": "自动存档可用：每次招募操作后保存在本机浏览器。较新的一份存档已损坏，已退回上一份有效记录。",
+   "from": 20,
+   "to": 19
+  },
+  "demo": {
+   "round": 8,
+   "hp": 28,
+   "digest": "c2290a67"
+  },
+  "noStorage": {
+   "拒绝访问": {
+    "foot": "⚠ 这个浏览器不允许本地存储：可以照常游玩，但关闭页面会丢失进度。请在「设置」里用「导出存档」手动保存。",
+    "toast": "自动存档不可用：请在「设置」里导出存档手动保存",
+    "note": "浏览器不允许本地存储：进度只在本页内保留，请导出存档。"
+   },
+   "写入即抛错": {
+    "foot": "⚠ 这个浏览器不允许本地存储：可以照常游玩，但关闭页面会丢失进度。请在「设置」里用「导出存档」手动保存。",
+    "toast": "自动存档不可用：请在「设置」里导出存档手动保存",
+    "note": "浏览器不允许本地存储：进度只在本页内保留，请导出存档。"
+   }
+  }
+ },
+ "auto": {
+  "ms": 13279,
+  "games": 100,
+  "places": [
+   15,
+   9,
+   14,
+   12,
+   15,
+   13,
+   11,
+   11
+  ],
+  "rounds": {
+   "avg": 15.1,
+   "min": 13,
+   "max": 20
+  },
+  "champion": 15,
+  "firstOut": 11,
+  "withGhost": 94,
+  "myGhostFights": 40,
+  "cmds": 50482,
+  "byStyle": {
+   "steady": {
+    "n": 34,
+    "win": 9,
+    "avgPlace": 3.5
+   },
+   "rush": {
+    "n": 33,
+    "win": 1,
+    "avgPlace": 5.7
+   },
+   "focus": {
+    "n": 33,
+    "win": 5,
+    "avgPlace": 4.06
+   }
+  },
+  "byHero": {
+   "qinglan": {
+    "n": 20,
+    "avgPlace": 3.85
+   },
+   "abacus": {
+    "n": 16,
+    "avgPlace": 5.06
+   },
+   "gordon": {
+    "n": 35,
+    "avgPlace": 4.54
+   },
+   "flo": {
+    "n": 29,
+    "avgPlace": 4.28
+   }
+  },
+  "checks": [
+   {
+    "pass": true,
+    "what": "100 局全部终局，不变量无破坏，命令日志回放一致"
+   },
+   {
+    "pass": true,
+    "what": "其中玩家席位夺冠 15 局"
+   },
+   {
+    "pass": true,
+    "what": "出现过奇数人配对（残影对局）的有 94 局；其余对局的存活人数始终是偶数"
+   },
+   {
+    "pass": true,
+    "what": "玩家什么都不做的 6 局：全部正常终局，其中 6 局玩家第一个出局"
+   },
+   {
+    "pass": true,
+    "what": "连续 106 局后停在最终排名，粒子清零（立牌 0，JS 堆约 32 MB）"
+   },
+   {
+    "pass": true,
+    "what": "?auto=1 可见代管：实时走到第 3 轮"
+   }
+  ],
+  "idle": [
+   {
+    "place": 8,
+    "rounds": 14,
+    "firstOut": true
+   },
+   {
+    "place": 8,
+    "rounds": 15,
+    "firstOut": true
+   },
+   {
+    "place": 8,
+    "rounds": 14,
+    "firstOut": true
+   },
+   {
+    "place": 8,
+    "rounds": 17,
+    "firstOut": true
+   },
+   {
+    "place": 8,
+    "rounds": 15,
+    "firstOut": true
+   },
+   {
+    "place": 8,
+    "rounds": 15,
+    "firstOut": true
+   }
+  ],
+  "firstOutTotal": 17,
+  "after": {
+   "counts": {
+    "fx": 0,
+    "anim": {
+     "tweens": 0,
+     "waits": 0
+    },
+    "voices": 0,
+    "tokens": 0,
+    "busy": false
+   },
+   "screen": "final",
+   "heap": 32
+  }
+ },
+ "timer": {
+  "checks": [
+   {
+    "pass": true,
+    "what": "默认不限时"
+   },
+   {
+    "pass": true,
+    "what": "在设置里打开倒计时后，本轮从 60 秒开始（关闭面板 4 帧后剩 59933 ms）"
+   },
+   {
+    "pass": true,
+    "what": "最后 10 秒带警示符号与变色：第 1 轮 · 招募｜把船员拖进候场舱，再排上甲板｜⚠ 剩 9 秒"
+   },
+   {
+    "pass": true,
+    "what": "打开设置面板时倒计时暂停"
+   },
+   {
+    "pass": true,
+    "what": "时间到自动出航（当前 battle）"
+   },
+   {
+    "pass": true,
+    "what": "下一轮重新计时"
+   }
+  ]
+ },
+ "sizes": {
+  "1280x720": {
+   "船长名": 20,
+   "船长能力": 15.3,
+   "能力说明": 14,
+   "排名耐久": 18,
+   "排名名字": 14,
+   "对手说明": 14,
+   "经济提示": 14,
+   "经济数字": 15.3,
+   "速度按钮": 16,
+   "战报标题": 26.7,
+   "战报要点": 14.7,
+   "战报明细": 14,
+   "排名页名次": 20,
+   "排名页正文": 15.3,
+   "排名页战绩": 14
+  },
+  "checks": [
+   {
+    "pass": true,
+    "what": "720p 下新界面的文字都不小于 14px"
+   },
+   {
+    "pass": true,
+    "what": "720p 下排名耐久数字 18px"
+   }
+  ],
+  "2560x1440": {
+   "船长名": 40,
+   "船长能力": 30.7,
+   "能力说明": 28,
+   "排名耐久": 36,
+   "排名名字": 28,
+   "对手说明": 28,
+   "经济提示": 28,
+   "经济数字": 30.7,
+   "速度按钮": 32,
+   "战报标题": 53.3,
+   "战报要点": 29.3,
+   "战报明细": 28,
+   "排名页名次": 40,
+   "排名页正文": 30.7,
+   "排名页战绩": 28
+  }
+ },
+ "consoleErrors": [],
+ "externalRequests": [],
+ "summary": {
+  "checks": 55,
+  "passed": 55,
+  "failed": [],
+  "consoleErrors": 0,
+  "externalRequests": 0
+ }
+}

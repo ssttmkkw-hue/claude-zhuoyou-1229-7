@@ -56,6 +56,7 @@
         case 'right': return ok(mine[u.slot + 1]) ? [mine[u.slot + 1]] : [];
         case 'adjacent': return [mine[u.slot - 1], mine[u.slot + 1]].filter(ok);
         case 'leftmost': { const a = alive(u.side); return a.length ? [a[0]] : []; }
+        case 'leftmostBare': { const a = alive(u.side).filter((x) => !x.shield); return a.length ? [a[0]] : []; }   /* 最左侧还没有陶甲的 */
         case 'rightmost': { const a = alive(u.side); return a.length ? [a[a.length - 1]] : []; }
         case 'randomAlly': { const a = alive(u.side).filter((v) => v !== u); return a.length ? [a[rng.int(a.length)]] : []; }
         case 'target': return ctx && ctx.target && ok(ctx.target) && !ctx.target.gone ? [ctx.target] : [];
@@ -80,10 +81,10 @@
 
     /* 结算一次伤害。陶甲先消耗；被陶甲挡下时航线减免保留。 */
     function damage(v, n) {
-      const r = { u: v.id, dmg: 0, absorbed: false, reduced: 0, hp: v.hp, dead: false };
+      const r = { u: v.id, dmg: 0, absorbed: false, blocked: 0, reduced: 0, hp: v.hp, dead: false };
       if (n <= 0 || v.hp <= 0) return r;
       if (v.shield) {
-        v.shield = false; r.absorbed = true;
+        v.shield = false; r.absorbed = true; r.blocked = n;   /* 记下陶甲挡掉的点数，供战报统计 */
         fire('shieldBreak', v);
         alive(v.side).forEach((w) => fire('allyShieldBreak', w, { target: v }));
         return r;

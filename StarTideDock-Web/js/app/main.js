@@ -1,5 +1,5 @@
 /* 启动：加载素材 → 建场景 → 开局 → 进入主循环。
-   index.html 默认进入真实规则对局；index.html?scene=sample 是保留下来的表现测试场景；?seed=… 指定种子。 */
+   index.html 默认进入标题页；?scene=sample 是保留下来的表现测试场景，?scene=practice 是双人练习，?scene=full&seed=…&hero=… 直接开一局八人对局，?auto=1 让电脑代管玩家席位。 */
 (function (g) {
   'use strict';
   const STD = g.STD;
@@ -19,7 +19,8 @@
     });
     STD.Input.init();
     STD.Assets.load(() => {
-      Game.start(q.get('scene') === 'sample' ? 'sample' : 'practice', q.get('seed'));
+      STD.Screens.init();
+      Game.boot(q);
       STD.Stage.start();
       document.body.classList.add('ready');
       const miss = STD.Assets.missing();
@@ -27,10 +28,10 @@
     });
     STD.debug = {
       state: () => Session.state,
-      game: () => ({ mode: Game.mode, stage: Game.stage, seed: Game.seed, round: Session.state.round, cmds: Session.log.length }),
+      game: () => ({ mode: Game.mode, stage: Game.stage, seed: Game.seed, round: Session.state.round, cmds: Session.log.length, screen: STD.Screens.current, digest: Session.G ? STD.Rules.digest(Session.G) : null, hp: Session.state.hp, place: Session.state.place, timer: Game.timerLeft, speed: Director.speed, save: { ok: STD.Save.available, seq: STD.Save.seq } }),
       counts: () => ({ fx: STD.Fx.count(), anim: STD.Anim.counts(), voices: STD.Audio.voices(), tokens: STD.Tokens.list.length, busy: Director.busy }),
       perf: () => STD.Stage.perfReport(),
-      check: () => STD.Rules.check(Session.G)
+      check: () => (Session.G ? STD.Rules.check(Session.G) : [])
     };
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

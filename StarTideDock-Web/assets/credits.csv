@@ -25,3 +25,12 @@ js/view/fx.js,碎片、火花、烟、冲击闪光、浮动数字,本项目自�
 js/audio/synth.js,全部音效与环境风声,本项目自制（WebAudio 实时合成，无采样）,StarTideDock-Web 项目组,项目自有,可用,无外部音频文件
 css/main.css,界面图标与框体,本项目自制（CSS 绘制）,StarTideDock-Web 项目组,项目自有,可用,字体仅使用系统字体回退，不随包分发字体文件
 tools/gen-art.js,船员立绘参数化生成器（体型模板、配色、配件）,本项目自制,StarTideDock-Web 项目组,项目自有,可用,只在开发时运行，不随游戏加载
+assets/captains/flo.svg,灯匠芙洛徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
+assets/captains/gordon.svg,老锚戈登徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
+assets/captains/qinglan.svg,釉师青岚徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
+assets/captains/abacus.svg,账房算盘鸦徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
+assets/captains/marrow.svg,船长徽章（第 4 步备用）徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
+assets/captains/vane.svg,船长徽章（第 4 步备用）徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
+assets/captains/ember.svg,船长徽章（第 4 步备用）徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
+assets/captains/quill.svg,船长徽章（第 4 步备用）徽章立绘,本项目自制（tools/gen-art.js 参数化生成的 SVG 矢量）,StarTideDock-Web 项目组,项目自有,风格化矢量稿·待终稿原画替换,黄铜圆框徽章；替换规格见 docs/art-brief.md
+saves/demo-midgame.json,中盘演示存档（第 8 轮招募）,本项目自制（tools/make-demo.js 由规则核心生成）,StarTideDock-Web 项目组,项目自有,可用,saves/demo.js 为同一内容的内嵌副本

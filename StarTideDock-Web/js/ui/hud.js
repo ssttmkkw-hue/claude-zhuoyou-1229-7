@@ -33,9 +33,9 @@
       $('settings-note').textContent = S.persistent ? '设置已保存在本机浏览器。' : '当前浏览器不允许本地存储，设置仅本次有效。';
       STD.bus.on('pause', (p) => { $('pause').hidden = !p; });
     },
-    toggleSettings(on) {
+    toggleSettings(on, quiet) {
       const el = $('settings'); const show = on == null ? el.hidden : on;
-      el.hidden = !show; if (show) $('vol-master').focus(); else $('btn-settings').focus();
+      el.hidden = !show; if (show) $('vol-master').focus(); else if (!quiet) { const b = document.querySelector('#screen [data-act="settings"]') || $('btn-settings'); b.focus(); }
     },
     setGold(n, pulse) {
       const el = $('gold-num'); el.textContent = n; $('gold').setAttribute('aria-label', '金币 ' + n);
@@ -59,7 +59,7 @@
     /* 升降机下方的三个按钮：刷新、冻结、升级 */
     setShopCtl(o) {
       const rf = $('btn-refresh'), fz = $('btn-freeze'), up = $('btn-upgrade');
-      rf.disabled = !o.on || o.gold < o.refreshCost; rf.querySelector('b').textContent = o.refreshCost;
+      rf.disabled = !o.on || o.gold < o.refreshCost; rf.querySelector('b').textContent = o.refreshCost; rf.classList.toggle('free', o.refreshCost === 0); rf.title = o.refreshCost === 0 ? '本轮第一次刷新免费' : '';
       fz.disabled = !o.on; fz.setAttribute('aria-pressed', o.frozen ? 'true' : 'false'); fz.classList.toggle('on', !!o.frozen);
       fz.querySelector('.btn-text').textContent = o.frozen ? '已冻结' : '冻结';
       const max = o.tier >= o.maxTier;
@@ -159,7 +159,8 @@
       document.body.classList.toggle('reduced', Settings.reduced);
       ['master', 'sfx', 'amb'].forEach((k) => STD.Audio.setVol(k, Settings.vol[k]));
     },
-    save() { STD.Store.set('settings', { reduced: Settings.reduced, vol: Settings.vol }); },
+    timer: !!(saved && saved.timer), speed: saved && saved.speed === 2 ? 2 : 1,
+    save() { STD.Store.set('settings', { reduced: Settings.reduced, vol: Settings.vol, timer: Settings.timer, speed: Settings.speed }); },
     setReduced(v) { Settings.reduced = !!v; Settings.apply(); Settings.save(); },
     setVol(k, v) { Settings.vol[k] = v; STD.Audio.setVol(k, v); Settings.save(); }
   };

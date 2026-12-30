@@ -37,6 +37,11 @@
       <button id="btn-upgrade" class="btn small ctl" type="button"><span class="ico ico-up" aria-hidden="true"></span><span class="btn-text">升级船坞</span></button>
       <button id="btn-battle" class="btn primary" type="button"><span class="ico ico-sail" aria-hidden="true"></span><span class="btn-text">出航</span></button>
       <button id="btn-reset" class="btn" type="button">重新开局</button>
+      <div id="speedctl" role="group" aria-label="交锋速度" hidden>
+        <button id="btn-speed1" class="btn small" type="button" aria-pressed="true">1×</button>
+        <button id="btn-speed2" class="btn small" type="button" aria-pressed="false">2×</button>
+        <button id="btn-skip" class="btn small" type="button">跳过</button>
+      </div>
       <button id="btn-settings" class="btn small" type="button" aria-haspopup="dialog" aria-controls="settings">设置</button>
 
       <div id="settings" role="dialog" aria-label="设置" hidden>
@@ -45,7 +50,15 @@
         <label class="row"><span>音效</span><input id="vol-sfx" type="range" min="0" max="100" step="1"></label>
         <label class="row"><span>环境声</span><input id="vol-amb" type="range" min="0" max="100" step="1"></label>
         <label class="row check"><input id="opt-reduced" type="checkbox"><span>减少动态效果（关闭震屏与大幅视差）</span></label>
+        <label class="row check"><input id="opt-timer" type="checkbox"><span>回合倒计时（每轮 60 秒，到时自动出航）</span></label>
         <p id="settings-note" class="note"></p>
+        <div class="row btns">
+          <button id="btn-export" class="btn small" type="button">导出存档</button>
+          <button id="btn-import" class="btn small" type="button">导入存档</button>
+          <button id="btn-title" class="btn small" type="button">回到标题</button>
+        </div>
+        <p id="save-note" class="note"></p>
+        <input id="file-import" type="file" accept=".json,application/json" hidden>
         <button id="btn-settings-close" class="btn small" type="button">关闭</button>
       </div>
 
@@ -54,7 +67,8 @@
       <div id="drag-tag" hidden></div>
       <div id="toast" role="alert" hidden></div>
       <div id="banner" hidden><b id="banner-title"></b><span id="banner-sub"></span></div>
-      <div id="overlay" hidden></div>
+      <div id="hint" role="note" hidden><p id="hint-text"></p><div class="hint-btns"><button id="btn-hint-ok" class="btn small" type="button">知道了</button><button id="btn-hint-skip" class="btn small" type="button">跳过教学</button></div></div>
+      <div id="overlay" hidden><div id="screen" role="dialog" aria-modal="true"></div></div>
       <div id="pause" hidden>已暂停 · 回到窗口后继续</div>
       <div id="live" class="sr" aria-live="polite"></div>
     </div>
@@ -66,9 +80,11 @@
 <script defer src="js/core/rng.js"></script>
 <script defer src="js/core/board.js"></script>
 <script defer src="js/data/crew.js"></script>
+<script defer src="js/data/heroes.js"></script>
 <script defer src="js/rules/combat.js"></script>
 <script defer src="js/rules/game.js"></script>
 <script defer src="js/rules/replay.js"></script>
+<script defer src="js/rules/report.js"></script>
 <script defer src="js/ai/bots.js"></script>
 <script defer src="js/view/layout.js"></script>
 <script defer src="js/view/assets.js"></script>
@@ -79,7 +95,10 @@
 <script defer src="js/audio/synth.js"></script>
 <script defer src="js/ui/hud.js"></script>
 <script defer src="js/app/session.js"></script>
+<script defer src="js/app/save.js"></script>
+<script defer src="saves/demo.js"></script>
 <script defer src="js/app/director.js"></script>
+<script defer src="js/ui/screens.js"></script>
 <script defer src="js/app/game.js"></script>
 <script defer src="js/ui/input.js"></script>
 <script defer src="js/app/main.js"></script>

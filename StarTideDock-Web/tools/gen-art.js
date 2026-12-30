@@ -164,6 +164,27 @@ const CREW = {
   drone: { body: 'drone', main: 'slate', acc: 'teal', scale: 0.78, add: () => ACC.prop(256, 236, 1) }
 };
 
+/* ---------- 船长徽章：黄铜圆框 + 夜色底 + 半身像。与船员立牌区分开 ---------- */
+const CAPTAINS = {
+  flo: { body: 'mammal', main: 'coral', sub: 'cream', ears: 'point', tail: 'long', bg: ['#3a2c5e', '#151033'], add: () => ACC.lantern(392, 330) + ACC.scarf(300, 262, '#ffd23f') },
+  gordon: { body: 'mammal', main: 'olive', sub: 'sand', ears: 'round', tail: 'stub', bg: ['#1f4a55', '#0b1c2a'], add: () => ACC.cap(276, 112, 70) + ACC.anchor(268, 372, 0.8) },
+  qinglan: { body: 'wader', main: 'teal', sub: 'cream', acc: 'amber', bg: ['#254a7a', '#0d1836'], add: () => ACC.brush(250, 300, -30) + ACC.plates(['M214 262 C240 244 290 244 318 262 L308 316 C282 330 244 330 222 316 Z']) },
+  abacus: { fit: [-84, 34, 1.1], body: 'perch', main: 'ink', sub: 'slate', acc: 'amber', bg: ['#5a3a22', '#1e120c'], add: () => ACC.goggles(336, 186) + `<circle cx="212" cy="420" r="26" fill="#ffc45a" stroke="#a85d16" stroke-width="6"/><circle cx="262" cy="436" r="22" fill="#ffd98a" stroke="#a85d16" stroke-width="6"/>` },
+  /* 第 4 步新增 */
+  marrow: { fit: [-176, 10, 1.1], body: 'tortoise', main: 'plum', sub: 'sand', acc: 'copper', bg: ['#22503c', '#0b2018'], add: () => ACC.wrench(250, 250, 24) + ACC.crown(466, 222, 0.7) },
+  vane: { fit: [-70, 40, 1.08], body: 'flyer', main: 'cream', sub: 'cream', acc: 'amber', bg: ['#1c4f7a', '#0a1a30'], add: () => ACC.scarf(340, 262, '#d6402c') + ACC.flag(250, 250, -20, '#58d6f0', '#ffd23f') },
+  ember: { fit: [-150, 20, 1.12], body: 'lizard', main: 'amber', sub: 'cream', bg: ['#6a2418', '#220b0a'], add: () => ACC.goggles(388, 250) },
+  quill: { body: 'owl', main: 'slate', sub: 'cream', acc: 'amber', bg: ['#3c3f66', '#12142c'], add: () => ACC.scroll(256, 420, -8) + ACC.prop(256, 110, 0.8) }
+};
+function buildCaptain(id) {
+  const o = CAPTAINS[id];
+  const fig = BODY[o.body](o) + (o.add ? o.add() : ''), f = o.fit || [-36, 30, 1.12];
+  const rivets = Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2; return `<circle cx="${(256 + Math.cos(a) * 226).toFixed(1)}" cy="${(256 + Math.sin(a) * 226).toFixed(1)}" r="6" fill="#5b3320"/>`; }).join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">\n<!-- 船长 ${id}｜StarTideDock-Web 自制参数化矢量稿（tools/gen-art.js 生成），原创绘制 -->\n<defs>${defs(o)}<radialGradient id="bg" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="${o.bg[0]}"/><stop offset="1" stop-color="${o.bg[1]}"/></radialGradient><clipPath id="cp"><circle cx="256" cy="256" r="206"/></clipPath></defs>\n` +
+    `<circle cx="256" cy="256" r="244" fill="url(#cu)"/><circle cx="256" cy="256" r="244" fill="none" stroke="#3a1d0a" stroke-width="6"/>${rivets}<circle cx="256" cy="256" r="208" fill="url(#bg)" stroke="#f5bd80" stroke-width="5"/>` +
+    `<g clip-path="url(#cp)"><ellipse cx="170" cy="150" rx="150" ry="90" fill="#fff3d6" fill-opacity=".10"/><g transform="translate(${f[0]} ${f[1]}) scale(${f[2]})">${fig}</g></g>\n</svg>\n`;
+}
+
 function build(id) {
   const o = CREW[id];
   let inner = BODY[o.body](o) + (o.add ? o.add() : '');
@@ -176,5 +197,8 @@ if (require.main === module) {
   const made = [];
   Object.keys(CREW).forEach((id) => { if (KEEP.indexOf(id) >= 0) return; fs.writeFileSync(path.join(OUT, id + '.svg'), build(id)); made.push(id); });
   console.log('已生成 ' + made.length + ' 张：' + made.join(' '));
+  const CO = path.resolve(__dirname, '..', 'assets', 'captains'); fs.mkdirSync(CO, { recursive: true });
+  Object.keys(CAPTAINS).forEach((id) => fs.writeFileSync(path.join(CO, id + '.svg'), buildCaptain(id)));
+  console.log('船长徽章 ' + Object.keys(CAPTAINS).length + ' 张');
 }
-module.exports = { CREW, BODY, ACC, PAL, build, KEEP };
+module.exports = { CREW, CAPTAINS, BODY, ACC, PAL, build, buildCaptain, KEEP };

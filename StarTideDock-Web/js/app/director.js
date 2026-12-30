@@ -11,6 +11,8 @@
 
   const Director = {
     T, scope: new A.Scope(), busy: false, speed: 1, battle: null,
+    /* fast：不演出，事件到达即进入下一步（电脑代管与批量模拟用）；sailing / skipped：出航演出中与是否被跳过 */
+    fast: false, sailing: false, skipped: false,
     /* 关键时刻打点（表现时钟，毫秒），供逐帧验收核对时序 */
     log: [],
     mark(tag, extra) { if (Director.log.length < 600) Director.log.push(Object.assign({ t: +A.time.toFixed(1), tag }, extra || {})); },
@@ -53,6 +55,11 @@
     onEvents(p) {
       const evs = p.events, state = p.state, me = STD.Session.me;
       const has = (t) => evs.some((e) => e.type === t);
+      if (Director.fast) {
+        if (has('round_start')) STD.bus.emit('round-ready', state);
+        else if (p.cmd.type === 'sail') STD.bus.emit('battle-done', Director.sailInfo(evs, state));
+        return;
+      }
       if (has('round_start')) { Director.roundStart(state).catch(pass); return; }
       if (p.cmd.type === 'sail') { Director.layout(state); Director.playSail(evs, state).catch(pass); return; }
       const mine = evs.filter((e) => e.p === me);
@@ -113,7 +120,7 @@
 
     /* 回到开场状态（新开一局、重置样片、读档） */
     reset(state) {
-      Director.scope.cancel(); Director.scope = new A.Scope(); Director.busy = false; Director.battle = null; Director.log.length = 0;
+      Director.scope.cancel(); Director.scope = new A.Scope(); Director.busy = false; Director.battle = null; Director.log.length = 0; Director.sailing = false; Director.skipped = false;
       Fx.clear(); Audio.stopAll(); Tokens.clear();
       const S = STD.Scene.S; A.killOf(S); S.elev = 0; S.enemy = 0; S.dim = 0;
       Hud.hideBanner(); Hud.hideTip(); Hud.hideToast(); Hud.hideDragTag(); Hud.previewGold(null);
@@ -136,6 +143,7 @@
       Director.busy = true; Director.battle = null;
       Hud.hideBanner(); Hud.hideTip(); Hud.setEnemyLabel(null);
       Tokens.list.slice().forEach((t) => {
+        t.side = null;
         if (t.zone === 'enemy') t.leaving = true;
         else if (t.battle) Director.leave(t, { oy: t.oy - 20 }, 200);
       });
@@ -149,21 +157,64 @@
       STD.bus.emit('round-ready', state);
     },
 
-    /* 出航：找出本席位的战斗并演出 */
+    sailInfo(evs, state) {
+      const me = STD.Session.me, b = evs.find((e) => e.type === 'battle' && (e.a === me || e.b === me));
+      return { battle: b || null, hull: evs.find((e) => e.type === 'hull' && e.p === me) || null, out: evs.find((e) => e.type === 'eliminated' && e.p === me) || null, over: evs.find((e) => e.type === 'game_over') || null, events: evs, state };
+    },
+    /* 出航：找出本席位的战斗并演出。中途被跳过时直接摆出终局场面，发出的战果与看完演出完全相同 */
     async playSail(evs, state) {
       const me = STD.Session.me;
       Director.log.length = 0;
-      const b = evs.find((e) => e.type === 'battle' && (e.a === me || e.b === me));
-      const info = { battle: b || null, hull: evs.find((e) => e.type === 'hull' && e.p === me) || null, out: evs.find((e) => e.type === 'eliminated' && e.p === me) || null, over: evs.find((e) => e.type === 'game_over') || null, events: evs, state };
-      evs.forEach((ev) => { if (ev.type === 'perm_buff' && ev.p === me) Director.buffText(ev.uid, ev.atk, ev.hp); });
-      if (evs.some((e) => e.type === 'perm_buff' && e.p === me)) await A.wait(Director.d(520), Director.scope);
-      if (b) await Director.playBattle(b, info);
-      else {
-        Director.busy = true; Hud.setBattle(true);
-        Hud.banner('本轮轮空', '没有对手，船体不受损'); await A.wait(Director.d(900), Director.scope);
-        Director.busy = false;
+      const info = Director.sailInfo(evs, state), b = info.battle;
+      Director.sailing = true; Director.skipped = false;
+      try {
+        evs.forEach((ev) => { if (ev.type === 'perm_buff' && ev.p === me) Director.buffText(ev.uid, ev.atk, ev.hp); });
+        if (evs.some((e) => e.type === 'perm_buff' && e.p === me)) await A.wait(Director.d(520), Director.scope);
+        if (b) await Director.playBattle(b, info);
+        else {
+          Director.busy = true; Hud.setBattle(true);
+          Hud.banner('本轮轮空', '没有对手，船体不受损'); await A.wait(Director.d(900), Director.scope);
+          Director.busy = false;
+        }
+      } catch (e) {
+        if (e !== A.CANCEL || !Director.skipped) { Director.sailing = false; throw e; }
+        Director.finishBattle(b, info);
       }
+      Director.sailing = false;
       STD.bus.emit('battle-done', info);
+    },
+    /* 跳过：取消在途演出；playSail 接住后调用 finishBattle */
+    skipBattle() {
+      if (!Director.sailing || Director.skipped) return false;
+      Director.skipped = true;
+      Director.scope.cancel(); Director.scope = new A.Scope();
+      return true;
+    },
+    /* 直接摆出终局：按事件流还原场上幸存者，不重新结算 */
+    finishBattle(b, info) {
+      const S = STD.Scene.S;
+      Fx.clear(); A.killOf(S);
+      Hud.setBattle(true); Hud.hideTip();
+      Director.mark('skipped');
+      if (!b) { S.elev = 1; S.dim = 1; Hud.banner('本轮轮空', '没有对手，船体不受损'); Director.busy = false; return; }
+      const ms = b.a === STD.Session.me ? 0 : 1, es = 1 - ms, end = b.events[b.events.length - 1];
+      S.elev = 1; S.enemy = 1; S.dim = 1;
+      Director.battle = { ms, names: b.names, ghost: b.ghost };
+      Tokens.list.slice().forEach((t) => { if (t.zone === 'enemy' || t.zone === 'deck' || t.battle || t.side != null) Tokens.remove(t.uid); });
+      STD.Report.fold(b.events).board.forEach((row, side) => row.forEach((u) => {
+        if (!u) return;
+        const pos = side === ms ? L.deckSlot(u.slot) : L.enemySlot(u.slot);
+        const t = Tokens.ensure({ uid: u.id, crew: u.crew, atk: u.atk, hp: u.hp, shield: u.shield, guard: u.guard, tier: u.tier, elite: u.elite }, side === ms ? 'deck' : 'enemy', pos);
+        Object.assign(t, { x: pos.x, y: pos.y, s: pos.s, ox: 0, oy: 0, sc: 1, alpha: 1, rot: 0, lift: 0, sx: 1, sy: 1, flash: 0, z: 0, side, battle: u.summoned });
+      }));
+      Hud.setEnemyLabel(b.names[es]);
+      const won = end.winner === ms, lost = end.winner === es, hull = info.hull;
+      Audio.stopAll(); Audio.play(lost ? 'lose' : 'win');
+      Hud.setPhase('交锋结束（已跳过演出）｜共 ' + end.attacks + ' 次冲撞' + (end.capped ? '（达到上限判平）' : ''));
+      Hud.banner(won ? '我方胜出' : lost ? '我方落败' : '双方平手',
+        won ? '对方船体 −' + end.damage + '（船坞等级 + 幸存船员等级）' : lost ? '我方船体 −' + end.damage + (hull ? '，剩余 ' + Math.max(0, hull.hp) : '') : '双方都不受损');
+      Director.mark('end', { winner: won ? 0 : lost ? 1 : -1, damage: end.damage, skipped: true });
+      Director.busy = false;
     },
 
     async playBattle(b, info) {

@@ -11,6 +11,8 @@
     focus: { name: '专精', upBy: [0, 3, 6, 8, 10], refresh: 2, kit: 2.4, pair: 3.2, atk: 1.0, hp: 1.0, tierW: 1.3, order: 'guard' }
   };
 
+  const MAX_ACTIONS = 40;
+
   function kitCount(p) {
     const c = {};
     p.deck.concat(p.bench).forEach((u) => { if (u) { const k = STD.CREW[u.crew].kit; c[k] = (c[k] || 0) + 1; } });
@@ -36,9 +38,11 @@
     const rng = STD.Rng.create(s.seed + '|ai|' + s.round + '|' + pid);
     const P = () => s.players[pid];
     const B = STD.Rules.CFG;
-    const run = (cmd) => exec(Object.assign({ p: pid }, cmd)).ok;
-    let guard = 0, refreshed = 0;
-    if (!P().alive || s.phase !== 'recruit') return;
+    /* 每轮动作次数有上限，超过后不再发命令 */
+    const run = (cmd) => { if (acts >= MAX_ACTIONS) return false; acts++; return exec(Object.assign({ p: pid }, cmd)).ok; };
+    let guard = 0, refreshed = 0, acts = 0;
+    if (!P().alive || s.phase !== 'recruit') return 0;
+    const hero = (STD.HEROES && STD.HEROES[P().hero]) || {};
 
     /* 航线：有候选就选第一条顺手的 */
     if (s.routeOffer && s.routeOffer[pid] && s.routeOffer[pid].length && !P().route) {
@@ -61,6 +65,8 @@
       return w;
     };
 
+    /* 有免费刷新的船长：开局没有成对候选时先换一批 */
+    if (hero.freeRefresh && !P().used.refresh && !P().frozen && !P().shop.some((u) => u && countOf(P(), u.crew) >= 1)) run({ type: 'refresh' });
     while (guard++ < 40) {
       const p = P(), kit = mainKit(p);
       if (p.gold < B.BUY) break;
@@ -96,6 +102,7 @@
     /* 钱不够了但升降机上有凑对的船员：冻结到下一轮 */
     const p2 = P();
     if (!p2.frozen && p2.gold < B.BUY && p2.shop.some((u) => u && countOf(p2, u.crew) >= 1)) run({ type: 'freeze' });
+    return acts;
 
     /* 把候场舱里最强的补上甲板，必要时替换甲板上更弱的 */
     function settle() {
@@ -135,10 +142,20 @@
     }
   }
 
-  /* 让全部电脑船长行动（跳过 skip 指定的席位） */
-  function playAll(s, exec, skip) {
-    s.players.forEach((p) => { if (p.alive && p.id !== skip && !p.human) play(s, p.id, exec, p.ai); });
+  /* 电脑只拿到自己的席位数据与公开信息（轮次、阶段、航线候选）。别人的金币、候选与候场舱根本不在这份视图里 */
+  function scoped(s, pid) {
+    const players = []; players[pid] = s.players[pid];
+    return { seed: s.seed, round: s.round, phase: s.phase, routes: s.routes, routeOffer: s.routeOffer, players,
+      pub: s.players.map((p) => ({ id: p.id, name: p.name, hp: p.hp, tier: p.tier, alive: p.alive, wins: p.wins, losses: p.losses })) };
   }
 
-  STD.Bots = { PROFILES, play, playAll, worth };
+  /* 让全部电脑船长行动（跳过 skip 指定的席位）。行动顺序由「种子 + 轮次」固定洗出 */
+  function playAll(s, exec, skip) {
+    const ids = s.players.filter((p) => p.alive && p.id !== skip && (!p.human || skip === -1)).map((p) => p.id);
+    STD.Rng.create(s.seed + '|ai-order|' + s.round).shuffle(ids);
+    ids.forEach((id) => play(scoped(s, id), id, exec, s.players[id].ai));
+    return ids;
+  }
+
+  STD.Bots = { PROFILES, MAX_ACTIONS, play, playAll, scoped, worth };
 })(typeof window !== 'undefined' ? window : globalThis);

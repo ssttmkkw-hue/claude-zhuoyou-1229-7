@@ -76,4 +76,6 @@ function tools(o) {
   };
   return T;
 }
-module.exports = { launch, open, root, FRAME };
+/* 给一个已经打开的页面装上同一套工具 */
+function attach(o) { return Object.assign(o, tools(o)); }
+module.exports = { launch, open, attach, root, FRAME };
